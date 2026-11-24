@@ -23,6 +23,7 @@
     "deploy": "gh-pages -d build",
     "start": "react-scripts start index.js",
     "build": "react-scripts build",
+    "postbuild": "for r in village celebrate; do mkdir -p build/$r && cp build/index.html build/$r/index.html; done && cp build/index.html build/404.html",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
