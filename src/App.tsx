@@ -2,9 +2,17 @@
 
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import HomePage from './routes/HomePage';
+// The celebrate and village pages were built with the original homepage's global
+// styles loaded alongside them. Keep loading them, in the original order, so
+// those pages look exactly as they always have.
+import './components/starter-styles/starter-styles.css';
+import './components/starter-styles/experiences.css';
+import './components/BadgeStats/BadgeStats.css';
+import './components/Footer/Footer.css';
+import './components/starter-styles/HomePage.css';
 import CelebratePage from './routes/CelebratePage';
 import VillagePage from './routes/VillagePage';
+import HomePage from './home/ConfettiHome';
 
 const App = () => {
   return (
