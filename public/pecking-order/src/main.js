@@ -1,5 +1,5 @@
-import { AXES, formatValue } from './data.js';
-import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS } from './daily.js';
+import { AXES, formatValue } from './data.js?v=20261128064803';
+import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261128064803';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -15,7 +15,9 @@ let puzzle, practice, line, dealt, over, hot, busy, results, missed;
 
 // OKLCH hue per category (terracotta, blue, pink, green, purple, amber, teal, red).
 const HUES = { year: 45, weight: 245, speed: 355, lifespan: 150, count: 300, height: 85, duration: 195, temp: 25 };
-function setHue(axis) { document.documentElement.style.setProperty('--hue', HUES[axis.id] ?? 45); }
+// Categories without a set colour get one spread round the wheel (golden angle) by position.
+function hueFor(axis) { return HUES[axis.id] ?? Math.round((AXES.indexOf(axis) * 137.5 + 20) % 360); }
+function setHue(axis) { document.documentElement.style.setProperty('--hue', hueFor(axis)); }
 
 function showIntro() {
   setHue(today.axis);
@@ -181,33 +183,45 @@ function nextText() {
 }
 
 function shareText() {
-  return `Pecking Order #${puzzle.n}: ${puzzle.axis.name}\n${scoreNow()}/${MAX_CARDS}\n${location.origin}${location.pathname}`;
+  // One square per card in the order dealt, so friends can see which ones you missed.
+  const squares = results.map((ok) => (ok ? '🟩' : '🟥')).join('');
+  return `Pecking Order #${puzzle.n}: ${puzzle.axis.name}\n${scoreNow()}/${MAX_CARDS} ${squares}\n${location.origin}${location.pathname}`;
 }
 
+let lastPractice = null;
 function startPractice() {
   const seed = Math.floor(Math.random() * 2 ** 31);
-  const axis = AXES[seed % AXES.length];
+  // Practice-only categories, never the same one twice in a row.
+  const choices = PRACTICE.length > 1 ? PRACTICE.filter((a) => a !== lastPractice) : PRACTICE.length ? PRACTICE : AXES;
+  const axis = choices[seed % choices.length];
+  lastPractice = axis;
   begin({ n: 0, axis, run: buildRun(axis, seed) }, true);
 }
 
 // Tapping anywhere on the line picks the nearest gap, so targets stay big as the line grows.
 const lineEl = $('line');
 // Only a deliberate one-finger tap places a card. A second finger (a pinch, the iOS tab
-// switcher gesture) or a cancelled touch voids it, so gestures never place cards.
+// switcher gesture), a cancelled touch, or a finger that moves (a swipe) voids it, so
+// gestures never place cards.
+const SWIPE_PX = 12;
 const fingers = new Set();
-let tapId = null, voided = false;
+let tapId = null, voided = false, downX = 0, downY = 0;
 const reset = () => { if (fingers.size === 0) { tapId = null; voided = false; } };
 lineEl.addEventListener('pointerdown', (e) => {
   fingers.add(e.pointerId);
   if (fingers.size > 1) { voided = true; setHot(null); return; }
   if (over || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
-  tapId = e.pointerId; voided = false;
+  tapId = e.pointerId; voided = false; downX = e.clientX; downY = e.clientY;
   try { lineEl.setPointerCapture(e.pointerId); } catch { /* not capturable; the tap still works */ }
   setHot(slotAt(e.clientY));
 });
 lineEl.addEventListener('pointermove', (e) => {
   if (over || busy || voided) return;
-  if (e.pointerType === 'mouse' || e.pointerId === tapId) setHot(slotAt(e.clientY));
+  if (e.pointerId === tapId && Math.hypot(e.clientX - downX, e.clientY - downY) > SWIPE_PX) {
+    voided = true; setHot(null); return; // it's a swipe, not a tap
+  }
+  // A mouse previews the gap it hovers over; a finger only highlights where it landed.
+  if (e.pointerType === 'mouse' && tapId === null) setHot(slotAt(e.clientY));
 });
 lineEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setHot(null); });
 lineEl.addEventListener('pointerup', (e) => {
