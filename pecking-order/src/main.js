@@ -1,5 +1,5 @@
-import { AXES, formatValue } from './data.js?v=20261128064803';
-import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261128064803';
+import { AXES, formatValue } from './data.js?v=20261128191043';
+import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261128191043';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -7,17 +7,18 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
 
-const today = dailyPuzzle(dayNumber());
-const KEY = `pecking-order:v4:${today.n}`;
+// Local playtesting only: ?day=N previews a future puzzle without touching saved results.
+// Ignored on the live site so nobody can peek ahead.
+const previewDay = location.hostname.endsWith('korayakduman.com') ? null : +new URLSearchParams(location.search).get('day') || null;
+const today = dailyPuzzle(previewDay ?? dayNumber());
+const KEY = previewDay ? `pecking-order:preview:${previewDay}` : `pecking-order:v4:${today.n}`;
 
 // results: one entry per dealt card, true = right first time. Score = number right.
 let puzzle, practice, line, dealt, over, hot, busy, results, missed;
 
 // OKLCH hue per category (terracotta, blue, pink, green, purple, amber, teal, red).
-const HUES = { year: 45, weight: 245, speed: 355, lifespan: 150, count: 300, height: 85, duration: 195, temp: 25 };
-// Categories without a set colour get one spread round the wheel (golden angle) by position.
-function hueFor(axis) { return HUES[axis.id] ?? Math.round((AXES.indexOf(axis) * 137.5 + 20) % 360); }
-function setHue(axis) { document.documentElement.style.setProperty('--hue', hueFor(axis)); }
+// Each category carries its own OKLCH hue (set in scripts/build_data.py).
+function setHue(axis) { document.documentElement.style.setProperty('--hue', axis.hue ?? 45); }
 
 function showIntro() {
   setHue(today.axis);
