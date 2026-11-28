@@ -57,10 +57,17 @@ h1 { font-weight: 900; font-size: 28px; line-height: .88; letter-spacing: -.02em
 #line .tag .v { font-weight: 600; font-size: .88em; }
 #line .card.fresh .tag { animation: pop .45s cubic-bezier(.2,.9,.3,1.3); }
 @keyframes pop { from { scale: 1.04; box-shadow: inset 0 0 0 3px var(--ink); } }
-#line .card.missed .tag .n::after { content: ' ✕'; font-weight: 900; }
+/* result square before each placed card: green exact, yellow 1 off, orange 2 off, red miss */
+:root { --g0: #2f9e5a; --g1: #f4c430; --g2: #f08a24; --g3: #d63a26; }
+#line .card[class*=' g'] .tag .n::before {
+  content: ''; display: inline-block; width: .72em; height: .72em; margin-right: .45em; vertical-align: -.04em;
+  border: 1.5px solid var(--ink); border-radius: 2px; background: var(--gc);
+}
+.g0 { --gc: var(--g0); } .g1 { --gc: var(--g1); } .g2 { --gc: var(--g2); } .g3 { --gc: var(--g3); }
 #line .card.wrong .tag { box-shadow: inset 0 0 0 4px var(--ink); animation: shake .4s ease-out; }
 @keyframes shake { 20%, 60% { translate: -5px 0; } 40%, 80% { translate: 5px 0; } }
-#card .stamp.lose { background: #c8321f; }
+#card .stamp.g0 { background: var(--g0); color: #fff; } #card .stamp.g1 { background: var(--g1); color: var(--ink); }
+#card .stamp.g2 { background: var(--g2); color: var(--ink); } #card .stamp.g3 { background: var(--g3); color: #fff; }
 
 .slot { padding-left: 10px; border: 1.5px dashed oklch(.62 .05 var(--hue)); border-radius: 5px; }
 /* end gaps carry their label; middle gaps are plain dashed targets */
@@ -73,7 +80,7 @@ h1 { font-weight: 900; font-size: 28px; line-height: .88; letter-spacing: -.02em
 /* score: a big chip in today's colour */
 #rosette { width: 84px; height: 96px; }
 #score { width: 100%; height: 100%; background: oklch(.75 .14 var(--hue)); color: var(--ink); font-weight: 900; font-size: 44px; letter-spacing: -.03em; align-content: start; padding-top: 12px; box-shadow: inset 0 -24px 0 #fff, inset 0 0 0 2.5px var(--ink); }
-#rosette::after { content: 'out of 10'; position: absolute; bottom: 5px; font-weight: 700; font-size: 11px; color: var(--ink); }
+#rosette::after { content: 'out of 30'; position: absolute; bottom: 5px; font-weight: 700; font-size: 11px; color: var(--ink); }
 #rosette.tier-top #score { background: var(--ink); }
 #resultLine { font-weight: 900; font-size: 34px; line-height: .9; letter-spacing: -.03em; }
 #resultSub { font-weight: 600; font-size: 15px; color: var(--soft); margin-top: 6px; }

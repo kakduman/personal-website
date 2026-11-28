@@ -1,5 +1,5 @@
-import { AXES, formatValue } from './data.js?v=20261128191043';
-import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261128191043';
+import { AXES, formatValue } from './data.js?v=20261128192154';
+import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261128192154';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -13,8 +13,14 @@ const previewDay = location.hostname.endsWith('korayakduman.com') ? null : +new 
 const today = dailyPuzzle(previewDay ?? dayNumber());
 const KEY = previewDay ? `pecking-order:preview:${previewDay}` : `pecking-order:v4:${today.n}`;
 
-// results: one entry per dealt card, true = right first time. Score = number right.
-let puzzle, practice, line, dealt, over, hot, busy, results, missed;
+// results: one entry per dealt card = how many gaps off the tap was (0 = exact). That is the
+// card's Kendall tau distance: how many cards it was put on the wrong side of.
+// Points: 3 exact, 2 one gap off, 1 two off, 0 three or more. Max 30.
+const POINTS = [3, 2, 1, 0];
+const SQUARES = ['🟩', '🟨', '🟧', '🟥'];
+const MAX_POINTS = 3 * MAX_CARDS;
+const grade = (off) => Math.min(off, 3);
+let puzzle, practice, line, dealt, over, hot, busy, results, grades;
 
 // OKLCH hue per category (terracotta, blue, pink, green, purple, amber, teal, red).
 // Each category carries its own OKLCH hue (set in scripts/build_data.py).
@@ -32,16 +38,18 @@ function begin(p, isPractice, saved) {
   setHue(p.axis);
   puzzle = p; practice = isPractice; over = null; hot = null; busy = false;
   line = [p.run[0]];
-  dealt = 1; results = []; missed = new Set();
+  dealt = 1; results = []; grades = new Map();
   $('intro').hidden = true; $('game').hidden = false; $('result').hidden = true;
   $('card').hidden = false;
   $('tag').textContent = isPractice ? 'Practice' : `No. ${p.n}`;
   $('axisName').textContent = p.axis.name;
-  for (const ok of saved?.results ?? []) {
+  for (const r of saved?.results ?? []) {
     const card = p.run[dealt++];
     insert(card);
-    results.push(ok);
-    if (!ok) missed.add(card);
+    // Results saved before partial credit were true/false: a miss then counts as 3+ off.
+    const off = r === true ? 0 : r === false ? 3 : r;
+    results.push(off);
+    grades.set(card, grade(off));
   }
   deal();
 }
@@ -61,11 +69,11 @@ function deal() {
   render();
 }
 
-function scoreNow() { return results.filter(Boolean).length; }
+function scoreNow() { return results.reduce((s, off) => s + POINTS[grade(off)], 0); }
 function showProgress() {
   // While a placement is being shown the card in hand is still the one just played.
   const showing = busy ? results.length : results.length + 1;
-  $('progress').textContent = `Card ${Math.min(showing, MAX_CARDS)} of ${MAX_CARDS} · ${scoreNow()} right`;
+  $('progress').textContent = `Card ${Math.min(showing, MAX_CARDS)} of ${MAX_CARDS} · ${scoreNow()} pts`;
 }
 
 function render(fresh, wrongCard, missSlot) {
@@ -79,7 +87,7 @@ function render(fresh, wrongCard, missSlot) {
     parts.push(`<div class="slot${i === missSlot ? ' miss' : ''}" data-i="${i}" data-label="${i === missSlot ? 'you put it here' : label}"></div>`);
     if (i < n) {
       const c = line[i];
-      const cls = (c === wrongCard ? ' wrong' : c === fresh ? ' fresh' : '') + (missed.has(c) ? ' missed' : '');
+      const cls = (c === wrongCard ? ' wrong' : c === fresh ? ' fresh' : '') + (grades.has(c) ? ` g${grades.get(c)}` : '');
       parts.push(`<div class="card${cls}" style="--i:${i};--n:${Math.max(1, n - 1)}"><div class="tag"><span class="n">${c.name}</span><span class="v">${formatValue(a.fmt, c.value)}</span></div></div>`);
     }
   }
@@ -126,25 +134,25 @@ function setHot(i) {
 function place(i) {
   if (over || busy) return;
   const card = puzzle.run[dealt];
-  const ok = (i === 0 || line[i - 1].t < card.t) && (i === line.length || card.t < line[i].t);
+  // The right gap is after every card that is smaller; "off" counts the cards in between.
+  const right = line.filter((c) => c.t < card.t).length;
+  const off = Math.abs(i - right), g = grade(off);
   busy = true;
   dealt++;
-  results.push(ok);
+  results.push(off);
+  grades.set(card, g);
   save();
-  if (ok) {
+  $('card').insertAdjacentHTML('beforeend', `<span class="stamp g${g}">${['Exact', '1 off', '2 off', 'Miss'][g]}</span>`);
+  if (off === 0) {
     line.splice(i, 0, card);
-    $('card').insertAdjacentHTML('beforeend', '<span class="stamp">Placed</span>');
     render(card);
   } else {
-    // A miss just doesn't score; the card drops into its real place so the line stays sorted.
-    missed.add(card);
+    // Not exact: the card drops into its real place so the line stays sorted.
     insert(card);
-    const at = line.indexOf(card);
-    $('card').insertAdjacentHTML('beforeend', '<span class="stamp lose">Miss</span>');
-    render(null, card, i > at ? i + 1 : i);
+    render(null, card, i > right ? i + 1 : i);
   }
   showProgress();
-  setTimeout(() => { busy = false; deal(); }, ok ? 550 : 1300);
+  setTimeout(() => { busy = false; deal(); }, off === 0 ? 550 : 1300);
 }
 
 function save() {
@@ -153,8 +161,9 @@ function save() {
 
 function finish() {
   over = 'done';
-  const right = results.filter(Boolean).length, wrong = results.length - right;
-  const score = right;
+  const score = scoreNow();
+  const count = [0, 0, 0, 0];
+  for (const off of results) count[grade(off)]++;
   render();
   $('card').hidden = true; $('result').hidden = false;
   $('progress').textContent = '';
@@ -162,7 +171,9 @@ function finish() {
   $('rosette').className = `tier-${prize.cls}`;
   $('score').textContent = score;
   $('resultLine').textContent = prize.name;
-  $('resultSub').textContent = wrong === 0 ? `All ${MAX_CARDS} placed right.` : `${right} of ${MAX_CARDS} right. Misses are marked ✕.`;
+  $('resultSub').textContent = count[0] === results.length ? `All ${MAX_CARDS} in the exact spot.`
+    : [[count[0], 'exact'], [count[1], 'one off'], [count[2], 'two off'], [count[3], 'missed']]
+      .filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(' · ');
   $('share').hidden = practice;
   $('share').textContent = 'Share';
   $('practice').textContent = practice ? 'Another practice' : 'Practice round';
@@ -171,10 +182,10 @@ function finish() {
 }
 
 function ribbon(score) {
-  if (score >= MAX_CARDS) return { cls: 'top', name: 'Perfect order' };
-  if (score >= 8) return { cls: 'high', name: 'Sharp' };
-  if (score >= 5) return { cls: 'mid', name: 'Solid' };
-  if (score >= 3) return { cls: 'low', name: 'Shaky' };
+  if (score >= MAX_POINTS) return { cls: 'top', name: 'Perfect order' };
+  if (score >= 25) return { cls: 'high', name: 'Sharp' };
+  if (score >= 18) return { cls: 'mid', name: 'Solid' };
+  if (score >= 10) return { cls: 'low', name: 'Shaky' };
   return { cls: 'min', name: 'Rough day' };
 }
 
@@ -184,9 +195,9 @@ function nextText() {
 }
 
 function shareText() {
-  // One square per card in the order dealt, so friends can see which ones you missed.
-  const squares = results.map((ok) => (ok ? '🟩' : '🟥')).join('');
-  return `Pecking Order #${puzzle.n}: ${puzzle.axis.name}\n${scoreNow()}/${MAX_CARDS} ${squares}\n${location.origin}${location.pathname}`;
+  // One square per card in the order dealt: green exact, yellow 1 off, orange 2 off, red miss.
+  const squares = results.map((off) => SQUARES[grade(off)]).join('');
+  return `Pecking Order #${puzzle.n}: ${puzzle.axis.name}\n${scoreNow()}/${MAX_POINTS} ${squares}\n${location.origin}${location.pathname}`;
 }
 
 let lastPractice = null;
