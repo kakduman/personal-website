@@ -1,7 +1,7 @@
 // Pure puzzle generation: same date -> same axis, same cards, same order, for everyone.
 import { AXES } from './data.js';
 
-export const MAX_CARDS = 12;          // cards to place; the line starts with one more
+export const MAX_CARDS = 10;          // cards to place; the line starts with one more
 const EPOCH = Date.UTC(2026, 10, 28); // puzzle #1
 
 export function rng(seed) {
