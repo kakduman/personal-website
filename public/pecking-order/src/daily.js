@@ -1,5 +1,5 @@
 // Pure puzzle generation: same date -> same axis, same cards, same order, for everyone.
-import { AXES } from './data.js?v=20261128064803';
+import { AXES, DAY1_AXIS } from './data.js?v=20261128191043';
 
 // Daily puzzles rotate through the daily set; practice uses its own set so it never spoils one.
 export const DAILY = AXES.filter((a) => a.pool !== 'practice');
@@ -76,7 +76,7 @@ function rotation(d) {
   return order[i];
 }
 export function axisForDay(n) {
-  if (n <= 1) return DAILY[FIRST];
+  if (n <= 1) return DAY1_AXIS; // frozen: already played before the category update
   let k = rotation(n - 2);
   if (n === 2 && k === FIRST) k = rotation(n - 1);
   return DAILY[k];
