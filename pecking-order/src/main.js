@@ -1,5 +1,5 @@
 import { AXES, formatValue } from './data.js';
-import { dailyPuzzle, dayNumber, buildRun, MAX_CARDS } from './daily.js';
+import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS } from './daily.js';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -91,12 +91,12 @@ function fitLine() {
   const cards = el.querySelectorAll('.card').length;
   const slots = el.querySelectorAll('.slot:not([hidden])').length;
   const shown = over ? el.querySelectorAll('.slot.miss').length : slots;
-  // Gaps are thin bars between cards, about 40% of a card's height.
-  const gap = 2;
+  // Gaps are bars between cards, about half a card's height.
+  const gap = 3;
   const room = el.clientHeight - 6 - gap * (cards + shown - 1);
-  const unit = room / (cards + 0.4 * shown);
+  const unit = room / (cards + 0.5 * shown);
   const cardH = Math.max(14, Math.min(44, unit));
-  const slotH = Math.max(8, Math.min(18, unit * 0.4));
+  const slotH = Math.max(10, Math.min(22, unit * 0.5));
   el.style.setProperty('--gap', `${gap}px`);
   el.style.setProperty('--card-h', `${cardH}px`);
   el.style.setProperty('--slot-h', `${slotH}px`);
@@ -176,9 +176,7 @@ function ribbon(score) {
 }
 
 function nextText() {
-  const now = new Date();
-  const mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const m = Math.ceil((mid - now) / 60000);
+  const m = Math.ceil(msToNextDay() / 60000);
   return `Next order in ${Math.floor(m / 60)}h ${m % 60}m.`;
 }
 
@@ -194,10 +192,37 @@ function startPractice() {
 
 // Tapping anywhere on the line picks the nearest gap, so targets stay big as the line grows.
 const lineEl = $('line');
-lineEl.addEventListener('pointerdown', (e) => { if (!over) { lineEl.setPointerCapture(e.pointerId); setHot(slotAt(e.clientY)); } });
-lineEl.addEventListener('pointermove', (e) => { if (!over && !busy) setHot(slotAt(e.clientY)); });
-lineEl.addEventListener('pointerleave', () => setHot(null));
-lineEl.addEventListener('pointerup', (e) => { if (!over) place(slotAt(e.clientY)); });
+// Only a deliberate one-finger tap places a card. A second finger (a pinch, the iOS tab
+// switcher gesture) or a cancelled touch voids it, so gestures never place cards.
+const fingers = new Set();
+let tapId = null, voided = false;
+const reset = () => { if (fingers.size === 0) { tapId = null; voided = false; } };
+lineEl.addEventListener('pointerdown', (e) => {
+  fingers.add(e.pointerId);
+  if (fingers.size > 1) { voided = true; setHot(null); return; }
+  if (over || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  tapId = e.pointerId; voided = false;
+  try { lineEl.setPointerCapture(e.pointerId); } catch { /* not capturable; the tap still works */ }
+  setHot(slotAt(e.clientY));
+});
+lineEl.addEventListener('pointermove', (e) => {
+  if (over || busy || voided) return;
+  if (e.pointerType === 'mouse' || e.pointerId === tapId) setHot(slotAt(e.clientY));
+});
+lineEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setHot(null); });
+lineEl.addEventListener('pointerup', (e) => {
+  fingers.delete(e.pointerId);
+  const ok = e.pointerId === tapId && !voided && !over && document.visibilityState === 'visible';
+  if (e.pointerId === tapId) tapId = null;
+  if (ok) place(slotAt(e.clientY)); else if (fingers.size === 0) setHot(null);
+  reset();
+});
+lineEl.addEventListener('pointercancel', (e) => {
+  fingers.delete(e.pointerId);
+  if (e.pointerId === tapId) { tapId = null; voided = true; }
+  setHot(null);
+  reset();
+});
 
 $('start').addEventListener('click', () => begin(today, false));
 $('practiceIntro').addEventListener('click', startPractice);
