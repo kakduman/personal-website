@@ -2,7 +2,7 @@
 import { AXES } from './data.js';
 
 export const MAX_CARDS = 10;          // cards to place; the line starts with one more
-const EPOCH = Date.UTC(2026, 10, 28); // puzzle #1
+const EPOCH = Date.UTC(2026, 10, 28); // puzzle #1, an Eastern-time calendar date
 
 export function rng(seed) {
   let a = seed >>> 0;
@@ -32,8 +32,28 @@ export function pos(axis, v) {
 }
 
 // Local calendar date -> puzzle number (1-based).
-export function dayNumber(date = new Date()) {
-  return Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - EPOCH) / 86400000) + 1;
+// Everyone plays the same puzzle: the day turns over at midnight US Eastern time,
+// wherever the player is.
+const ZONE = 'America/New_York';
+const ET = new Intl.DateTimeFormat('en-US', {
+  timeZone: ZONE, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
+});
+export function easternParts(t = Date.now()) {
+  const p = {};
+  for (const { type, value } of ET.formatToParts(t)) p[type] = +value;
+  return p; // { year, month, day, hour, minute, second }
+}
+export function dayNumber(now = Date.now()) {
+  const p = easternParts(now);
+  return Math.round((Date.UTC(p.year, p.month - 1, p.day) - EPOCH) / 86400000) + 1;
+}
+// Milliseconds until the next midnight Eastern (handles the 23- and 25-hour DST days).
+export function msToNextDay(now = Date.now()) {
+  const p = easternParts(now);
+  let t = now + (24 * 3600 - (p.hour * 3600 + p.minute * 60 + p.second)) * 1000 - (now % 1000);
+  const h = easternParts(t).hour;
+  if (h === 23) t += 3600000; else if (h === 1) t -= 3600000;
+  return t - now;
 }
 
 // Axes go round in shuffled blocks, so every axis comes up once per block.
