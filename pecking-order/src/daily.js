@@ -1,5 +1,9 @@
 // Pure puzzle generation: same date -> same axis, same cards, same order, for everyone.
-import { AXES } from './data.js';
+import { AXES } from './data.js?v=20261128064803';
+
+// Daily puzzles rotate through the daily set; practice uses its own set so it never spoils one.
+export const DAILY = AXES.filter((a) => a.pool !== 'practice');
+export const PRACTICE = AXES.filter((a) => a.pool === 'practice');
 
 export const MAX_CARDS = 10;          // cards to place; the line starts with one more
 const EPOCH = Date.UTC(2026, 10, 28); // puzzle #1, an Eastern-time calendar date
@@ -56,15 +60,15 @@ export function msToNextDay(now = Date.now()) {
   return t - now;
 }
 
-// Axes go round in shuffled blocks, so every axis comes up once per block.
+// Daily axes go round in shuffled blocks, so every one comes up once per block.
 function blockOrder(block) {
-  return shuffle(AXES.map((_, i) => i), rng(block * 7919 + 13));
+  return shuffle(DAILY.map((_, i) => i), rng(block * 7919 + 13));
 }
 // Day 1 is always "Which came first". After that the rotation runs, never repeating
 // an axis two days running.
-const FIRST = AXES.findIndex((a) => a.id === 'year');
+const FIRST = DAILY.findIndex((a) => a.id === 'year');
 function rotation(d) {
-  const len = AXES.length;
+  const len = DAILY.length;
   const block = Math.floor(d / len), i = ((d % len) + len) % len;
   const order = blockOrder(block);
   const prevLast = blockOrder(block - 1)[len - 1];
@@ -72,13 +76,29 @@ function rotation(d) {
   return order[i];
 }
 export function axisForDay(n) {
-  if (n <= 1) return AXES[FIRST];
+  if (n <= 1) return DAILY[FIRST];
   let k = rotation(n - 2);
   if (n === 2 && k === FIRST) k = rotation(n - 1);
-  return AXES[k];
+  return DAILY[k];
+}
+
+// How far apart (in position units) a new card must be from every card already on the line:
+// wide for the first card, tight for the last. Derived from the category's own spread unless
+// it sets gapStart/gapEnd. Whole-number linear axes (years, ages) never allow ties.
+const gapCache = new Map();
+function gaps(axis) {
+  if (axis.gapStart) return [axis.gapStart, axis.gapEnd];
+  if (gapCache.has(axis)) return gapCache.get(axis);
+  const t = axis.items.map(([, v]) => pos(axis, v));
+  const range = Math.max(...t) - Math.min(...t);
+  const ints = axis.scale === 'linear' && axis.items.every(([, v]) => Number.isInteger(v));
+  const g = [range / 14, Math.max(range / 240, ints ? 1 : 1e-9)];
+  gapCache.set(axis, g);
+  return g;
 }
 
 function attempt(axis, rand) {
+  const [gapStart, gapEnd] = gaps(axis);
   const pool = axis.items.map(([name, value]) => ({ name, value, t: pos(axis, value) }));
   const ranked = pool.slice().sort((a, b) => a.t - b.t);
   // Start from the middle of the range so the first placement is a real question.
@@ -88,7 +108,7 @@ function attempt(axis, rand) {
   const order = shuffle(pool.filter((c) => c !== start), rand);
   for (let i = 1; i <= MAX_CARDS; i++) {
     // Required separation shrinks geometrically: early cards are easy, late ones tight.
-    const gap = axis.gapStart * (axis.gapEnd / axis.gapStart) ** ((i - 1) / (MAX_CARDS - 1));
+    const gap = gapStart * (gapEnd / gapStart) ** ((i - 1) / (MAX_CARDS - 1));
     const k = order.findIndex((c) => run.every((p) => Math.abs(p.t - c.t) >= gap));
     if (k < 0) break;
     run.push(order.splice(k, 1)[0]);
