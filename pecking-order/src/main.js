@@ -13,8 +13,9 @@ const KEY = `pecking-order:v4:${today.n}`;
 // results: one entry per dealt card, true = right first time. Score = number right.
 let puzzle, practice, line, dealt, over, hot, busy, results, missed;
 
-const HUES = { year: 18, weight: 200, speed: 350, lifespan: 140, count: 265, height: 40, duration: 175, temp: 5 };
-function setHue(axis) { document.documentElement.style.setProperty('--hue', HUES[axis.id] ?? 18); }
+// OKLCH hue per category (terracotta, blue, pink, green, purple, amber, teal, red).
+const HUES = { year: 45, weight: 245, speed: 355, lifespan: 150, count: 300, height: 85, duration: 195, temp: 25 };
+function setHue(axis) { document.documentElement.style.setProperty('--hue', HUES[axis.id] ?? 45); }
 
 function showIntro() {
   setHue(today.axis);
@@ -57,17 +58,6 @@ function deal() {
   render();
 }
 
-// Same ramp as style.css (#line .tag background). Pick whichever of black or white text
-// has more contrast against this chip, so every hue reads cleanly.
-function needsWhiteText(p) {
-  const h = (HUES[puzzle.axis.id] ?? 18) / 360, sat = (88 - p * 18) / 100, l = (91 - p * 52) / 100;
-  const q = l < 0.5 ? l * (1 + sat) : l + sat - l * sat, pp = 2 * l - q;
-  const ch = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? pp + (q - pp) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? pp + (q - pp) * (2 / 3 - t) * 6 : pp; };
-  const lin = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  const L = 0.2126 * lin(ch(h + 1 / 3)) + 0.7152 * lin(ch(h)) + 0.0722 * lin(ch(h - 1 / 3));
-  return 1.05 / (L + 0.05) > (L + 0.05) / 0.05;
-}
-
 function scoreNow() { return results.filter(Boolean).length; }
 function showProgress() {
   // While a placement is being shown the card in hand is still the one just played.
@@ -86,8 +76,7 @@ function render(fresh, wrongCard, missSlot) {
     parts.push(`<div class="slot${i === missSlot ? ' miss' : ''}" data-i="${i}" data-label="${i === missSlot ? 'you put it here' : label}"></div>`);
     if (i < n) {
       const c = line[i];
-      const cls = (c === wrongCard ? ' wrong' : c === fresh ? ' fresh' : '') + (missed.has(c) ? ' missed' : '')
-        + (needsWhiteText(i / Math.max(1, n - 1)) ? ' dark' : '');
+      const cls = (c === wrongCard ? ' wrong' : c === fresh ? ' fresh' : '') + (missed.has(c) ? ' missed' : '');
       parts.push(`<div class="card${cls}" style="--i:${i};--n:${Math.max(1, n - 1)}"><div class="tag"><span class="n">${c.name}</span><span class="v">${formatValue(a.fmt, c.value)}</span></div></div>`);
     }
   }

@@ -9,24 +9,24 @@ h1 { font-weight: 900; font-size: 28px; line-height: .88; letter-spacing: -.02em
 /* a mini colour ramp as the badge */
 #tag {
   font-weight: 800; font-size: 15px; padding: 6px 10px 5px 46px; background: #fff; box-shadow: inset 0 0 0 2px var(--ink);
-  background-image: linear-gradient(90deg, hsl(var(--hue) 85% 88%) 0 12px, hsl(var(--hue) 80% 72%) 12px 24px, hsl(var(--hue) 70% 52%) 24px 36px, #fff 36px);
+  background-image: linear-gradient(90deg, oklch(.94 .04 var(--hue)) 0 12px, oklch(.85 .09 var(--hue)) 12px 24px, oklch(.74 .15 var(--hue)) 24px 36px, #fff 36px);
 }
 
 .kicker { font-weight: 700; font-size: 16px; color: var(--soft); }
 #intro h2 { font-weight: 900; font-size: clamp(50px, 16vw, 72px); line-height: .88; letter-spacing: -.035em; text-wrap: balance; }
 .ends { font-weight: 600; font-size: 16px; color: var(--soft); }
-/* the rules as three swatches, light to dark */
+/* the rules as three swatches, light to deep */
 .rules { list-style: none; padding: 0; counter-reset: r; font-weight: 600; font-size: 15.5px; line-height: 1.35; }
 .rules li { counter-increment: r; padding: 12px 14px 12px 48px; position: relative; }
-.rules li:nth-child(1) { background: hsl(var(--hue) 85% 90%); }
-.rules li:nth-child(2) { background: hsl(var(--hue) 82% 78%); }
-.rules li:nth-child(3) { background: hsl(var(--hue) 72% 56%); color: #fff; }
+.rules li:nth-child(1) { background: oklch(.95 .03 var(--hue)); }
+.rules li:nth-child(2) { background: oklch(.86 .08 var(--hue)); }
+.rules li:nth-child(3) { background: oklch(.75 .14 var(--hue)); }
 .rules li::before { content: counter(r); position: absolute; left: 16px; font-weight: 900; }
 .btn { font-weight: 800; font-size: 19px; }
 .btn.primary { background: var(--ink); color: #fff; }
-.btn.primary:active { background: hsl(var(--hue) 70% 45%); }
+.btn.primary:active { background: oklch(.75 .14 var(--hue)); color: var(--ink); }
 .btn.ghost { box-shadow: inset 0 0 0 2px var(--ink); font-size: 17px; }
-.btn:focus-visible { outline: 3px solid hsl(var(--hue) 70% 50%); outline-offset: 2px; }
+.btn:focus-visible { outline: 3px solid oklch(.6 .15 var(--hue)); outline-offset: 2px; }
 
 #axisName { font-weight: 900; font-size: 22px; letter-spacing: -.02em; }
 #progress { font-weight: 800; font-size: 16px; color: var(--soft); }
@@ -36,7 +36,7 @@ h1 { font-weight: 900; font-size: 28px; line-height: .88; letter-spacing: -.02em
 #card .tagbody::before {
   content: '?'; position: absolute; left: 0; top: 0; bottom: 0; width: 60px; display: grid; place-items: center;
   font-weight: 900; font-size: 30px; color: var(--ink);
-  background: repeating-linear-gradient(45deg, hsl(var(--hue) 80% 86%) 0 6px, #fff 6px 12px); box-shadow: inset 0 0 0 2.5px var(--ink);
+  background: repeating-linear-gradient(45deg, oklch(.88 .07 var(--hue)) 0 6px, #fff 6px 12px); box-shadow: inset 0 0 0 2.5px var(--ink);
 }
 #card .no { font-weight: 700; font-size: 13px; color: var(--soft); }
 #card .nm { font-weight: 900; font-size: 28px; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
@@ -45,17 +45,16 @@ h1 { font-weight: 900; font-size: 28px; line-height: .88; letter-spacing: -.02em
 #card .stamp { font-weight: 900; font-size: 18px; color: #fff; background: var(--ink); padding: 4px 10px; }
 
 
-/* the ramp: lightness falls from top to bottom; text flips to white once the chip is dark */
+/* the ramp: chips deepen top to bottom but stop at OKLCH lightness .72, so black text always reads */
 #line { gap: var(--gap, 2px); }
 #line .card { --p: calc(var(--i) / var(--n)); }
 #line .tag {
   padding: 0 12px; font-size: calc(var(--card-f, 16px) * 1.08);
-  background: hsl(var(--hue) calc(88% - var(--p) * 18%) calc(91% - var(--p) * 52%));
+  background: oklch(calc(.96 - var(--p) * .24) calc(.025 + var(--p) * .13) var(--hue));
   color: var(--ink);
 }
 #line .tag .n { font-weight: 800; }
 #line .tag .v { font-weight: 600; font-size: .88em; }
-#line .card.dark .tag { color: #fff; }
 #line .card.fresh .tag { animation: pop .45s cubic-bezier(.2,.9,.3,1.3); }
 @keyframes pop { from { scale: 1.04; box-shadow: inset 0 0 0 3px var(--ink); } }
 #line .card.missed .tag .n::after { content: ' ✕'; font-weight: 900; }
@@ -72,7 +71,7 @@ h1 { font-weight: 900; font-size: 28px; line-height: .88; letter-spacing: -.02em
 
 /* score: a big chip in today's colour */
 #rosette { width: 84px; height: 96px; }
-#score { width: 100%; height: 100%; background: hsl(var(--hue) 72% 54%); color: #fff; font-weight: 900; font-size: 44px; letter-spacing: -.03em; align-content: start; padding-top: 12px; box-shadow: inset 0 -24px 0 #fff, inset 0 0 0 2.5px var(--ink); }
+#score { width: 100%; height: 100%; background: oklch(.75 .14 var(--hue)); color: var(--ink); font-weight: 900; font-size: 44px; letter-spacing: -.03em; align-content: start; padding-top: 12px; box-shadow: inset 0 -24px 0 #fff, inset 0 0 0 2.5px var(--ink); }
 #rosette::after { content: 'out of 10'; position: absolute; bottom: 5px; font-weight: 700; font-size: 11px; color: var(--ink); }
 #rosette.tier-top #score { background: var(--ink); }
 #resultLine { font-weight: 900; font-size: 34px; line-height: .9; letter-spacing: -.03em; }
