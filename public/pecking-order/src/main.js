@@ -1,0 +1,211 @@
+import { AXES, formatValue } from './data.js';
+import { dailyPuzzle, dayNumber, buildRun, MAX_CARDS } from './daily.js';
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+const today = dailyPuzzle(dayNumber());
+const KEY = `pecking-order:v2:${today.n}`;
+
+let puzzle, practice, line, dealt, over, hot, busy;
+
+const HUES = { year: 18, weight: 200, speed: 350, lifespan: 140, count: 265, height: 40, duration: 175, temp: 5 };
+function setHue(axis) { document.documentElement.style.setProperty('--hue', HUES[axis.id] ?? 18); }
+
+function showIntro() {
+  setHue(today.axis);
+  $('intro').hidden = false; $('game').hidden = true;
+  $('tag').textContent = `No. ${today.n}`;
+  $('introAxis').textContent = today.axis.name;
+  $('introEnds').textContent = `${today.axis.low} at the top, ${today.axis.high.toLowerCase()} at the bottom.`;
+}
+
+function begin(p, isPractice, saved) {
+  setHue(p.axis);
+  puzzle = p; practice = isPractice; over = null; hot = null; busy = false;
+  line = [p.run[0]];
+  dealt = 1;
+  $('intro').hidden = true; $('game').hidden = false; $('result').hidden = true;
+  $('card').hidden = false;
+  $('tag').textContent = isPractice ? 'Practice' : `No. ${p.n}`;
+  $('axisName').textContent = p.axis.name;
+  const done = saved ? saved.score : 0;
+  for (let i = 0; i < done; i++) insert(p.run[dealt++]);
+  if (saved && saved.over) return finish(saved.over, saved.slot, true);
+  deal();
+}
+
+function insert(card) {
+  const i = line.findIndex((c) => c.t > card.t);
+  line.splice(i < 0 ? line.length : i, 0, card);
+}
+
+function deal() {
+  if (dealt > MAX_CARDS || dealt >= puzzle.run.length) return finish('perfect');
+  const card = puzzle.run[dealt];
+  const el = $('card');
+  el.innerHTML = `<span class="tagbody"></span><span class="no">Card ${String(dealt).padStart(2, '0')}</span><span class="nm">${card.name}</span>`;
+  el.classList.remove('deal'); void el.offsetWidth; el.classList.add('deal');
+  $('progress').textContent = `${dealt} of ${MAX_CARDS}`;
+  render();
+}
+
+function render(fresh, wrongCard, missSlot) {
+  const el = $('line');
+  el.classList.toggle('locked', !!over);
+  const a = puzzle.axis, n = line.length;
+  const parts = [];
+  for (let i = 0; i <= n; i++) {
+    const label = i === 0 ? `▲ ${a.less} than ${line[0].name}`
+      : i === n ? `▼ ${a.more} than ${line[n - 1].name}` : '';
+    parts.push(`<div class="slot${i === missSlot ? ' miss' : ''}" data-i="${i}" data-label="${i === missSlot ? 'you put it here' : label}"></div>`);
+    if (i < n) {
+      const c = line[i];
+      const cls = c === wrongCard ? ' wrong' : c === fresh ? ' fresh' : '';
+      parts.push(`<div class="card${cls}" style="--i:${i};--n:${Math.max(1, n - 1)}"><div class="tag"><span class="n">${c.name}</span><span class="v">${formatValue(a.fmt, c.value)}</span></div></div>`);
+    }
+  }
+  el.innerHTML = parts.join('');
+  fitLine();
+}
+
+// Share the line's height between cards and gaps so nothing ever runs off screen.
+// A tap picks the nearest gap anywhere on the line, so thin gaps still play fine.
+function fitLine() {
+  const el = $('line');
+  const cards = el.querySelectorAll('.card').length;
+  const slots = el.querySelectorAll('.slot:not([hidden])').length;
+  const shown = over ? el.querySelectorAll('.slot.miss').length : slots;
+  // Gaps are thin bars between cards, about 40% of a card's height.
+  const gap = 2;
+  const room = el.clientHeight - 6 - gap * (cards + shown - 1);
+  const unit = room / (cards + 0.4 * shown);
+  const cardH = Math.max(14, Math.min(44, unit));
+  const slotH = Math.max(8, Math.min(18, unit * 0.4));
+  el.style.setProperty('--gap', `${gap}px`);
+  el.style.setProperty('--card-h', `${cardH}px`);
+  el.style.setProperty('--slot-h', `${slotH}px`);
+  el.style.setProperty('--card-f', `${Math.max(10, Math.min(16, cardH * 0.42))}px`);
+  el.classList.toggle('dense', slotH < 15);
+}
+addEventListener('resize', () => { if (puzzle) fitLine(); });
+
+function slotAt(y) {
+  let best = 0, dist = Infinity;
+  for (const s of $('line').querySelectorAll('.slot')) {
+    const r = s.getBoundingClientRect();
+    const d = Math.abs((r.top + r.bottom) / 2 - y);
+    if (d < dist) { dist = d; best = +s.dataset.i; }
+  }
+  return best;
+}
+
+function setHot(i) {
+  hot = i;
+  for (const s of $('line').querySelectorAll('.slot')) s.classList.toggle('hot', +s.dataset.i === i);
+}
+
+function place(i) {
+  if (over || busy) return;
+  const card = puzzle.run[dealt];
+  const ok = (i === 0 || line[i - 1].t < card.t) && (i === line.length || card.t < line[i].t);
+  if (!ok) return finish('wrong', i);
+  line.splice(i, 0, card);
+  dealt++;
+  save();
+  busy = true;
+  $('card').insertAdjacentHTML('beforeend', '<span class="stamp">Placed</span>');
+  render(card);
+  setTimeout(() => { busy = false; deal(); }, 550);
+}
+
+function save(extra) {
+  if (!practice) store.set(KEY, { score: dealt - 1, ...extra });
+}
+
+function finish(kind, slot, replay) {
+  over = kind;
+  const score = dealt - 1;
+  const card = puzzle.run[dealt];
+  if (kind !== 'perfect') {
+    // Show the card where it really belonged, and the gap that was picked.
+    insert(card);
+    const at = line.indexOf(card);
+    const miss = slot == null ? undefined : slot > at ? slot + 1 : slot;
+    render(null, card, miss);
+  } else render();
+  if (!replay) save({ over: kind, slot });
+
+  $('card').hidden = true; $('result').hidden = false;
+  $('progress').textContent = '';
+  const prize = ribbon(score);
+  $('rosette').className = `tier-${prize.cls}`;
+  $('score').textContent = score;
+  $('resultLine').textContent = prize.name;
+  $('resultSub').textContent =
+    kind === 'perfect' ? `All ${MAX_CARDS} cards in order.`
+    : `${card.name}: ${formatValue(puzzle.axis.fmt, card.value)}.`;
+  $('share').hidden = practice;
+  $('share').textContent = 'Share';
+  $('practice').textContent = practice ? 'Another practice' : 'Practice round';
+  $('next').textContent = practice ? '' : nextText();
+  fitLine(); // the result panel is taller than the card it replaces
+}
+
+function ribbon(score) {
+  if (score >= MAX_CARDS) return { cls: 'top', name: 'Perfect order' };
+  if (score >= 9) return { cls: 'high', name: 'Sharp' };
+  if (score >= 6) return { cls: 'mid', name: 'Solid' };
+  if (score >= 3) return { cls: 'low', name: 'Shaky' };
+  return { cls: 'min', name: 'Rough day' };
+}
+
+function nextText() {
+  const now = new Date();
+  const mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const m = Math.ceil((mid - now) / 60000);
+  return `Next order in ${Math.floor(m / 60)}h ${m % 60}m.`;
+}
+
+function shareText() {
+  const score = dealt - 1;
+  return `Pecking Order #${puzzle.n}: ${puzzle.axis.name}\n${score}/${MAX_CARDS}, ${ribbon(score).name.toLowerCase()}\n${location.origin}${location.pathname}`;
+}
+
+function startPractice() {
+  const seed = Math.floor(Math.random() * 2 ** 31);
+  const axis = AXES[seed % AXES.length];
+  begin({ n: 0, axis, run: buildRun(axis, seed) }, true);
+}
+
+// Tapping anywhere on the line picks the nearest gap, so targets stay big as the line grows.
+const lineEl = $('line');
+lineEl.addEventListener('pointerdown', (e) => { if (!over) { lineEl.setPointerCapture(e.pointerId); setHot(slotAt(e.clientY)); } });
+lineEl.addEventListener('pointermove', (e) => { if (!over && !busy) setHot(slotAt(e.clientY)); });
+lineEl.addEventListener('pointerleave', () => setHot(null));
+lineEl.addEventListener('pointerup', (e) => { if (!over) place(slotAt(e.clientY)); });
+
+$('start').addEventListener('click', () => begin(today, false));
+$('practiceIntro').addEventListener('click', startPractice);
+$('practice').addEventListener('click', startPractice);
+$('share').addEventListener('click', async () => {
+  const text = shareText();
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text });
+    else { await copy(text); $('share').textContent = 'Copied'; }
+  } catch { /* cancelled */ }
+});
+
+// navigator.clipboard only exists on https or localhost; over plain http on a LAN fall back.
+async function copy(text) {
+  try { if (navigator.clipboard && isSecureContext) return await navigator.clipboard.writeText(text); } catch { /* fall back */ }
+  const t = document.createElement('textarea');
+  t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+}
+
+const saved = store.get(KEY);
+if (saved) begin(today, false, saved); else showIntro();

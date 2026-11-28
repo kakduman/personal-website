@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pecking Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>Pecking <br>Order</h1>
+    <div id="tag"></div>
+  </header>
+
+  <section id="intro">
+    <p class="kicker">Today's order</p>
+    <h2 id="introAxis"></h2>
+    <p id="introEnds" class="ends"></p>
+    <ol class="rules">
+      <li>A card comes up. Tap the gap in the line where it belongs.</li>
+      <li>One wrong gap ends the run.</li>
+    </ol>
+    <button id="start" class="btn primary">Start</button>
+    <button id="practiceIntro" class="btn ghost">Practice round</button>
+  </section>
+
+  <section id="game" hidden>
+    <div id="hand">
+      <div id="handTop">
+        <span id="axisName"></span>
+        <span id="progress"></span>
+      </div>
+      <div id="card" class="hand"></div>
+      <div id="result" hidden>
+        <div class="resultTop">
+          <div id="rosette"><span id="score"></span></div>
+          <div>
+            <p id="resultLine"></p>
+            <p id="resultSub"></p>
+          </div>
+        </div>
+        <div class="row">
+          <button id="share" class="btn primary">Share</button>
+          <button id="practice" class="btn ghost">Practice round</button>
+        </div>
+        <p id="next"></p>
+      </div>
+    </div>
+    <div id="line"></div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
