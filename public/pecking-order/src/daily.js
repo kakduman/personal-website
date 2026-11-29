@@ -1,5 +1,5 @@
 // Pure puzzle generation: same date -> same axis, same cards, same order, for everyone.
-import { AXES, DAY1_AXIS } from './data.js?v=20261128192154';
+import { AXES, FROZEN } from './data.js?v=20261129074642';
 
 // Daily puzzles rotate through the daily set; practice uses its own set so it never spoils one.
 export const DAILY = AXES.filter((a) => a.pool !== 'practice');
@@ -60,26 +60,37 @@ export function msToNextDay(now = Date.now()) {
   return t - now;
 }
 
-// Daily axes go round in shuffled blocks, so every one comes up once per block.
-function blockOrder(block) {
-  return shuffle(DAILY.map((_, i) => i), rng(block * 7919 + 13));
+// A daily category is a group of one or more bands that share a name (Land area: small places,
+// cities, countries...). Categories go round in shuffled blocks, so every one comes up once
+// per block; a category with several bands takes them in turn, block after block.
+const GROUPS = [];
+for (const a of DAILY) {
+  const g = GROUPS.find((x) => x[0].group === a.group);
+  if (g) g.push(a); else GROUPS.push([a]);
 }
-// Day 1 is always "Which came first". After that the rotation runs, never repeating
-// an axis two days running.
-const FIRST = DAILY.findIndex((a) => a.id === 'year');
-function rotation(d) {
-  const len = DAILY.length;
-  const block = Math.floor(d / len), i = ((d % len) + len) % len;
-  const order = blockOrder(block);
-  const prevLast = blockOrder(block - 1)[len - 1];
-  if (order[0] === prevLast) [order[0], order[1]] = [order[1], order[0]];
-  return order[i];
+// A category that closed the previous block never opens the next one, so the same category
+// is always at least a week apart. Only the head of a block is rearranged, never its tail.
+const APART = Math.min(7, Math.floor(GROUPS.length / 4));
+function shuffled(block) {
+  return shuffle(GROUPS.map((_, i) => i), rng(block * 7919 + 13));
+}
+function blockOrder(block) {
+  const order = shuffled(block), tail = shuffled(block - 1).slice(GROUPS.length - APART);
+  let m = APART;
+  for (let i = 0; i < APART; i++) {
+    if (!tail.includes(order[i])) continue;
+    while (tail.includes(order[m])) m++;
+    [order[i], order[m]] = [order[m], order[i]];
+    m++;
+  }
+  return order;
 }
 export function axisForDay(n) {
-  if (n <= 1) return DAY1_AXIS; // frozen: already played before the category update
-  let k = rotation(n - 2);
-  if (n === 2 && k === FIRST) k = rotation(n - 1);
-  return DAILY[k];
+  const d = n - 2, len = GROUPS.length;
+  const block = Math.floor(d / len), i = ((d % len) + len) % len;
+  const k = blockOrder(block)[i], bands = GROUPS[k];
+  const first = Math.floor(rng(k * 104729 + 7)() * bands.length);
+  return bands[(((block + first) % bands.length) + bands.length) % bands.length];
 }
 
 // How far apart (in position units) a new card must be from every card already on the line:
@@ -127,6 +138,9 @@ export function buildRun(axis, seed) {
 }
 
 export function dailyPuzzle(n) {
+  // Days already played are frozen card for card, so data changes never alter them.
+  const f = FROZEN[Math.max(n, 1)];
+  if (f) return { n, axis: f.axis, run: f.run.map(([name, value]) => ({ name, value, t: pos(f.axis, value) })) };
   const axis = axisForDay(n);
   return { n, axis, run: buildRun(axis, n * 2654435761) };
 }
