@@ -4,6 +4,7 @@
 export const AXES = [
 {
 "id": "year",
+"group": "year",
 "name": "Which came first",
 "low": "Earliest",
 "high": "Latest",
@@ -14,72 +15,367 @@ export const AXES = [
 "fmt": "year",
 "items": [
 [
-"Great Pyramid of Giza",
--2560
+"Louisiana Purchase",
+1803
 ],
 [
-"First Olympic Games",
--776
+"Star-Spangled Banner written",
+1814
 ],
 [
-"Rome founded",
--753
+"Erie Canal opens",
+1825
 ],
 [
-"Battle of Marathon",
--490
+"Battle of the Alamo",
+1836
 ],
 [
-"Alexander the Great dies",
--323
+"Fax machine",
+1843
 ],
 [
-"Cleopatra born",
--69
+"California Gold Rush begins",
+1848
 ],
 [
-"Julius Caesar assassinated",
--44
+"Safety pin",
+1849
 ],
 [
-"Vesuvius buries Pompeii",
-79
+"Moby-Dick published",
+1851
 ],
 [
-"Colosseum opens",
-80
+"Origin of Species published",
+1859
 ],
 [
-"Fall of Western Roman Empire",
-476
+"Civil War begins",
+1861
 ],
 [
-"Vikings raid Lindisfarne",
-793
+"Lincoln assassinated",
+1865
 ],
+[
+"Transcontinental railroad",
+1869
+],
+[
+"Yellowstone National Park",
+1872
+],
+[
+"Blue jeans",
+1873
+],
+[
+"Telephone",
+1876
+],
+[
+"Phonograph",
+1877
+],
+[
+"Brooklyn Bridge opens",
+1883
+],
+[
+"Statue of Liberty",
+1886
+],
+[
+"Coca-Cola",
+1886
+],
+[
+"Nintendo founded",
+1889
+],
+[
+"Basketball",
+1891
+],
+[
+"Ellis Island opens",
+1892
+],
+[
+"First modern Olympics",
+1896
+],
+[
+"First Nobel Prizes",
+1901
+],
+[
+"Wright brothers' first flight",
+1903
+],
+[
+"Ford Model T",
+1908
+],
+[
+"Titanic sinks",
+1912
+],
+[
+"Oreo cookie",
+1912
+],
+[
+"Crossword puzzle",
+1913
+],
+[
+"Panama Canal opens",
+1914
+],
+[
+"US women get the vote",
+1920
+],
+[
+"King Tut's tomb found",
+1922
+],
+[
+"Mickey Mouse",
+1928
+],
+[
+"Wall Street Crash",
+1929
+],
+[
+"Pluto discovered",
+1930
+],
+[
+"Empire State Building opens",
+1931
+],
+[
+"Golden Gate Bridge opens",
+1937
+],
+[
+"Hindenburg disaster",
+1937
+],
+[
+"Pearl Harbor attack",
+1941
+],
+[
+"M&M's",
+1941
+],
+[
+"D-Day",
+1944
+],
+[
+"Jackie Robinson's MLB debut",
+1947
+],
+[
+"Disneyland opens",
+1955
+],
+[
+"Sputnik launched",
+1957
+],
+[
+"Barbie",
+1959
+],
+[
+"Hawaii becomes a state",
+1959
+],
+[
+"JFK assassinated",
+1963
+],
+[
+"First Super Bowl",
+1967
+],
+[
+"Moon landing",
+1969
+],
+[
+"Woodstock",
+1969
+],
+[
+"Starbucks founded",
+1971
+],
+[
+"Pong",
+1972
+],
+[
+"Microsoft founded",
+1975
+],
+[
+"Star Wars released",
+1977
+],
+[
+"Pac-Man",
+1980
+],
+[
+"MTV launches",
+1981
+],
+[
+"Chernobyl disaster",
+1986
+],
+[
+"Game Boy",
+1989
+],
+[
+"Berlin Wall falls",
+1989
+],
+[
+"First text message",
+1992
+],
+[
+"Amazon founded",
+1994
+],
+[
+"Toy Story",
+1995
+],
+[
+"First Harry Potter book",
+1997
+],
+[
+"Netflix founded",
+1997
+],
+[
+"Google",
+1998
+],
+[
+"Wikipedia",
+2001
+],
+[
+"Tesla founded",
+2003
+],
+[
+"Facebook",
+2004
+],
+[
+"YouTube",
+2005
+],
+[
+"Twitter",
+2006
+],
+[
+"iPhone",
+2007
+],
+[
+"Instagram",
+2010
+],
+[
+"Candy Crush",
+2012
+],
+[
+"Pokémon Go",
+2016
+],
+[
+"Fortnite",
+2017
+],
+[
+"WHO declares COVID pandemic",
+2020
+],
+[
+"Webb Space Telescope launched",
+2021
+],
+[
+"ChatGPT",
+2022
+],
+[
+"Queen Elizabeth II dies",
+2022
+]
+],
+"hue": 45
+},
+{
+"id": "year_early",
+"group": "year",
+"name": "Which came first",
+"low": "Earliest",
+"high": "Latest",
+"less": "earlier",
+"more": "later",
+"scale": "linear",
+"pool": "daily",
+"fmt": "year",
+"items": [
 [
 "Battle of Hastings",
 1066
 ],
 [
-"University of Bologna",
-1088
+"First Crusade begins",
+1096
 ],
 [
 "Leaning Tower of Pisa begun",
 1173
 ],
 [
+"Genghis Khan takes power",
+1206
+],
+[
 "Magna Carta",
 1215
 ],
 [
-"Aztecs found Tenochtitlan",
-1325
+"Hundred Years' War begins",
+1337
 ],
 [
 "Black Death reaches Europe",
 1347
+],
+[
+"Joan of Arc burned",
+1431
 ],
 [
 "Fall of Constantinople",
@@ -94,23 +390,51 @@ export const AXES = [
 1503
 ],
 [
+"Michelangelo's David finished",
+1504
+],
+[
+"Henry VIII becomes king",
+1509
+],
+[
 "Luther's 95 Theses",
 1517
+],
+[
+"Magellan sets sail",
+1519
+],
+[
+"Cortés conquers the Aztecs",
+1521
 ],
 [
 "Shakespeare born",
 1564
 ],
 [
-"Telescope",
+"Spanish Armada",
+1588
+],
+[
+"Jamestown founded",
+1607
+],
+[
+"Telescope invented",
 1608
+],
+[
+"King James Bible",
+1611
 ],
 [
 "Mayflower lands",
 1620
 ],
 [
-"Harvard University",
+"Harvard founded",
 1636
 ],
 [
@@ -118,266 +442,63 @@ export const AXES = [
 1666
 ],
 [
+"Bach born",
+1685
+],
+[
+"Salem witch trials",
+1692
+],
+[
+"Yale founded",
+1701
+],
+[
+"Blackbeard killed",
+1718
+],
+[
+"Franklin's kite experiment",
+1752
+],
+[
 "Mozart born",
 1756
+],
+[
+"Boston Massacre",
+1770
+],
+[
+"Boston Tea Party",
+1773
+],
+[
+"Battles of Lexington & Concord",
+1775
 ],
 [
 "US Declaration of Independence",
 1776
 ],
 [
-"Hot air balloon flight",
+"First hot air balloon flight",
 1783
+],
+[
+"US Constitution signed",
+1787
 ],
 [
 "Storming of the Bastille",
 1789
-],
-[
-"Guillotine",
-1792
-],
-[
-"First vaccine",
-1796
-],
-[
-"Rosetta Stone found",
-1799
-],
-[
-"Battery",
-1800
-],
-[
-"Fax machine",
-1843
-],
-[
-"Safety pin",
-1849
-],
-[
-"Toilet paper sold in packs",
-1857
-],
-[
-"London Underground opens",
-1863
-],
-[
-"Lincoln assassinated",
-1865
-],
-[
-"Traffic light",
-1868
-],
-[
-"Blue jeans",
-1873
-],
-[
-"Telephone",
-1876
-],
-[
-"Coca-Cola",
-1886
-],
-[
-"Statue of Liberty",
-1886
-],
-[
-"Eiffel Tower",
-1889
-],
-[
-"Nintendo founded",
-1889
-],
-[
-"Basketball",
-1891
-],
-[
-"NZ women win the vote",
-1893
-],
-[
-"First modern Olympics",
-1896
-],
-[
-"First Nobel Prizes",
-1901
-],
-[
-"Airplane",
-1903
-],
-[
-"Ford Model T",
-1908
-],
-[
-"Titanic sinks",
-1912
-],
-[
-"Crossword puzzle",
-1913
-],
-[
-"Last passenger pigeon dies",
-1914
-],
-[
-"Tutankhamun's tomb found",
-1922
-],
-[
-"Sliced bread",
-1928
-],
-[
-"Mickey Mouse",
-1928
-],
-[
-"Penicillin",
-1928
-],
-[
-"Pluto discovered",
-1930
-],
-[
-"First FIFA World Cup",
-1930
-],
-[
-"Empire State Building opens",
-1931
-],
-[
-"Last Tasmanian tiger dies",
-1936
-],
-[
-"Pearl Harbor attack",
-1941
-],
-[
-"Disneyland opens",
-1955
-],
-[
-"Sputnik launched",
-1957
-],
-[
-"Lego brick",
-1958
-],
-[
-"Barbie",
-1959
-],
-[
-"First person in space",
-1961
-],
-[
-"ATM",
-1967
-],
-[
-"First heart transplant",
-1967
-],
-[
-"Moon landing",
-1969
-],
-[
-"Pong",
-1972
-],
-[
-"Rubik's Cube",
-1974
-],
-[
-"Last guillotine execution",
-1977
-],
-[
-"Star Wars released",
-1977
-],
-[
-"Walkman",
-1979
-],
-[
-"Smallpox eradicated",
-1980
-],
-[
-"Tetris",
-1984
-],
-[
-"Berlin Wall falls",
-1989
-],
-[
-"First text message",
-1992
-],
-[
-"Dolly the sheep born",
-1996
-],
-[
-"First Harry Potter book",
-1997
-],
-[
-"Google",
-1998
-],
-[
-"Wikipedia",
-2001
-],
-[
-"Facebook",
-2004
-],
-[
-"YouTube",
-2005
-],
-[
-"iPhone",
-2007
-],
-[
-"Instagram",
-2010
-],
-[
-"ChatGPT",
-2022
 ]
 ],
 "hue": 45
 },
 {
-"id": "area",
+"id": "area_l",
+"group": "area",
 "name": "Land area",
 "low": "Smallest",
 "high": "Biggest",
@@ -387,102 +508,6 @@ export const AXES = [
 "pool": "daily",
 "fmt": "km2",
 "items": [
-[
-"Tennis court (doubles)",
-0.000261
-],
-[
-"NFL field (with end zones)",
-0.00535
-],
-[
-"World Cup football pitch",
-0.00714
-],
-[
-"Great Pyramid of Giza (base)",
-0.053
-],
-[
-"Alcatraz Island",
-0.089
-],
-[
-"Vatican City",
-0.49
-],
-[
-"Forbidden City",
-0.72
-],
-[
-"Hyde Park (London)",
-1.42
-],
-[
-"Monaco",
-2.08
-],
-[
-"Central Park",
-3.41
-],
-[
-"Heathrow Airport",
-12.27
-],
-[
-"Loch Ness",
-56
-],
-[
-"Manhattan",
-59.1
-],
-[
-"Walt Disney World",
-101
-],
-[
-"Paris",
-105.4
-],
-[
-"San Francisco",
-121.5
-],
-[
-"Easter Island",
-163.6
-],
-[
-"Lake Tahoe",
-490
-],
-[
-"Singapore",
-735
-],
-[
-"New York City",
-778.3
-],
-[
-"Los Angeles",
-1216
-],
-[
-"Rome",
-1287
-],
-[
-"Greater London",
-1572
-],
-[
-"Yosemite",
-3082.7
-],
 [
 "Long Island",
 3629
@@ -494,6 +519,10 @@ export const AXES = [
 [
 "Grand Canyon NP",
 4862.9
+],
+[
+"Everglades NP",
+6106.5
 ],
 [
 "Delaware",
@@ -512,12 +541,24 @@ export const AXES = [
 10432
 ],
 [
+"Jamaica",
+10991
+],
+[
 "Death Valley NP",
 13793.3
 ],
 [
-"Israel",
-21937
+"Connecticut",
+14357
+],
+[
+"Lake Ontario",
+19011
+],
+[
+"New Jersey",
+22591
 ],
 [
 "Sicily",
@@ -528,16 +569,32 @@ export const AXES = [
 28313
 ],
 [
-"Lake Baikal",
-31722
+"Belgium",
+30528
 ],
 [
-"Wrangell–St. Elias NP",
-33682.6
+"Maryland",
+32131
+],
+[
+"Taiwan",
+36197
 ],
 [
 "Netherlands",
 41865
+],
+[
+"Costa Rica",
+51180
+],
+[
+"Lake Michigan",
+57800
+],
+[
+"West Virginia",
+62756
 ],
 [
 "Tasmania",
@@ -548,28 +605,395 @@ export const AXES = [
 82100
 ],
 [
+"Portugal",
+92090
+],
+[
 "Iceland",
 103000
+],
+[
+"Cuba",
+109884
+],
+[
+"Ohio",
+116098
+],
+[
+"Greece",
+131957
+],
+[
+"New York State",
+141297
+],
+[
+"Illinois",
+149995
 ],
 [
 "Florida",
 170312
 ],
 [
+"Washington State",
+184661
+],
+[
 "Great Britain",
 209331
+],
+[
+"Minnesota",
+225163
 ],
 [
 "United Kingdom",
 244376
 ],
 [
+"Oregon",
+254799
+],
+[
+"New Zealand",
+268838
+],
+[
+"Nevada",
+286382
+]
+],
+"gapStart": 0.135511339252374,
+"gapEnd": 0.04,
+"hue": 158
+},
+{
+"id": "area_m",
+"group": "area",
+"name": "Land area",
+"low": "Smallest",
+"high": "Biggest",
+"less": "smaller",
+"more": "bigger",
+"scale": "log",
+"pool": "daily",
+"fmt": "km2",
+"items": [
+[
+"Macau",
+33
+],
+[
+"Bermuda",
+54
+],
+[
+"Manhattan",
+59.1
+],
+[
+"Miami",
+93.23
+],
+[
+"Walt Disney World",
+101
+],
+[
+"Paris",
+105.4
+],
+[
+"San Francisco",
+121.5
+],
+[
+"Denver Airport",
+135.7
+],
+[
+"Bryce Canyon National Park",
+145.0
+],
+[
+"Easter Island",
+163.6
+],
+[
+"Washington, D.C.",
+177
+],
+[
+"Acadia National Park",
+198.6
+],
+[
+"Seattle",
+218
+],
+[
+"Martha's Vineyard",
+250
+],
+[
+"Maldives",
+300
+],
+[
+"Malta",
+315
+],
+[
+"Las Vegas",
+368
+],
+[
+"Denver",
+397
+],
+[
+"Barbados",
+431
+],
+[
+"Lake Tahoe",
+490
+],
+[
+"Guam",
+541
+],
+[
+"Chicago",
+590
+],
+[
+"Singapore",
+744.3
+],
+[
+"New York City",
+778.3
+],
+[
+"San Diego",
+845
+],
+[
+"Mount Rainier National Park",
+956.6
+],
+[
+"Hong Kong",
+1114
+],
+[
+"Los Angeles",
+1216
+],
+[
+"Rome",
+1287
+],
+[
+"Oahu",
+1545.4
+],
+[
+"Houston",
+1660
+],
+[
+"Maui",
+1883
+],
+[
+"Great Smoky Mountains NP",
+2114.2
+],
+[
+"Luxembourg",
+2586
+],
+[
+"Yosemite",
+3082.7
+],
+[
+"Joshua Tree National Park",
+3217.9
+]
+],
+"gapStart": 0.1420756145633342,
+"gapEnd": 0.04,
+"hue": 158
+},
+{
+"id": "area_s",
+"group": "area",
+"name": "Land area",
+"low": "Smallest",
+"high": "Biggest",
+"less": "smaller",
+"more": "bigger",
+"scale": "log",
+"pool": "daily",
+"fmt": "km2",
+"items": [
+[
+"Great Pyramid of Giza",
+0.053
+],
+[
+"Liberty Island",
+0.0596
+],
+[
+"Alcatraz Island",
+0.089
+],
+[
+"Ellis Island",
+0.111
+],
+[
+"Boston Common",
+0.202
+],
+[
+"Tiananmen Square",
+0.216
+],
+[
+"The Kremlin",
+0.277
+],
+[
+"Gateway Arch National Park",
+0.368
+],
+[
+"Magic Kingdom",
+0.433
+],
+[
+"Vatican City",
+0.49
+],
+[
+"Roosevelt Island",
+0.59
+],
+[
+"Forbidden City",
+0.72
+],
+[
+"Bronx Zoo",
+1.07
+],
+[
+"Epcot",
+1.23
+],
+[
+"Hyde Park (London)",
+1.42
+],
+[
+"Monaco",
+2.084
+],
+[
+"Disney's Animal Kingdom",
+2.35
+],
+[
+"Arlington National Cemetery",
+2.59
+],
+[
+"Central Park",
+3.41
+],
+[
+"Golden Gate Park",
+4.12
+],
+[
+"Balboa Park (San Diego)",
+4.86
+],
+[
+"Gibraltar",
+6.8
+],
+[
+"Newark Airport",
+8.2
+],
+[
+"Boston Logan Airport",
+9.65
+],
+[
+"Heathrow Airport",
+12.27
+],
+[
+"LAX",
+14.16
+],
+[
+"Griffith Park",
+17.44
+],
+[
+"Atlanta Airport",
+19.0
+],
+[
+"Nauru",
+21
+],
+[
+"Tuvalu",
+26
+]
+],
+"gapStart": 0.19219267702643064,
+"gapEnd": 0.04,
+"hue": 158
+},
+{
+"id": "area_xl",
+"group": "area",
+"name": "Land area",
+"low": "Smallest",
+"high": "Biggest",
+"less": "smaller",
+"more": "bigger",
+"scale": "log",
+"pool": "daily",
+"fmt": "km2",
+"items": [
+[
+"Colorado",
+269601
+],
+[
 "Italy",
 302068
 ],
 [
-"Caspian Sea",
-371000
+"Vietnam",
+331340
+],
+[
+"Germany",
+357581
 ],
 [
 "Japan",
@@ -578,6 +1002,22 @@ export const AXES = [
 [
 "California",
 423967
+],
+[
+"Sweden",
+450295
+],
+[
+"Spain",
+505370
+],
+[
+"Madagascar",
+587041
+],
+[
+"Afghanistan",
+652864
 ],
 [
 "Texas",
@@ -592,36 +1032,64 @@ export const AXES = [
 783562
 ],
 [
-"Gobi Desert",
-1295000
+"Nigeria",
+923768
+],
+[
+"Egypt",
+1001450
+],
+[
+"Colombia",
+1138910
+],
+[
+"Hudson Bay",
+1230000
+],
+[
+"Peru",
+1285216
 ],
 [
 "Mongolia",
 1564116
 ],
 [
+"Iran",
+1648195
+],
+[
 "Alaska",
 1723337
 ],
 [
-"Indonesia",
-1904569
+"Mexico",
+1964375
 ],
 [
 "Greenland",
 2166086
 ],
 [
-"DR Congo",
-2344858
-],
-[
 "Algeria",
 2381741
 ],
 [
+"Mediterranean Sea",
+2500000
+],
+[
+"Argentina",
+2780400
+],
+[
 "India",
 3287263
+],
+[
+"European Union",
+4225104
 ],
 [
 "Australia",
@@ -630,10 +1098,6 @@ export const AXES = [
 [
 "Brazil",
 8510346
-],
-[
-"Sahara Desert",
-9200000
 ],
 [
 "China",
@@ -648,14 +1112,17 @@ export const AXES = [
 14200000
 ],
 [
-"Russia",
-17098246
+"Surface of Pluto",
+17744430
 ]
 ],
+"gapStart": 0.12988146817335805,
+"gapEnd": 0.04,
 "hue": 158
 },
 {
 "id": "latitude",
+"group": "latitude",
 "name": "Furthest north",
 "low": "Furthest south",
 "high": "Furthest north",
@@ -666,242 +1133,309 @@ export const AXES = [
 "fmt": "deg",
 "items": [
 [
-"McMurdo Station, Antarctica",
--77.85
-],
-[
-"Ushuaia",
--54.81
-],
-[
-"Wellington",
--41.29
-],
-[
-"Buenos Aires",
--34.6
-],
-[
-"Cape Town",
--33.93
-],
-[
-"Sydney Opera House",
--33.86
-],
-[
-"Easter Island",
--27.12
-],
-[
-"Uluru",
--25.34
-],
-[
-"Christ the Redeemer statue",
--22.95
-],
-[
-"Victoria Falls",
--17.92
-],
-[
-"Machu Picchu",
--13.16
-],
-[
-"Lima",
--12.06
-],
-[
-"Summit of Kilimanjaro",
--3.08
-],
-[
-"Nairobi",
--1.29
-],
-[
-"Quito",
--0.22
-],
-[
-"Singapore",
-1.28
-],
-[
-"Lagos",
-6.46
-],
-[
-"Angkor Wat",
-13.41
+"Mumbai",
+19.1
 ],
 [
 "Mexico City",
-19.43
-],
-[
-"Chichen Itza",
-20.68
+19.4
 ],
 [
 "Honolulu",
 21.3
 ],
 [
+"Mecca",
+21.4
+],
+[
 "Hong Kong",
 22.3
 ],
 [
-"Burj Khalifa",
+"Havana",
+23.1
+],
+[
+"Key West",
+24.6
+],
+[
+"Dubai",
 25.2
 ],
 [
 "Miami",
-25.77
+25.8
 ],
 [
 "Taj Mahal",
-27.18
+27.2
 ],
 [
-"Summit of Mount Everest",
-27.99
+"Mount Everest",
+28.0
 ],
 [
 "Walt Disney World",
-28.39
+28.4
+],
+[
+"New Delhi",
+28.6
+],
+[
+"Houston",
+29.8
 ],
 [
 "Great Pyramid of Giza",
-29.98
+30.0
 ],
 [
-"Petra",
-30.33
+"Austin",
+30.3
+],
+[
+"Shanghai",
+31.2
+],
+[
+"Jerusalem",
+31.8
+],
+[
+"San Diego",
+32.7
+],
+[
+"Dallas",
+32.8
+],
+[
+"Phoenix",
+33.4
+],
+[
+"Atlanta",
+33.7
+],
+[
+"Disneyland",
+33.8
 ],
 [
 "Hollywood Sign",
-34.13
+34.1
+],
+[
+"Kyoto",
+35.0
+],
+[
+"Mount Fuji",
+35.4
 ],
 [
 "Tokyo",
-35.69
+35.7
 ],
 [
-"Golden Gate Bridge",
-37.82
+"Hoover Dam",
+36.0
+],
+[
+"Las Vegas",
+36.2
+],
+[
+"Seoul",
+37.6
+],
+[
+"San Francisco",
+37.8
+],
+[
+"Athens",
+38.0
+],
+[
+"Lisbon",
+38.7
+],
+[
+"Washington, D.C.",
+38.9
+],
+[
+"Denver",
+39.7
 ],
 [
 "Beijing",
-39.91
+39.9
+],
+[
+"Philadelphia",
+40.0
 ],
 [
 "Madrid",
-40.42
+40.4
 ],
 [
 "New York City",
-40.71
+40.7
+],
+[
+"Salt Lake City",
+40.8
 ],
 [
 "Istanbul",
-41.01
+41.0
+],
+[
+"Barcelona",
+41.4
 ],
 [
 "Rome",
-41.89
+41.9
+],
+[
+"Detroit",
+42.3
+],
+[
+"Boston",
+42.4
 ],
 [
 "Niagara Falls",
-43.08
+43.1
 ],
 [
-"Leaning Tower of Pisa",
-43.72
+"Toronto",
+43.7
 ],
 [
 "Mount Rushmore",
-43.88
+43.9
 ],
 [
 "Old Faithful",
-44.46
+44.5
+],
+[
+"Minneapolis",
+45.0
 ],
 [
 "Venice",
-45.44
+45.4
 ],
 [
 "Montreal",
-45.51
+45.5
+],
+[
+"Matterhorn",
+46.0
 ],
 [
 "Seattle",
 47.6
 ],
 [
-"Eiffel Tower",
-48.86
+"Munich",
+48.1
+],
+[
+"Paris",
+48.9
 ],
 [
 "Vancouver",
-49.26
+49.3
+],
+[
+"Prague",
+50.1
 ],
 [
 "Calgary",
-51.05
+51.0
 ],
 [
 "Stonehenge",
-51.18
+51.2
 ],
 [
 "London",
-51.51
+51.5
 ],
 [
-"Brandenburg Gate",
-52.52
+"Amsterdam",
+52.4
+],
+[
+"Berlin",
+52.5
 ],
 [
 "Dublin",
-53.35
+53.3
+],
+[
+"Copenhagen",
+55.7
 ],
 [
 "Moscow",
-55.76
+55.8
+],
+[
+"Edinburgh",
+56.0
+],
+[
+"Stockholm",
+59.3
 ],
 [
 "Oslo",
-59.91
+59.9
+],
+[
+"Helsinki",
+60.2
 ],
 [
 "Anchorage",
-61.22
+61.2
 ],
 [
-"Summit of Denali",
-63.07
+"Denali",
+63.1
 ],
 [
-"Reykjavík",
-64.15
+"Reykjavik",
+64.1
 ],
 [
-"Tromsø",
-69.65
-],
-[
-"Longyearbyen, Svalbard",
-78.22
+"Fairbanks",
+64.8
 ]
 ],
+"gapStart": 3.264285714285714,
+"gapEnd": 0.5,
 "hue": 295
 },
 {
-"id": "weight",
+"id": "weight_l",
+"group": "weight",
 "name": "Weight",
 "low": "Lightest",
 "high": "Heaviest",
@@ -912,116 +1446,32 @@ export const AXES = [
 "fmt": "kg",
 "items": [
 [
-"Worker honeybee",
-0.0001
-],
-[
-"US dollar bill",
-0.001
-],
-[
-"US penny",
-0.0025
-],
-[
-"Ruby-throated hummingbird",
-0.0036
-],
-[
-"Sheet of A4 paper (80 gsm)",
-0.005
-],
-[
-"Hope Diamond",
-0.0091
-],
-[
-"AA battery",
-0.023
-],
-[
-"Golf ball",
-0.0459
-],
-[
-"Tennis ball",
-0.058
-],
-[
-"Baseball",
-0.145
-],
-[
-"iPhone 15",
-0.171
-],
-[
-"Soccer ball (size 5)",
-0.43
-],
-[
-"Paris 2024 gold medal",
-0.529
-],
-[
-"Basketball",
-0.62
-],
-[
-"Litre of milk",
-1.03
-],
-[
-"Cubic metre of air",
-1.225
-],
-[
-"Ostrich egg",
-1.4
-],
-[
-"Oscar statuette",
-3.85
-],
-[
-"FIFA World Cup Trophy",
-6.175
-],
-[
-"Men's shot put",
-7.26
-],
-[
-"Mute swan (male)",
-11
-],
-[
-"Stanley Cup",
-15.5
-],
-[
-"Litre of gold",
-19.3
-],
-[
 "Adult male ostrich",
 115
-],
-[
-"Blue whale's heart",
-180
 ],
 [
 "Adult male lion",
 190
 ],
 [
-"Thoroughbred racehorse",
+"Apollo moon buggy",
+210
+],
+[
+"Wright brothers' first plane",
+274
+],
+[
+"Racehorse",
 500
 ],
 [
-"Holstein dairy cow",
+"Dairy cow",
 680
+],
+[
+"Curiosity Mars rover",
+899
 ],
 [
 "Liberty Bell",
@@ -1032,8 +1482,24 @@ export const AXES = [
 1192
 ],
 [
+"DeLorean",
+1233
+],
+[
+"NASCAR race car",
+1451
+],
+[
 "Adult male white rhino",
 2300
+],
+[
+"Charging Bull statue",
+3200
+],
+[
+"Monster Jam truck",
+5443
 ],
 [
 "Adult male African elephant",
@@ -1048,24 +1514,36 @@ export const AXES = [
 13700
 ],
 [
+"Apollo 11 lunar module",
+15200
+],
+[
+"Fully loaded semi truck",
+36287
+],
+[
 "Adult male sperm whale",
 45000
 ],
 [
-"M1A2 Abrams tank",
-62000
+"M1 Abrams tank",
+66800
 ],
 [
-"Boeing 737-800 (max takeoff)",
-79010
+"Space Shuttle orbiter",
+78000
+],
+[
+"Lincoln Memorial statue",
+154200
+],
+[
+"Heaviest blue whale ever",
+190000
 ],
 [
 "Statue of Liberty",
 204000
-],
-[
-"Boeing 747-400 (max takeoff)",
-396890
 ],
 [
 "International Space Station",
@@ -1076,66 +1554,170 @@ export const AXES = [
 635000
 ],
 [
+"Falcon Heavy at launch",
+1420000
+],
+[
 "Space Shuttle at launch",
 2030000
 ],
 [
 "Saturn V at launch",
 2970000
-],
-[
-"Eiffel Tower",
-10100000
-],
-[
-"Titanic",
-52310000
-],
-[
-"USS Gerald R. Ford",
-100000000
-],
-[
-"Empire State Building",
-331000000
-],
-[
-"Great Pyramid of Giza",
-6000000000
-],
-[
-"Earth's atmosphere",
-5.15e+18
-],
-[
-"Earth's oceans",
-1.35e+21
-],
-[
-"The Moon",
-7.342e+22
-],
-[
-"Mars",
-6.417e+23
-],
-[
-"Earth",
-5.972e+24
-],
-[
-"Jupiter",
-1.898e+27
-],
-[
-"The Sun",
-1.989e+30
 ]
 ],
+"gapStart": 0.3151470434974,
+"gapEnd": 0.03,
+"hue": 245
+},
+{
+"id": "weight_s",
+"group": "weight",
+"name": "Weight",
+"low": "Lightest",
+"high": "Heaviest",
+"less": "lighter",
+"more": "heavier",
+"scale": "log",
+"pool": "daily",
+"fmt": "kg",
+"items": [
+[
+"AA battery",
+0.023
+],
+[
+"Pickleball",
+0.0243
+],
+[
+"Twinkie",
+0.0385
+],
+[
+"Hershey's chocolate bar",
+0.043
+],
+[
+"Golf ball",
+0.0459
+],
+[
+"Snickers bar",
+0.0527
+],
+[
+"Large egg",
+0.0567
+],
+[
+"Tennis ball",
+0.058
+],
+[
+"Stick of butter",
+0.1134
+],
+[
+"Baseball",
+0.145
+],
+[
+"Hockey puck",
+0.163
+],
+[
+"iPhone 15",
+0.171
+],
+[
+"Softball",
+0.1875
+],
+[
+"Volleyball",
+0.27
+],
+[
+"NFL football",
+0.411
+],
+[
+"Soccer ball",
+0.43
+],
+[
+"Paris 2024 gold medal",
+0.529
+],
+[
+"Basketball",
+0.62
+],
+[
+"Men's javelin",
+0.8
+],
+[
+"Liter of water",
+1.0
+],
+[
+"13-inch MacBook Air",
+1.23
+],
+[
+"Ostrich egg",
+1.4
+],
+[
+"Bowling pin",
+1.6
+],
+[
+"Men's discus",
+2.0
+],
+[
+"Super Bowl trophy",
+3.2
+],
+[
+"Oscar statuette",
+3.85
+],
+[
+"Women's shot put",
+4.0
+],
+[
+"World Cup trophy",
+6.175
+],
+[
+"Men's shot put",
+7.26
+],
+[
+"World Series trophy",
+13.6
+],
+[
+"Stanley Cup",
+15.5
+],
+[
+"Men's Olympic barbell",
+20.0
+]
+],
+"gapStart": 0.2099501542604563,
+"gapEnd": 0.02,
 "hue": 245
 },
 {
 "id": "calories",
+"group": "calories",
 "name": "Calories",
 "low": "Fewest calories",
 "high": "Most calories",
@@ -1146,42 +1728,6 @@ export const AXES = [
 "fmt": "kcal",
 "items": [
 [
-"Single blueberry",
-0.8
-],
-[
-"Cherry tomato",
-3
-],
-[
-"Medium strawberry",
-4
-],
-[
-"Medium celery stalk",
-6
-],
-[
-"Almond (single nut)",
-7
-],
-[
-"McDonald's apple slices",
-15
-],
-[
-"1 tsp sugar",
-16
-],
-[
-"Hershey's Kiss",
-22
-],
-[
-"Medium carrot",
-25
-],
-[
 "Oreo cookie",
 53
 ],
@@ -1190,39 +1736,27 @@ export const AXES = [
 62
 ],
 [
-"1 tbsp honey",
-64
-],
-[
 "Large egg",
 72
 ],
 [
-"1 tbsp peanut butter",
-94
+"Fun-size Snickers",
+80
 ],
 [
-"Medium apple",
+"Can of Michelob Ultra",
 95
-],
-[
-"Shot of vodka (1.5 oz)",
-97
-],
-[
-"1 tbsp butter",
-102
 ],
 [
 "Medium banana",
 105
 ],
 [
-"Can of Red Bull (250 ml)",
+"Can of Red Bull (8.4 oz)",
 110
 ],
 [
-"1 tbsp olive oil",
+"Tablespoon of olive oil",
 119
 ],
 [
@@ -1230,23 +1764,27 @@ export const AXES = [
 125
 ],
 [
-"Can of Coca-Cola (355 ml)",
+"Can of Coke (12 oz)",
 140
 ],
 [
-"1 cup whole milk",
-149
+"Can of Budweiser",
+145
+],
+[
+"Can of Pepsi (12 oz)",
+150
 ],
 [
 "Medium baked potato",
 161
 ],
 [
-"4-piece Chicken McNuggets",
+"Taco Bell Crunchy Taco",
 170
 ],
 [
-"Krispy Kreme Original Glazed",
+"Krispy Kreme glazed donut",
 190
 ],
 [
@@ -1254,70 +1792,101 @@ export const AXES = [
 200
 ],
 [
-"1 cup cooked white rice",
-205
-],
-[
-"Reese's Cups (2-cup pack)",
+"Reese's Cups (2-pack)",
 210
 ],
 [
-"McDonald's baked apple pie",
+"Can of Monster (16 oz)",
 230
 ],
 [
-"Snickers bar (52.7 g)",
+"Dunkin' glazed donut",
+240
+],
+[
+"Snickers bar",
 250
+],
+[
+"Bottle of Mountain Dew (20 oz)",
+290
 ],
 [
 "Egg McMuffin",
 310
 ],
 [
+"Auntie Anne's Original Pretzel",
+340
+],
+[
+"Arby's Classic Roast Beef",
+360
+],
+[
 "Grande Caramel Frappuccino",
 380
 ],
 [
-"Oreo McFlurry (regular)",
+"10-piece Chicken McNuggets",
 410
+],
+[
+"Chick-fil-A Chicken Sandwich",
+420
 ],
 [
 "Large McDonald's fries",
 480
 ],
 [
-"Quarter Pounder with Cheese",
-520
+"Panda Express Orange Chicken",
+490
+],
+[
+"Taco Bell Crunchwrap Supreme",
+530
 ],
 [
 "Big Mac",
 580
 ],
 [
+"In-N-Out Double-Double",
+610
+],
+[
 "Burger King Whopper",
 670
+],
+[
+"Popeyes Chicken Sandwich",
+700
 ],
 [
 "Double Quarter Pounder",
 740
 ],
 [
-"Large McDonald's choc. shake",
-800
+"Cinnabon Classic Roll",
+880
 ],
 [
 "Wendy's Baconator",
-960
+930
 ],
 [
-"Big Breakfast with Hotcakes",
-1340
+"Ben & Jerry's Half Baked pint",
+1120
 ]
 ],
+"gapStart": 0.09463872521924233,
+"gapEnd": 0.012,
 "hue": 210
 },
 {
 "id": "born",
+"group": "born",
 "name": "Who was born first",
 "low": "Born first",
 "high": "Born last",
@@ -1328,9 +1897,392 @@ export const AXES = [
 "fmt": "year",
 "items": [
 [
-"Marco Polo",
-1254
+"Walt Disney",
+1901
 ],
+[
+"Louis Armstrong",
+1901
+],
+[
+"Dr. Seuss",
+1904
+],
+[
+"John Wayne",
+1907
+],
+[
+"Frida Kahlo",
+1907
+],
+[
+"Mother Teresa",
+1910
+],
+[
+"Ronald Reagan",
+1911
+],
+[
+"Lucille Ball",
+1911
+],
+[
+"Julia Child",
+1912
+],
+[
+"Rosa Parks",
+1913
+],
+[
+"Frank Sinatra",
+1915
+],
+[
+"John F. Kennedy",
+1917
+],
+[
+"Nelson Mandela",
+1918
+],
+[
+"Jackie Robinson",
+1919
+],
+[
+"Betty White",
+1922
+],
+[
+"Jimmy Carter",
+1924
+],
+[
+"Queen Elizabeth II",
+1926
+],
+[
+"Marilyn Monroe",
+1926
+],
+[
+"Andy Warhol",
+1928
+],
+[
+"Mister Rogers",
+1928
+],
+[
+"Martin Luther King Jr.",
+1929
+],
+[
+"Anne Frank",
+1929
+],
+[
+"Clint Eastwood",
+1930
+],
+[
+"Neil Armstrong",
+1930
+],
+[
+"Elizabeth Taylor",
+1932
+],
+[
+"Johnny Cash",
+1932
+],
+[
+"Elvis Presley",
+1935
+],
+[
+"Dalai Lama",
+1935
+],
+[
+"Morgan Freeman",
+1937
+],
+[
+"John Lennon",
+1940
+],
+[
+"Bob Dylan",
+1941
+],
+[
+"Paul McCartney",
+1942
+],
+[
+"Muhammad Ali",
+1942
+],
+[
+"Mick Jagger",
+1943
+],
+[
+"Robert De Niro",
+1943
+],
+[
+"Bob Marley",
+1945
+],
+[
+"Donald Trump",
+1946
+],
+[
+"Dolly Parton",
+1946
+],
+[
+"Arnold Schwarzenegger",
+1947
+],
+[
+"Elton John",
+1947
+],
+[
+"King Charles III",
+1948
+],
+[
+"Meryl Streep",
+1949
+],
+[
+"Stevie Wonder",
+1950
+],
+[
+"Robin Williams",
+1951
+],
+[
+"Oprah Winfrey",
+1954
+],
+[
+"Jackie Chan",
+1954
+],
+[
+"Bill Gates",
+1955
+],
+[
+"Steve Jobs",
+1955
+],
+[
+"Tom Hanks",
+1956
+],
+[
+"Michael Jackson",
+1958
+],
+[
+"Madonna",
+1958
+],
+[
+"Princess Diana",
+1961
+],
+[
+"Barack Obama",
+1961
+],
+[
+"Tom Cruise",
+1962
+],
+[
+"Michael Jordan",
+1963
+],
+[
+"Brad Pitt",
+1963
+],
+[
+"Jeff Bezos",
+1964
+],
+[
+"Keanu Reeves",
+1964
+],
+[
+"J. K. Rowling",
+1965
+],
+[
+"Julia Roberts",
+1967
+],
+[
+"Will Smith",
+1968
+],
+[
+"Jennifer Aniston",
+1969
+],
+[
+"Jay-Z",
+1969
+],
+[
+"Elon Musk",
+1971
+],
+[
+"Dwayne Johnson",
+1972
+],
+[
+"Eminem",
+1972
+],
+[
+"Leonardo DiCaprio",
+1974
+],
+[
+"Tiger Woods",
+1975
+],
+[
+"Tom Brady",
+1977
+],
+[
+"Kobe Bryant",
+1978
+],
+[
+"Kim Kardashian",
+1980
+],
+[
+"Beyoncé",
+1981
+],
+[
+"Serena Williams",
+1981
+],
+[
+"Prince William",
+1982
+],
+[
+"Mark Zuckerberg",
+1984
+],
+[
+"LeBron James",
+1984
+],
+[
+"Cristiano Ronaldo",
+1985
+],
+[
+"Lady Gaga",
+1986
+],
+[
+"Usain Bolt",
+1986
+],
+[
+"Lionel Messi",
+1987
+],
+[
+"Rihanna",
+1988
+],
+[
+"Adele",
+1988
+],
+[
+"Taylor Swift",
+1989
+],
+[
+"Emma Watson",
+1990
+],
+[
+"Ariana Grande",
+1993
+],
+[
+"Justin Bieber",
+1994
+],
+[
+"Zendaya",
+1996
+],
+[
+"Tom Holland",
+1996
+],
+[
+"Simone Biles",
+1997
+],
+[
+"Billie Eilish",
+2001
+],
+[
+"Caitlin Clark",
+2002
+],
+[
+"Greta Thunberg",
+2003
+],
+[
+"Olivia Rodrigo",
+2003
+]
+],
+"hue": 348
+},
+{
+"id": "born_early",
+"group": "born",
+"name": "Who was born first",
+"low": "Born first",
+"high": "Born last",
+"less": "born earlier",
+"more": "born later",
+"scale": "linear",
+"pool": "daily",
+"fmt": "year",
+"items": [
 [
 "Leonardo da Vinci",
 1452
@@ -1342,6 +2294,10 @@ export const AXES = [
 [
 "Michelangelo",
 1475
+],
+[
+"Martin Luther",
+1483
 ],
 [
 "Henry VIII",
@@ -1356,8 +2312,32 @@ export const AXES = [
 1564
 ],
 [
+"Galileo",
+1564
+],
+[
+"Rembrandt",
+1606
+],
+[
+"Louis XIV",
+1638
+],
+[
+"Peter the Great",
+1672
+],
+[
 "Johann Sebastian Bach",
 1685
+],
+[
+"Catherine the Great",
+1729
+],
+[
+"John Adams",
+1735
 ],
 [
 "Thomas Jefferson",
@@ -1408,6 +2388,14 @@ export const AXES = [
 1820
 ],
 [
+"Ulysses S. Grant",
+1822
+],
+[
+"Emily Dickinson",
+1830
+],
+[
 "Mark Twain",
 1835
 ],
@@ -1416,7 +2404,15 @@ export const AXES = [
 1840
 ],
 [
+"Tchaikovsky",
+1840
+],
+[
 "Thomas Edison",
+1847
+],
+[
+"Alexander Graham Bell",
 1847
 ],
 [
@@ -1436,6 +2432,14 @@ export const AXES = [
 1856
 ],
 [
+"Theodore Roosevelt",
+1858
+],
+[
+"Henry Ford",
+1863
+],
+[
 "Marie Curie",
 1867
 ],
@@ -1448,12 +2452,24 @@ export const AXES = [
 1874
 ],
 [
+"Harry Houdini",
+1874
+],
+[
 "Albert Einstein",
 1879
 ],
 [
+"Helen Keller",
+1880
+],
+[
 "Pablo Picasso",
 1881
+],
+[
+"Franklin D. Roosevelt",
+1882
 ],
 [
 "Coco Chanel",
@@ -1472,182 +2488,27 @@ export const AXES = [
 1892
 ],
 [
+"Babe Ruth",
+1895
+],
+[
 "Amelia Earhart",
 1897
 ],
 [
-"Walt Disney",
-1901
+"Al Capone",
+1899
 ],
 [
-"Louis Armstrong",
-1901
-],
-[
-"Frida Kahlo",
-1907
-],
-[
-"Mother Teresa",
-1910
-],
-[
-"Ronald Reagan",
-1911
-],
-[
-"Frank Sinatra",
-1915
-],
-[
-"John F. Kennedy",
-1917
-],
-[
-"Nelson Mandela",
-1918
-],
-[
-"Betty White",
-1922
-],
-[
-"Queen Elizabeth II",
-1926
-],
-[
-"Marilyn Monroe",
-1926
-],
-[
-"Andy Warhol",
-1928
-],
-[
-"Anne Frank",
-1929
-],
-[
-"Martin Luther King Jr.",
-1929
-],
-[
-"Elvis Presley",
-1935
-],
-[
-"Dalai Lama",
-1935
-],
-[
-"Morgan Freeman",
-1937
-],
-[
-"John Lennon",
-1940
-],
-[
-"Bob Dylan",
-1941
-],
-[
-"Muhammad Ali",
-1942
-],
-[
-"Stephen Hawking",
-1942
-],
-[
-"Donald Trump",
-1946
-],
-[
-"Freddie Mercury",
-1946
-],
-[
-"Dolly Parton",
-1946
-],
-[
-"Oprah Winfrey",
-1954
-],
-[
-"Bill Gates",
-1955
-],
-[
-"Michael Jackson",
-1958
-],
-[
-"Princess Diana",
-1961
-],
-[
-"Barack Obama",
-1961
-],
-[
-"Michael Jordan",
-1963
-],
-[
-"J. K. Rowling",
-1965
-],
-[
-"Elon Musk",
-1971
-],
-[
-"Leonardo DiCaprio",
-1974
-],
-[
-"Tiger Woods",
-1975
-],
-[
-"Beyoncé",
-1981
-],
-[
-"Serena Williams",
-1981
-],
-[
-"Mark Zuckerberg",
-1984
-],
-[
-"Cristiano Ronaldo",
-1985
-],
-[
-"Lionel Messi",
-1987
-],
-[
-"Taylor Swift",
-1989
-],
-[
-"Billie Eilish",
-2001
-],
-[
-"Greta Thunberg",
-2003
+"Ernest Hemingway",
+1899
 ]
 ],
 "hue": 348
 },
 {
-"id": "height",
+"id": "height_l",
+"group": "height",
 "name": "Height",
 "low": "Shortest",
 "high": "Tallest",
@@ -1657,82 +2518,6 @@ export const AXES = [
 "pool": "daily",
 "fmt": "m",
 "items": [
-[
-"Lego minifigure",
-0.04
-],
-[
-"Rubik's Cube",
-0.057
-],
-[
-"US soda can (12 oz)",
-0.122
-],
-[
-"Barbie doll",
-0.29
-],
-[
-"Oscar statuette",
-0.343
-],
-[
-"Bowling pin",
-0.381
-],
-[
-"Ping-pong table",
-0.76
-],
-[
-"Tennis net (at centre)",
-0.914
-],
-[
-"Emperor penguin",
-1.1
-],
-[
-"Ice hockey goal",
-1.22
-],
-[
-"Danny DeVito",
-1.47
-],
-[
-"Average US man",
-1.75
-],
-[
-"Shaquille O'Neal",
-2.16
-],
-[
-"Soccer goal",
-2.44
-],
-[
-"Robert Wadlow",
-2.72
-],
-[
-"Basketball hoop",
-3.05
-],
-[
-"Adult male African elephant",
-3.2
-],
-[
-"Routemaster bus",
-4.38
-],
-[
-"Olympic diving platform",
-10
-],
 [
 "Hollywood Sign letters",
 13.7
@@ -1746,20 +2531,28 @@ export const AXES = [
 20
 ],
 [
-"Christ the Redeemer",
+"Disneyland's castle",
+23
+],
+[
+"Lincoln Memorial",
 30
+],
+[
+"Colosseum",
+48
 ],
 [
 "Arc de Triomphe",
 50
 ],
 [
-"Leaning Tower of Pisa",
-56.7
+"Spaceship Earth (Epcot ball)",
+55
 ],
 [
-"Horseshoe Falls, Niagara",
-57
+"Leaning Tower of Pisa",
+56.67
 ],
 [
 "Sydney Opera House",
@@ -1770,56 +2563,100 @@ export const AXES = [
 73
 ],
 [
-"Statue of Liberty",
+"Brooklyn Bridge towers",
+84.8
+],
+[
+"US Capitol",
+88
+],
+[
+"Statue of Liberty (with base)",
 93
 ],
 [
-"Big Ben (Elizabeth Tower)",
+"Big Ben",
 96
+],
+[
+"Victoria Falls",
+108
 ],
 [
 "Saturn V rocket",
 111
 ],
 [
-"Hyperion (tallest tree)",
+"World's tallest tree",
 116
 ],
 [
+"London Eye",
+135
+],
+[
 "Great Pyramid of Giza",
-139
+138.5
 ],
 [
 "Washington Monument",
 169
 ],
 [
+"Space Needle",
+184.4
+],
+[
 "Gateway Arch",
 192
+],
+[
+"Hoover Dam",
+221.4
 ],
 [
 "Golden Gate Bridge towers",
 227
 ],
 [
+"World's tallest Ferris wheel",
+250
+],
+[
+"Transamerica Pyramid",
+260
+],
+[
+"Chrysler Building",
+319
+],
+[
 "Eiffel Tower",
 330
 ],
 [
-"Empire State Building",
-443
+"Stratosphere tower (Las Vegas)",
+350.2
 ],
 [
-"Taipei 101",
-508
+"Empire State Building",
+443.2
+],
+[
+"One World Trade Center",
+541.3
 ],
 [
 "CN Tower",
-553
+553.3
 ],
 [
 "Tokyo Skytree",
 634
+],
+[
+"Yosemite Falls",
+739
 ],
 [
 "Burj Khalifa",
@@ -1828,242 +2665,168 @@ export const AXES = [
 [
 "Angel Falls",
 979
-],
-[
-"Ben Nevis",
-1345
-],
-[
-"Denver's elevation",
-1609
-],
-[
-"Grand Canyon, rim to river",
-1829
-],
-[
-"Machu Picchu's elevation",
-2430
-],
-[
-"Mount Olympus (Greece)",
-2918
-],
-[
-"Mount Fuji",
-3776
-],
-[
-"Matterhorn",
-4478
-],
-[
-"Kilimanjaro",
-5895
-],
-[
-"Mount Everest",
-8849
-],
-[
-"Olympus Mons on Mars",
-21900
-],
-[
-"Felix Baumgartner's jump",
-38969
-],
-[
-"Edge of space (Kármán line)",
-100000
-],
-[
-"Space Station orbit",
-408000
-],
-[
-"GPS satellite orbit",
-20200000
-],
-[
-"Geostationary orbit",
-35786000
-],
-[
-"Distance to the Moon",
-384400000
 ]
 ],
+"gapStart": 0.13243300890333792,
+"gapEnd": 0.02,
 "hue": 85
 },
 {
-"id": "carries",
-"name": "How many it carries",
-"low": "Carries fewest",
-"high": "Carries most",
-"less": "carries fewer",
-"more": "carries more",
+"id": "height_s",
+"group": "height",
+"name": "Height",
+"low": "Shortest",
+"high": "Tallest",
+"less": "shorter",
+"more": "taller",
 "scale": "log",
 "pool": "daily",
-"fmt": "count:people",
+"fmt": "m",
 "items": [
 [
-"Formula 1 car",
-1
+"Barbie doll",
+0.29
 ],
 [
-"Wright Flyer (1903)",
-1
+"Oscar statuette",
+0.343
 ],
 [
-"Tandem bicycle",
-2
+"World Cup trophy",
+0.368
 ],
 [
-"Smart Fortwo",
-2
+"Bowling pin",
+0.381
 ],
 [
-"Apollo command module",
-3
+"Emmy statuette",
+0.394
 ],
 [
-"Cessna 172 (seats)",
-4
+"American Girl doll",
+0.457
 ],
 [
-"Four-man bobsleigh",
-4
+"Shortest man ever",
+0.546
 ],
 [
-"Kon-Tiki raft (crew)",
-6
+"Super Bowl trophy",
+0.56
 ],
 [
-"Space Shuttle (usual crew)",
-7
+"Ping-pong table",
+0.76
 ],
 [
-"Lancaster bomber (crew)",
-7
+"Verne Troyer (Mini-Me)",
+0.81
 ],
 [
-"Rowing eight (with cox)",
-9
+"Stanley Cup",
+0.895
 ],
 [
-"B-29 Superfortress (crew)",
-11
+"Tennis net (at center)",
+0.914
 ],
 [
-"Dragon boat (standard)",
-22
+"Tallest dog ever",
+1.118
 ],
 [
-"London Eye capsule",
-25
+"Ice hockey goal",
+1.22
 ],
 [
-"Peak 2 Peak Gondola cabin",
-28
+"Balance beam",
+1.25
 ],
 [
-"HMS Bounty (crew)",
-44
+"Peter Dinklage",
+1.35
 ],
 [
-"Routemaster bus (seats)",
-64
+"Simone Biles",
+1.42
 ],
 [
-"Titanic lifeboat",
-65
+"Danny DeVito",
+1.47
 ],
 [
-"Hindenburg (passengers)",
-72
+"Average US woman",
+1.613
 ],
 [
-"Mayflower (1620 passengers)",
-102
+"Lionel Messi",
+1.7
 ],
 [
-"Roosevelt Island Tram cabin",
-110
+"Average US man",
+1.75
 ],
 [
-"Ohio-class submarine (crew)",
-155
+"Stephen Curry",
+1.88
 ],
 [
-"Boeing 737-800 (max)",
-189
+"Abraham Lincoln",
+1.93
 ],
 [
-"Greek trireme (crew)",
-200
+"Michael Jordan",
+1.98
 ],
 [
-"SR.N4 hovercraft (Mk III)",
-418
+"LeBron James",
+2.06
 ],
 [
-"USS Constitution (1797 crew)",
-450
+"Shaquille O'Neal",
+2.16
 ],
 [
-"Spruce Goose (troops)",
-750
+"Yao Ming",
+2.29
 ],
 [
-"HMS Victory (full crew)",
-850
+"Soccer goal",
+2.44
 ],
 [
-"Airbus A380 (max)",
-853
+"Big Bird",
+2.49
 ],
 [
-"Eurostar e320 train",
-902
+"Tallest man ever",
+2.72
 ],
 [
-"N700 Shinkansen (16 cars)",
-1323
+"Basketball hoop",
+3.05
 ],
 [
-"First Ferris Wheel (1893)",
-2160
+"Charging Bull (Wall Street)",
+3.4
 ],
 [
-"Queen Mary 2 (passengers)",
-2695
+"Michelangelo's David",
+5.17
 ],
 [
-"Titanic (passengers + crew)",
-3547
-],
-[
-"SS Great Eastern (passengers)",
-4000
-],
-[
-"Nimitz-class carrier (crew)",
-5000
-],
-[
-"Staten Island Ferry (Barberi)",
-6000
-],
-[
-"Icon of the Seas (passengers)",
-7600
+"Lincoln Memorial statue",
+5.8
 ]
 ],
-"hue": 263
+"gapStart": 0.09293071397599866,
+"gapEnd": 0.01,
+"hue": 85
 },
 {
 "id": "speed",
+"group": "speed",
 "name": "Top speed",
 "low": "Slowest",
 "high": "Fastest",
@@ -2074,59 +2837,31 @@ export const AXES = [
 "fmt": "kmh",
 "items": [
 [
-"Tip of Big Ben's minute hand",
-0.0264
-],
-[
-"Curiosity Mars rover",
-0.14
-],
-[
-"Three-toed sloth",
-0.24
-],
-[
-"Galápagos tortoise",
-0.3
-],
-[
-"Bertie, the fastest tortoise",
-1.0
-],
-[
-"Lunokhod 1 moon rover",
-2
-],
-[
-"Greenland shark",
-2.6
-],
-[
-"American cockroach",
+"Cockroach",
 5.4
 ],
 [
-"50 m freestyle record swim",
-8.61
+"Fastest swimmer (50 m record)",
+8.62
 ],
 [
-"Australian tiger beetle",
-9
-],
-[
-"Benz Patent-Motorwagen",
-16
+"Segway (top speed)",
+20.1
 ],
 [
 "Marathon world record pace",
-21.0
+21.19
 ],
 [
 "African elephant",
 25
 ],
 [
-"Hippopotamus",
+"Mile world record pace",
+26.02
+],
+[
+"Hippo",
 30
 ],
 [
@@ -2142,23 +2877,15 @@ export const AXES = [
 44.72
 ],
 [
-"Stephenson's Rocket",
-48
-],
-[
 "Grizzly bear",
 56
 ],
 [
-"Giraffe",
-60
+"Fastest racehorse (record)",
+70.76
 ],
 [
-"Ostrich",
-70
-],
-[
-"Pronghorn",
+"Pronghorn antelope",
 88.5
 ],
 [
@@ -2174,52 +2901,40 @@ export const AXES = [
 144.2
 ],
 [
-"Fastest cricket ball",
-161.3
-],
-[
 "Fastest baseball pitch",
 170.3
 ],
 [
-"Skydiver in freefall",
-200
-],
-[
-"Mallard steam locomotive",
-203
-],
-[
-"Formula Rossa roller coaster",
-240
+"World's fastest roller coaster",
+250
 ],
 [
 "Fastest tennis serve",
 263
 ],
 [
-"Shinkansen E5",
-320
+"Fastest bicycle ride ever",
+296
 ],
 [
 "Peregrine falcon dive",
 389
 ],
 [
-"Bugatti Veyron Super Sport",
-431
+"Fastest wind gust ever",
+408
+],
+[
+"Fastest boat ever",
+511.1
 ],
 [
 "Fastest badminton smash",
 565
 ],
 [
-"Japanese L0 maglev (record)",
+"Fastest train ever (maglev)",
 603
-],
-[
-"P-51 Mustang",
-703
 ],
 [
 "Boeing 747 cruising",
@@ -2230,7 +2945,7 @@ export const AXES = [
 1235
 ],
 [
-"Felix Baumgartner's jump",
+"Skydive from space (Red Bull)",
 1357.6
 ],
 [
@@ -2238,78 +2953,21 @@ export const AXES = [
 1674
 ],
 [
-"Concorde",
-2180
-],
-[
 "AK-47 bullet",
 2574
 ],
 [
-"Moon orbiting Earth",
-3683
-],
-[
-"Sound in seawater",
-5400
-],
-[
-"X-15 rocket plane",
-7274
-],
-[
-"GPS satellite",
-13900
-],
-[
-"Neptune orbiting the Sun",
-19548
-],
-[
-"International Space Station",
-27600
-],
-[
-"Apollo 10 on re-entry",
-39897
-],
-[
-"Jupiter orbiting the Sun",
-47050
-],
-[
-"Voyager 1",
-61200
-],
-[
-"Earth orbiting the Sun",
-107200
-],
-[
-"Mercury orbiting the Sun",
-170500
-],
-[
-"Juno probe at Jupiter",
-265000
-],
-[
-"Parker Solar Probe",
-692000
-],
-[
-"Sun orbiting the galaxy",
-828000
-],
-[
-"Light",
-1079252849
+"Fastest jet ever (SR-71)",
+3529.6
 ]
 ],
+"gapStart": 0.20109512363836626,
+"gapEnd": 0.03,
 "hue": 355
 },
 {
-"id": "population",
+"id": "population_l",
+"group": "population",
 "name": "Population",
 "low": "Fewest people",
 "high": "Most people",
@@ -2320,140 +2978,48 @@ export const AXES = [
 "fmt": "count:people",
 "items": [
 [
-"Pitcairn Islands",
-35
+"Michigan",
+10127884
 ],
 [
-"Vatican City",
-882
+"Sweden",
+10621725
 ],
 [
-"Falkland Islands",
-3662
-],
-[
-"Tuvalu",
-10643
-],
-[
-"Monaco",
-38857
-],
-[
-"Greenland",
-56945
-],
-[
-"Anchorage",
-287155
-],
-[
-"Iceland",
-397710
-],
-[
-"Wyoming",
-588753
-],
-[
-"Vermont",
-644663
-],
-[
-"Washington, D.C.",
-693645
-],
-[
-"Alaska",
-737270
-],
-[
-"San Francisco",
-826079
-],
-[
-"Hawaii",
-1432820
-],
-[
-"Phoenix",
-1665481
-],
-[
-"Paris",
-2113705
-],
-[
-"Houston",
-2397315
-],
-[
-"Chicago",
-2731585
-],
-[
-"Nevada",
-3282188
-],
-[
-"Mongolia",
-3591120
-],
-[
-"Los Angeles",
-3869089
-],
-[
-"New Zealand",
-5372400
-],
-[
-"Ireland",
-5525600
-],
-[
-"Singapore",
-6208500
-],
-[
-"Massachusetts",
-7154084
-],
-[
-"Arizona",
-7623818
-],
-[
-"New York City",
-8584629
-],
-[
-"London",
-9089736
-],
-[
-"Israel",
-10296300
+"Portugal",
+11424031
 ],
 [
 "Ohio",
 11900510
 ],
 [
+"Illinois",
+12719141
+],
+[
 "Moscow",
-13200000
+13274285
 ],
 [
 "Istanbul",
-15701602
+15754053
 ],
 [
 "Netherlands",
 18192693
 ],
 [
+"Romania",
+19041322
+],
+[
 "New York State",
 20002427
+],
+[
+"Beijing",
+21893095
 ],
 [
 "Florida",
@@ -2461,7 +3027,7 @@ export const AXES = [
 ],
 [
 "Shanghai",
-24870895
+24874500
 ],
 [
 "North Korea",
@@ -2472,12 +3038,20 @@ export const AXES = [
 27921150
 ],
 [
+"Nepal",
+30034040
+],
+[
 "Texas",
 31709821
 ],
 [
+"Saudi Arabia",
+35300280
+],
+[
 "Poland",
-37221000
+37212000
 ],
 [
 "California",
@@ -2488,12 +3062,52 @@ export const AXES = [
 41798407
 ],
 [
-"United Kingdom",
-69487000
+"Afghanistan",
+43844000
+],
+[
+"Argentina",
+46466688
+],
+[
+"Spain",
+49935642
+],
+[
+"Colombia",
+53399171
+],
+[
+"Italy",
+58946570
+],
+[
+"South Africa",
+63522380
+],
+[
+"France",
+69081996
 ],
 [
 "Germany",
 83298787
+],
+[
+"Iran",
+87134000
+],
+[
+"Vietnam",
+102300000
+],
+[
+"Egypt",
+108613296
+],
+[
+"Philippines",
+114849400
 ],
 [
 "Japan",
@@ -2530,20 +3144,204 @@ export const AXES = [
 [
 "United States",
 341784857
-],
-[
-"China",
-1404890000
-],
-[
-"India",
-1429404000
 ]
 ],
-"hue": 178
+"gapStart": 0.1091595784724346,
+"gapEnd": 0.02,
+"hue": 40
+},
+{
+"id": "population_m",
+"group": "population",
+"name": "Population",
+"low": "Fewest people",
+"high": "Most people",
+"less": "fewer people",
+"more": "more people",
+"scale": "log",
+"pool": "daily",
+"fmt": "count:people",
+"items": [
+[
+"Pittsburgh",
+307632
+],
+[
+"Honolulu",
+341868
+],
+[
+"New Orleans",
+362154
+],
+[
+"Iceland",
+396500
+],
+[
+"Minneapolis",
+430324
+],
+[
+"Miami",
+489812
+],
+[
+"Atlanta",
+529110
+],
+[
+"Wyoming",
+588753
+],
+[
+"Vermont",
+644663
+],
+[
+"Washington, D.C.",
+693645
+],
+[
+"Alaska",
+737270
+],
+[
+"Seattle",
+784777
+],
+[
+"San Francisco",
+826079
+],
+[
+"South Dakota",
+935094
+],
+[
+"Cyprus",
+996600
+],
+[
+"Delaware",
+1059952
+],
+[
+"Montana",
+1144694
+],
+[
+"Dallas",
+1329491
+],
+[
+"Hawaii",
+1432820
+],
+[
+"Philadelphia",
+1574281
+],
+[
+"Phoenix",
+1665481
+],
+[
+"West Virginia",
+1766147
+],
+[
+"Paris",
+2047602
+],
+[
+"Houston",
+2397315
+],
+[
+"Rome",
+2745062
+],
+[
+"Kansas",
+2977220
+],
+[
+"Puerto Rico",
+3184835
+],
+[
+"Madrid",
+3477497
+],
+[
+"Los Angeles",
+3869089
+],
+[
+"Panama",
+4064780
+],
+[
+"Oregon",
+4273586
+],
+[
+"Louisiana",
+4618789
+],
+[
+"New Zealand",
+5372400
+],
+[
+"Norway",
+5646598
+],
+[
+"Singapore",
+6208500
+],
+[
+"Massachusetts",
+7154084
+],
+[
+"Hong Kong",
+7518300
+],
+[
+"Washington State",
+8001020
+],
+[
+"New York City",
+8584629
+],
+[
+"London",
+9089736
+],
+[
+"Seoul",
+9579449
+],
+[
+"Israel",
+10310300
+],
+[
+"Czech Republic",
+10903655
+]
+],
+"gapStart": 0.11068147090529516,
+"gapEnd": 0.02,
+"hue": 40
 },
 {
 "id": "boxoffice",
+"group": "boxoffice",
 "name": "Box office",
 "low": "Earned least",
 "high": "Earned most",
@@ -2554,176 +3352,176 @@ export const AXES = [
 "fmt": "usd",
 "items": [
 [
-"Heaven's Gate",
-3500000
+"Mary Poppins (1964)",
+103130321
 ],
 [
-"Gigli",
-7300000
+"Blazing Saddles",
+119630904
 ],
 [
-"Office Space",
-12200000
-],
-[
-"Cutthroat Island",
-18300000
-],
-[
-"Turning Red",
-19800000
-],
-[
-"Battlefield Earth",
-29700000
-],
-[
-"The Iron Giant",
-31700000
-],
-[
-"Mars Needs Moms",
-39000000
-],
-[
-"Blade Runner (1982)",
-41800000
-],
-[
-"The Big Lebowski",
-48300000
-],
-[
-"Cats (2019)",
-73700000
-],
-[
-"Fight Club",
-102400000
-],
-[
-"Treasure Planet",
-109600000
+"Pitch Perfect",
+124469590
 ],
 [
 "Mean Girls (2004)",
-130100000
+130204010
+],
+[
+"Die Hard",
+143651650
+],
+[
+"The Princess Diaries",
+165341122
+],
+[
+"Scream (1996)",
+173046663
 ],
 [
 "Paranormal Activity",
-194200000
+193355933
 ],
 [
-"Joker: Folie à Deux",
-206400000
+"Dirty Dancing",
+214577242
 ],
 [
-"Pulp Fiction",
-213900000
+"Elf",
+232908088
 ],
 [
 "The Blair Witch Project",
-248600000
+248643994
 ],
 [
-"Parasite (2019)",
-258100000
+"Bambi",
+267447150
 ],
 [
-"The Flash (2023)",
-271300000
+"Bridesmaids",
+289174048
 ],
 [
-"The Sound of Music",
-287814441
+"Mulan (1998)",
+304320254
 ],
 [
-"My Big Fat Greek Wedding",
-368700000
+"Sonic the Hedgehog (2020)",
+319715683
 ],
 [
-"Toy Story (1995)",
-384990631
+"Top Gun (1986)",
+360552341
+],
+[
+"Back to the Future",
+391848307
 ],
 [
 "The Exorcist",
 430872776
 ],
 [
-"Home Alone",
-476700000
+"The Matrix",
+473333509
 ],
 [
 "Jaws",
-495201848
+490736300
 ],
 [
-"The Empire Strikes Back",
-550016086
+"Terminator 2: Judgment Day",
+518872480
+],
+[
+"Men in Black (1997)",
+589390539
 ],
 [
 "The Passion of the Christ",
-622300000
+611170536
+],
+[
+"The Incredibles",
+631688941
 ],
 [
 "Forrest Gump",
-677945399
+678226465
+],
+[
+"Up (Pixar)",
+735103954
+],
+[
+"Wicked (2024)",
+764205567
 ],
 [
 "E.T. the Extra-Terrestrial",
 797307407
 ],
 [
+"Inception",
+839796627
+],
+[
 "Bohemian Rhapsody",
-911100000
+911084758
+],
+[
+"Finding Nemo",
+941637960
 ],
 [
 "The Lion King (1994)",
-970946637
+979163108
 ],
 [
-"The Dark Knight",
-1008294632
+"First Harry Potter movie",
+1034759220
 ],
 [
 "Joker (2019)",
-1074458282
+1078958629
 ],
 [
-"LOTR: The Return of the King",
-1147997407
+"Minions",
+1159457503
 ],
 [
 "Frozen (2013)",
-1290000000
+1310317561
 ],
 [
-"Deadpool & Wolverine",
-1338073645
+"The Super Mario Bros. Movie",
+1360783214
 ],
 [
 "Barbie",
 1447138421
 ],
 [
-"The Avengers (2012)",
-1518815515
+"Top Gun: Maverick",
+1503260455
 ],
 [
-"The Lion King (2019)",
-1656943394
+"Inside Out 2",
+1698863816
 ],
 [
-"Spider-Man: No Way Home",
-1922598800
+"Zootopia 2",
+1870309291
 ],
 [
 "Star Wars: The Force Awakens",
-2068223624
+2071310218
 ],
 [
-"Titanic",
-2257906828
+"Titanic (1997)",
+2264812968
 ],
 [
 "Avatar: The Way of Water",
@@ -2732,16 +3530,15 @@ export const AXES = [
 [
 "Avatar (2009)",
 2923710708
-],
-[
-"Avengers: Endgame",
-2942731600
 ]
 ],
-"hue": 315
+"gapStart": 0.10375343062951169,
+"gapEnd": 0.02,
+"hue": 178
 },
 {
 "id": "elevation",
+"group": "elevation",
 "name": "Height above sea level",
 "low": "Lowest",
 "high": "Highest",
@@ -2752,36 +3549,16 @@ export const AXES = [
 "fmt": "masl",
 "items": [
 [
-"Dead Sea (surface)",
--440
-],
-[
-"Jericho",
--258
-],
-[
-"Sea of Galilee (surface)",
--215
-],
-[
-"Badwater Basin, Death Valley",
+"Death Valley (lowest point)",
 -86
 ],
 [
-"Caspian Sea (surface)",
+"Caspian Sea",
 -28
 ],
 [
 "Amsterdam",
 -2
-],
-[
-"Venice",
-1
-],
-[
-"Loch Ness (surface)",
-16
 ],
 [
 "Rome",
@@ -2792,8 +3569,8 @@ export const AXES = [
 44
 ],
 [
-"Lake Como (surface)",
-198
+"Lake Superior",
+183
 ],
 [
 "Mecca",
@@ -2804,20 +3581,16 @@ export const AXES = [
 331
 ],
 [
-"Lake Geneva (surface)",
+"Lake Geneva",
 372
 ],
 [
-"Sugarloaf Mountain summit",
-396
-],
-[
-"Lake Baikal (surface)",
+"Lake Baikal",
 456
 ],
 [
-"Innsbruck",
-574
+"Munich",
+520
 ],
 [
 "Las Vegas",
@@ -2828,23 +3601,27 @@ export const AXES = [
 660
 ],
 [
-"Uluru summit",
-863
+"Tucson",
+728
+],
+[
+"Jerusalem",
+754
+],
+[
+"Boise",
+824
 ],
 [
 "Calgary",
 1045
 ],
 [
-"Table Mountain summit",
-1085
-],
-[
-"Lake Victoria (surface)",
+"Lake Victoria",
 1135
 ],
 [
-"Mount Vesuvius summit",
+"Mount Vesuvius",
 1281
 ],
 [
@@ -2852,8 +3629,8 @@ export const AXES = [
 1300
 ],
 [
-"Ben Nevis summit",
-1345
+"Reno",
+1373
 ],
 [
 "Kathmandu",
@@ -2864,55 +3641,71 @@ export const AXES = [
 1609
 ],
 [
-"Denver International Airport",
-1656
-],
-[
-"Johannesburg",
-1753
+"Mount Rushmore",
+1745
 ],
 [
 "Nairobi",
 1795
 ],
 [
-"St. Moritz",
-1822
+"Colorado Springs",
+1832
 ],
 [
-"Lake Tahoe (surface)",
+"Lake Tahoe",
 1897
 ],
 [
-"Mount Kosciuszko summit",
-2228
+"Mount Washington",
+1917
+],
+[
+"Flagstaff",
+2079
+],
+[
+"Santa Fe",
+2133
 ],
 [
 "Mexico City",
 2240
 ],
 [
-"Addis Ababa",
-2355
+"Mount Sinai",
+2285
+],
+[
+"Yellowstone Lake",
+2357
 ],
 [
 "Machu Picchu",
 2430
 ],
 [
-"Vail, Colorado",
+"Vail",
 2511
 ],
 [
-"Bogotá",
+"Mount St. Helens",
+2549
+],
+[
+"Bogota",
 2640
+],
+[
+"Half Dome",
+2696
 ],
 [
 "Quito",
 2850
 ],
 [
-"Mount Olympus summit",
+"Mount Olympus",
 2918
 ],
 [
@@ -2920,62 +3713,69 @@ export const AXES = [
 3399
 ],
 [
+"Mount Hood",
+3429
+],
+[
 "La Paz",
 3650
 ],
 [
-"Potala Palace",
-3700
-],
-[
-"Mount Fuji summit",
+"Mount Fuji",
 3776
 ],
 [
-"Lake Titicaca (surface)",
+"Lake Titicaca",
 3812
 ],
 [
-"El Alto Airport (La Paz)",
-4062
+"Mauna Kea",
+4207
 ],
 [
-"Pikes Peak summit",
+"Pikes Peak",
 4300
 ],
 [
-"Mount Whitney summit",
+"Mount Shasta",
+4322
+],
+[
+"Mount Rainier",
+4391
+],
+[
+"Mount Whitney",
 4421
 ],
 [
-"Matterhorn summit",
+"Matterhorn",
 4478
 ],
 [
-"Kilimanjaro summit",
+"Mont Blanc",
+4806
+],
+[
+"Everest Base Camp (Nepal)",
+5364
+],
+[
+"Mount Kilimanjaro",
 5895
 ],
 [
-"Denali summit",
+"Denali",
 6190
-],
-[
-"Aconcagua summit",
-6961
-],
-[
-"K2 summit",
-8611
-],
-[
-"Mount Everest summit",
-8849
 ]
 ],
-"hue": 93
+"gapStart": 448.2857142857143,
+"gapEnd": 60,
+"hue": 315
 },
 {
-"id": "duration",
+"id": "duration_l",
+"group": "duration",
 "name": "How long it takes",
 "low": "Quickest",
 "high": "Longest",
@@ -2986,20 +3786,193 @@ export const AXES = [
 "fmt": "seconds",
 "items": [
 [
-"One frame of cinema film",
-0.04167
+"Apollo 13 mission",
+514481
 ],
 [
-"Light circling the Earth",
-0.1337
+"Apollo 11 mission",
+703115
 ],
 [
-"Light from the Moon to Earth",
-1.28
+"Cuban Missile Crisis",
+1123200
 ],
 [
-"Fastest F1 pit stop",
-1.8
+"Chicken egg hatching",
+1814400
+],
+[
+"Moon orbiting Earth",
+2360448
+],
+[
+"Shortest US presidency",
+2678400
+],
+[
+"Battle of Iwo Jima",
+3110400
+],
+[
+"Operation Desert Storm",
+3628800
+],
+[
+"Mayflower voyage",
+5702400
+],
+[
+"Chilean miners trapped",
+5961600
+],
+[
+"Around the World in 80 Days",
+6912000
+],
+[
+"Mercury's year",
+7600608
+],
+[
+"Hurricane season",
+15811200
+],
+[
+"Venus's year",
+19414080
+],
+[
+"Human pregnancy",
+24192000
+],
+[
+"Montgomery bus boycott",
+32918400
+],
+[
+"Building the Empire State Bldg",
+35424000
+],
+[
+"Iran hostage crisis",
+38361600
+],
+[
+"Elephant pregnancy",
+55728000
+],
+[
+"Mars's year",
+59355072
+],
+[
+"Anne Frank in hiding",
+65664000
+],
+[
+"Building the Eiffel Tower",
+68515200
+],
+[
+"Lewis and Clark expedition",
+74476800
+],
+[
+"First voyage around the world",
+93484800
+],
+[
+"Korean War",
+97459200
+],
+[
+"World War I",
+135388800
+],
+[
+"World War II",
+189475200
+],
+[
+"American Revolutionary War",
+264297600
+],
+[
+"FDR's presidency",
+382060800
+],
+[
+"Prohibition",
+438134400
+],
+[
+"Rip Van Winkle's sleep",
+631152000
+],
+[
+"Berlin Wall stood",
+891216000
+],
+[
+"Saturn's year",
+929592223
+],
+[
+"Building Washington Monument",
+1149465600
+],
+[
+"Queen Victoria's reign",
+2006726400
+],
+[
+"Queen Elizabeth II's reign",
+2227564800
+],
+[
+"Halley's Comet orbit",
+2376287280
+],
+[
+"Uranus's year",
+2642889600
+],
+[
+"Hundred Years' War",
+3660681600
+],
+[
+"Neptune's year",
+5200692480
+],
+[
+"Building Notre-Dame",
+5743483200
+],
+[
+"Pluto's year",
+7824391344
+]
+],
+"gapStart": 0.2987200873740754,
+"gapEnd": 0.02,
+"hue": 195
+},
+{
+"id": "duration_s",
+"group": "duration",
+"name": "How long it takes",
+"low": "Quickest",
+"high": "Longest",
+"less": "quicker",
+"more": "longer",
+"scale": "log",
+"pool": "daily",
+"fmt": "seconds",
+"items": [
+[
+"Bull ride",
+8
 ],
 [
 "100 m world record",
@@ -3018,8 +3991,24 @@ export const AXES = [
 24
 ],
 [
+"Final Jeopardy! think music",
+30
+],
+[
+"NFL play clock",
+40
+],
+[
 "400 m world record",
 43.03
+],
+[
+"100 m swim world record",
+46.4
+],
+[
+"800 m world record",
+100.91
 ],
 [
 "Kentucky Derby record",
@@ -3035,15 +4024,19 @@ export const AXES = [
 ],
 [
 "Mile world record",
-223.13
+222.66
 ],
 [
-"John Cage's 4'33\"",
-273
+"'Billie Jean'",
+297
 ],
 [
 "'Bohemian Rhapsody'",
 355
+],
+[
+"'Hey Jude'",
+432
 ],
 [
 "'Stairway to Heaven'",
@@ -3054,32 +4047,68 @@ export const AXES = [
 499
 ],
 [
-"Alan Shepard's first flight",
-928
+"Nathan's hot dog contest",
+600
 ],
 [
-"NBA game (regulation)",
+"NBA quarter",
+720
+],
+[
+"5,000 m world record",
+755.36
+],
+[
+"NFL quarter",
+900
+],
+[
+"NHL period",
+1200
+],
+[
+"10,000 m world record",
+1571
+],
+[
+"Thriller (the album)",
+2536
+],
+[
+"Half of a soccer game",
+2700
+],
+[
+"NBA game",
 2880
+],
+[
+"NHL game",
+3600
 ],
 [
 "Toy Story",
 4860
 ],
 [
-"Soccer match",
+"Soccer game",
 5400
 ],
 [
-"ISS orbiting Earth once",
+"Space Station orbiting Earth",
 5574
 ],
 [
-"Yuri Gagarin's spaceflight",
+"First human spaceflight",
 6480
 ],
 [
 "Marathon world record",
-7235
+7170
+],
+[
+"SAT exam",
+8040
 ],
 [
 "Apollo 11 moonwalk",
@@ -3090,174 +4119,19 @@ export const AXES = [
 9600
 ],
 [
+"The Godfather",
+10500
+],
+[
 "The film Titanic",
 11640
-],
-[
-"English Channel swim record",
-24325
-],
-[
-"Longest Wimbledon match",
-39900
-],
-[
-"24 Hours of Le Mans",
-86400
-],
-[
-"Lindbergh's Atlantic flight",
-120600
-],
-[
-"Apollo 11 mission",
-703115
-],
-[
-"Chicken egg hatching",
-1814400
-],
-[
-"Moon orbiting Earth",
-2360448
-],
-[
-"W. H. Harrison's presidency",
-2678400
-],
-[
-"Sail round the world record",
-3540630
-],
-[
-"Mayflower voyage",
-5702400
-],
-[
-"Around the World in 80 Days",
-6912000
-],
-[
-"Mercury orbiting the Sun",
-7600608
-],
-[
-"Venus orbiting the Sun",
-19414080
-],
-[
-"Venus spinning once",
-20996928
-],
-[
-"Human pregnancy",
-24192000
-],
-[
-"Building Empire State Bldg",
-35424000
-],
-[
-"Longest single spaceflight",
-37821511
-],
-[
-"African elephant pregnancy",
-55728000
-],
-[
-"Mars orbiting the Sun",
-59355072
-],
-[
-"Building the Eiffel Tower",
-68515200
-],
-[
-"Siege of Leningrad",
-75340800
-],
-[
-"Magellan's round-world voyage",
-93484800
-],
-[
-"World War I",
-135388800
-],
-[
-"World War II",
-189475200
-],
-[
-"Jupiter orbiting the Sun",
-374336251
-],
-[
-"Saturn orbiting the Sun",
-929592223
-],
-[
-"Reign of Elizabeth II",
-2227564800
-],
-[
-"Halley's Comet orbit",
-2376287280
-],
-[
-"Hundred Years' War",
-3660681600
-],
-[
-"Neptune orbiting the Sun",
-5200692480
-],
-[
-"Building Notre-Dame",
-5743483200
-],
-[
-"Pluto orbiting the Sun",
-7824391344
-],
-[
-"The Ottoman Empire",
-19660384800
-],
-[
-"Half-life of carbon-14",
-180825048000
-],
-[
-"Half-life of plutonium-239",
-760853736000
-],
-[
-"Light from Andromeda",
-78894000000000.0
-],
-[
-"Sun orbiting the galaxy",
-7258248000000000.0
-],
-[
-"Half-life of uranium-235",
-2.22165504e+16
-],
-[
-"Age of the Earth",
-1.43271504e+17
-],
-[
-"Age of the universe",
-4.350846312e+17
 ]
 ],
 "hue": 195
 },
 {
 "id": "pieces",
+"group": "pieces",
 "name": "How many pieces",
 "low": "Fewest pieces",
 "high": "Most pieces",
@@ -3272,11 +4146,11 @@ export const AXES = [
 5
 ],
 [
-"Tangram",
-7
+"Bags in a cornhole set",
+8
 ],
 [
-"Bowling pins (ten-pin)",
+"Bowling pins",
 10
 ],
 [
@@ -3288,31 +4162,31 @@ export const AXES = [
 16
 ],
 [
-"Nine men's morris pieces",
-18
+"Pool balls (with cue ball)",
+16
 ],
 [
-"Catan terrain hexes",
+"Catan land hexes",
 19
 ],
 [
-"Cluedo cards",
+"Clue cards",
 21
-],
-[
-"Snooker balls (with cue ball)",
-22
 ],
 [
 "Checkers set",
 24
 ],
 [
-"Rubik's Cube (visible pieces)",
-26
+"Faces on a Guess Who board",
+24
 ],
 [
-"Double-six dominoes",
+"Dominoes (double-six)",
+28
+],
+[
+"Monopoly property cards",
 28
 ],
 [
@@ -3328,11 +4202,11 @@ export const AXES = [
 32
 ],
 [
-"Shogi set",
-40
+"Connect Four discs",
+42
 ],
 [
-"Connect Four discs",
+"Risk territories",
 42
 ],
 [
@@ -3348,7 +4222,11 @@ export const AXES = [
 60
 ],
 [
-"US bingo balls",
+"Othello discs",
+64
+],
+[
+"Bingo balls (US)",
 75
 ],
 [
@@ -3360,6 +4238,10 @@ export const AXES = [
 80
 ],
 [
+"Dominoes (double-twelve)",
+91
+],
+[
 "Scrabble tiles",
 100
 ],
@@ -3368,62 +4250,19 @@ export const AXES = [
 106
 ],
 [
+"Phase 10 deck",
+108
+],
+[
 "Bananagrams tiles",
 144
-],
-[
-"Go stones (full set)",
-361
-],
-[
-"Lego Bonsai Tree (10281)",
-878
-],
-[
-"Lego Saturn V (92176)",
-1969
-],
-[
-"Lego Bugatti Chiron (42083)",
-3599
-],
-[
-"Lego Home Alone house",
-3955
-],
-[
-"Lego Hogwarts Castle (71043)",
-6020
-],
-[
-"Lego Millennium Falcon (75192)",
-7541
-],
-[
-"Lego Titanic (10294)",
-9090
-],
-[
-"Lego Eiffel Tower (10307)",
-10001
-],
-[
-"Lego Sagrada Familia (2026)",
-12060
-],
-[
-"Ravensburger Disney jigsaw",
-40320
-],
-[
-"Biggest jigsaw ever (2011)",
-551232
 ]
 ],
-"hue": 8
+"hue": 230
 },
 {
 "id": "caffeine",
+"group": "caffeine",
 "name": "Caffeine",
 "low": "Least caffeine",
 "high": "Most caffeine",
@@ -3434,15 +4273,11 @@ export const AXES = [
 "fmt": "mg",
 "items": [
 [
-"1 oz milk chocolate",
-5.7
+"Hershey's milk chocolate bar",
+9
 ],
 [
-"Can of Brisk Iced Tea (355 ml)",
-11
-],
-[
-"Can of Sunkist (355 ml)",
+"Can of Sunkist (12 oz)",
 19
 ],
 [
@@ -3450,19 +4285,11 @@ export const AXES = [
 22
 ],
 [
-"1 oz dark chocolate (70-85%)",
-22.7
-],
-[
-"Starbucks grande decaf Pike",
-25
-],
-[
 "Starbucks grande hot chocolate",
 25
 ],
 [
-"Can of Coca-Cola (355 ml)",
+"Can of Coke (12 oz)",
 34
 ],
 [
@@ -3470,43 +4297,35 @@ export const AXES = [
 37
 ],
 [
-"Can of Dr Pepper (355 ml)",
+"Can of Pepsi (12 oz)",
+38
+],
+[
+"Can of Dr Pepper (12 oz)",
 41
 ],
 [
-"Starbucks grande Pink Drink",
-45
-],
-[
-"Can of Diet Coke (355 ml)",
+"Can of Diet Coke (12 oz)",
 46
 ],
 [
-"Can of Mountain Dew (355 ml)",
+"Can of Mountain Dew (12 oz)",
 54
 ],
 [
-"Lipton black tea (8 oz cup)",
-55
+"Bottle of Coke (20 oz)",
+57
 ],
 [
 "Excedrin Extra Strength tablet",
 65
 ],
 [
-"Can of Mtn Dew Zero (355 ml)",
-68
-],
-[
-"Starbucks solo espresso",
+"Shot of espresso (Starbucks)",
 75
 ],
 [
-"Can of Red Bull (250 ml)",
-80
-],
-[
-"Starbucks grande matcha latte",
+"Can of Red Bull (8.4 oz)",
 80
 ],
 [
@@ -3518,43 +4337,23 @@ export const AXES = [
 95
 ],
 [
-"Starbucks Doubleshot can",
-120
-],
-[
 "McDonald's medium coffee",
 145
 ],
 [
-"Starbucks grande caffè latte",
+"Starbucks grande latte",
 150
 ],
 [
-"Can of Guayakí yerba mate",
-150
-],
-[
-"Can of Monster Energy (473 ml)",
+"Can of Monster (16 oz)",
 160
 ],
 [
-"Starbucks grande iced coffee",
-165
-],
-[
-"Starbucks grande caffè mocha",
-175
-],
-[
-"5-hour Energy shot",
+"5-hour Energy",
 200
 ],
 [
-"NoDoz caplet",
-200
-],
-[
-"Can of Celsius (355 ml)",
+"Can of Celsius (12 oz)",
 200
 ],
 [
@@ -3562,34 +4361,29 @@ export const AXES = [
 205
 ],
 [
-"Dunkin' medium hot coffee",
+"Dunkin' medium coffee",
 210
 ],
 [
-"Starbucks grande Americano",
-225
+"Dunkin' medium cold brew",
+260
 ],
 [
-"Can of Bang Energy (473 ml)",
+"Can of Bang (16 oz)",
 300
 ],
 [
 "Starbucks grande Pike Place",
 310
-],
-[
-"Starbucks grande Blonde Roast",
-360
-],
-[
-"Starbucks venti Pike Place",
-410
 ]
 ],
-"hue": 145
+"gapStart": 0.109794227456782,
+"gapEnd": 0.02,
+"hue": 8
 },
 {
-"id": "journey",
+"id": "journey_l",
+"group": "journey",
 "name": "How far",
 "low": "Shortest",
 "high": "Longest",
@@ -3599,78 +4393,6 @@ export const AXES = [
 "pool": "daily",
 "fmt": "km",
 "items": [
-[
-"Wright brothers' first flight",
-0.037
-],
-[
-"100 m dash",
-0.1
-],
-[
-"Lombard Street crooked block",
-0.18
-],
-[
-"Tower Bridge",
-0.29
-],
-[
-"One-mile race",
-1.609
-],
-[
-"Brooklyn Bridge",
-1.834
-],
-[
-"Golden Gate Bridge",
-2.737
-],
-[
-"Las Vegas Strip",
-6.8
-],
-[
-"Seven Mile Bridge",
-10.93
-],
-[
-"English Channel swim (Dover)",
-33.2
-],
-[
-"Lake Pontchartrain Causeway",
-38.42
-],
-[
-"Marathon",
-42.195
-],
-[
-"Mars rover Opportunity (total)",
-45.16
-],
-[
-"Channel Tunnel",
-50.46
-],
-[
-"Gotthard Base Tunnel",
-57.09
-],
-[
-"Panama Canal",
-82
-],
-[
-"Hadrian's Wall",
-117.5
-],
-[
-"Danyang-Kunshan Grand Bridge",
-164.8
-],
 [
 "Suez Canal",
 193.3
@@ -3684,78 +4406,246 @@ export const AXES = [
 260.286
 ],
 [
-"Tokyo-Osaka bullet train line",
-515.4
+"New York to Boston",
+307
 ],
 [
-"Camino de Santiago (Frances)",
-769
+"London to Paris",
+344
+],
+[
+"Space Station (altitude)",
+418
+],
+[
+"Grand Canyon (length)",
+446
+],
+[
+"Hudson River",
+507
+],
+[
+"Los Angeles to San Francisco",
+559
 ],
 [
 "Indianapolis 500",
 804.672
 ],
 [
-"Iditarod (southern route)",
-1606
+"New York to Chicago",
+1147
 ],
 [
-"First nonstop Atlantic flight",
-3040
+"London to Rome",
+1435
 ],
 [
-"Tour de France 2024",
-3498
+"New York to Miami",
+1753
 ],
 [
-"Appalachian Trail",
-3536
+"Great Barrier Reef (length)",
+2300
+],
+[
+"US-Mexico border",
+3145
+],
+[
+"Moon's diameter",
+3475
 ],
 [
 "Route 66 (original)",
 3940
 ],
 [
-"Lindbergh's NY-Paris flight",
-5800
+"Los Angeles to Honolulu",
+4123
 ],
 [
-"Kon-Tiki raft voyage",
-6900
+"Pacific Crest Trail",
+4270
 ],
 [
-"Great Wall (Ming wall)",
-8850
+"Mercury's diameter",
+4879
+],
+[
+"New York to London",
+5586
+],
+[
+"Mars's diameter",
+6792
+],
+[
+"US-Canada border",
+8891
 ],
 [
 "Trans-Siberian Railway",
 9289
 ],
 [
-"Lewis and Clark expedition",
-12875
+"New York to Tokyo",
+10873
 ],
 [
-"Longest nonstop flight (SQ23)",
+"Los Angeles to Sydney",
+12062
+],
+[
+"Earth's diameter",
+12756
+],
+[
+"World's longest nonstop flight",
 15349
 ],
 [
-"Pan-American Highway",
-30000
+"GPS satellite altitude",
+20180
+],
+[
+"Geostationary orbit altitude",
+35786
 ],
 [
 "Once around the Equator",
 40075
-],
-[
-"Apollo 11 (whole mission)",
-1533791
 ]
 ],
-"hue": 283
+"gapStart": 0.1654744054998307,
+"gapEnd": 0.02,
+"hue": 145
+},
+{
+"id": "journey_s",
+"group": "journey",
+"name": "How far",
+"low": "Shortest",
+"high": "Longest",
+"less": "shorter",
+"more": "longer",
+"scale": "log",
+"pool": "daily",
+"fmt": "km",
+"items": [
+[
+"Sydney Harbour Bridge",
+1.149
+],
+[
+"George Washington Bridge",
+1.45
+],
+[
+"One-mile race",
+1.609
+],
+[
+"Brooklyn Bridge",
+1.834
+],
+[
+"Kentucky Derby",
+2.012
+],
+[
+"Holland Tunnel",
+2.6085
+],
+[
+"Golden Gate Bridge",
+2.737
+],
+[
+"Mount Fuji (height)",
+3.776
+],
+[
+"Central Park (length)",
+4.0
+],
+[
+"Matterhorn (height)",
+4.478
+],
+[
+"5K run",
+5.0
+],
+[
+"Mount Kilimanjaro (height)",
+5.895
+],
+[
+"Las Vegas Strip",
+6.8
+],
+[
+"Mackinac Bridge",
+8.038
+],
+[
+"Mount Everest (height)",
+8.849
+],
+[
+"10K run",
+10.0
+],
+[
+"Mariana Trench (depth)",
+10.935
+],
+[
+"Strait of Gibraltar (width)",
+14.3
+],
+[
+"Manhattan (length)",
+21.6
+],
+[
+"Chesapeake Bay Bridge-Tunnel",
+28.3
+],
+[
+"English Channel (width)",
+33.2
+],
+[
+"Lake Tahoe (length)",
+35.0
+],
+[
+"Marathon",
+42.195
+],
+[
+"Channel Tunnel",
+50.46
+],
+[
+"Panama Canal",
+82.0
+],
+[
+"Edge of space",
+100.0
+]
+],
+"gapStart": 0.1385485693794082,
+"gapEnd": 0.02,
+"hue": 145
 },
 {
 "id": "count",
+"group": "count",
 "name": "How many exist on Earth",
 "low": "Fewest",
 "high": "Most",
@@ -3766,100 +4656,16 @@ export const AXES = [
 "fmt": "count",
 "items": [
 [
-"Mona Lisas",
-1
+"Members of Congress",
+535
 ],
 [
-"Northern white rhinos",
-2
+"California condors",
+607
 ],
 [
-"Saturn V rockets",
-3
-],
-[
-"1215 Magna Carta originals",
-4
-],
-[
-"Official UN languages",
-6
-],
-[
-"Species of bear",
-8
-],
-[
-"Nuclear-armed countries",
-9
-],
-[
-"Formula 1 teams",
-11
-],
-[
-"Disney theme parks",
-12
-],
-[
-"Mountains over 8,000 m",
-14
-],
-[
-"Surviving Concordes",
-18
-],
-[
-"EU member states",
-27
-],
-[
-"NFL teams",
-32
-],
-[
-"Fabergé imperial eggs",
-43
-],
-[
-"Gutenberg Bibles",
-49
-],
-[
-"US national parks",
-63
-],
-[
-"Chemical elements",
-118
-],
-[
-"Countries",
-195
-],
-[
-"Shakespeare First Folios",
-235
-],
-[
-"Kakapo parrots",
-325
-],
-[
-"North Atlantic right whales",
-382
-],
-[
-"Nuclear power reactors",
-415
-],
-[
-"Stradivarius instruments",
-650
-],
-[
-"Asiatic lions",
-891
+"Costco warehouses",
+939
 ],
 [
 "Mountain gorillas",
@@ -3870,130 +4676,97 @@ export const AXES = [
 1273
 ],
 [
+"Boeing 747s ever built",
+1574
+],
+[
 "Wild giant pandas",
 1864
+],
+[
+"Home Depot stores",
+2359
 ],
 [
 "Billionaires",
 3428
 ],
 [
-"Greater one-horned rhinos",
-4075
+"Chipotle restaurants",
+4056
 ],
 [
 "Wild tigers",
 5574
 ],
 [
-"Black rhinos",
-6788
-],
-[
-"Living languages",
+"Languages spoken",
 7159
 ],
 [
+"Taco Bell restaurants",
+9030
+],
+[
 "Walmart stores",
-10750
+10955
 ],
 [
 "Nuclear warheads",
 12187
 ],
 [
-"Sumatran orangutans",
-14600
-],
-[
 "White rhinos",
 15752
 ],
 [
-"Islands in Indonesia",
-17380
+"Pizza Hut restaurants",
+19974
 ],
 [
 "Polar bears",
 26000
 ],
 [
-"Golf courses",
-38000
+"KFC restaurants",
+33897
 ],
 [
-"Starbucks stores",
-40990
+"Golf courses",
+38081
 ],
 [
 "McDonald's restaurants",
 45356
 ],
 [
-"Wild Asian elephants",
-50000
+"7-Eleven stores",
+86000
+],
+[
+"Public schools in the US",
+99297
 ],
 [
 "Giraffes",
-117000
+140000
 ],
 [
-"Lakes in Finland",
-187888
-],
-[
-"Glaciers",
-215000
-],
-[
-"Islands in Sweden",
-267570
+"Bald eagles (lower 48)",
+316700
 ],
 [
 "African elephants",
 415000
-],
-[
-"Horses",
-58000000
-],
-[
-"Beehives",
-102000000
-],
-[
-"Water buffalo",
-205000000
-],
-[
-"Pigs",
-962000000
-],
-[
-"Cattle",
-1580000000
-],
-[
-"Humans",
-8230000000
-],
-[
-"Chickens",
-27000000000
-],
-[
-"Trees",
-3040000000000
-],
-[
-"Ants",
-20000000000000000
 ]
 ],
+"gapStart": 0.20640673676363314,
+"gapEnd": 0.06,
 "hue": 300
 },
 {
 "id": "agedeath",
+"group": "agedeath",
 "name": "Who lived longest",
 "low": "Died youngest",
 "high": "Lived longest",
@@ -4008,19 +4781,27 @@ export const AXES = [
 15
 ],
 [
-"Ritchie Valens",
-17
+"Joan of Arc",
+19
 ],
 [
-"Sophie Scholl",
-21
+"Aaliyah",
+22
 ],
 [
 "Buddy Holly",
 22
 ],
 [
+"Selena",
+23
+],
+[
 "James Dean",
+24
+],
+[
+"The Notorious B.I.G.",
 24
 ],
 [
@@ -4032,12 +4813,12 @@ export const AXES = [
 27
 ],
 [
-"Emily Brontë",
-30
+"Kurt Cobain",
+27
 ],
 [
-"Franz Schubert",
-31
+"Heath Ledger",
+28
 ],
 [
 "Bruce Lee",
@@ -4046,14 +4827,6 @@ export const AXES = [
 [
 "Alexander the Great",
 32
-],
-[
-"Yuri Gagarin",
-34
-],
-[
-"Ayrton Senna",
-34
 ],
 [
 "Mozart",
@@ -4096,12 +4869,20 @@ export const AXES = [
 41
 ],
 [
-"Alan Turing",
+"Kobe Bryant",
 41
 ],
 [
 "Elvis Presley",
 42
+],
+[
+"Chadwick Boseman",
+43
+],
+[
+"Steve Irwin",
+44
 ],
 [
 "Freddie Mercury",
@@ -4112,16 +4893,36 @@ export const AXES = [
 46
 ],
 [
+"Frida Kahlo",
+47
+],
+[
+"Whitney Houston",
+48
+],
+[
 "Michael Jackson",
 50
 ],
 [
-"Napoleon Bonaparte",
+"Napoleon",
 51
 ],
 [
 "Harry Houdini",
 52
+],
+[
+"Bob Ross",
+52
+],
+[
+"Babe Ruth",
+53
+],
+[
+"Matthew Perry",
+54
 ],
 [
 "Julius Caesar",
@@ -4136,12 +4937,20 @@ export const AXES = [
 56
 ],
 [
+"Prince",
+57
+],
+[
 "Charles Dickens",
 58
 ],
 [
 "Ernest Hemingway",
 61
+],
+[
+"Robin Williams",
+63
 ],
 [
 "Walt Disney",
@@ -4160,11 +4969,23 @@ export const AXES = [
 67
 ],
 [
+"David Bowie",
+69
+],
+[
+"Johnny Cash",
+71
+],
+[
 "Charles Darwin",
 73
 ],
 [
 "Muhammad Ali",
+74
+],
+[
+"Mister Rogers",
 74
 ],
 [
@@ -4176,8 +4997,20 @@ export const AXES = [
 76
 ],
 [
+"Galileo",
+77
+],
+[
 "Mahatma Gandhi",
 78
+],
+[
+"Elizabeth Taylor",
+79
+],
+[
+"Alfred Hitchcock",
+80
 ],
 [
 "Queen Victoria",
@@ -4188,15 +5021,47 @@ export const AXES = [
 82
 ],
 [
+"Frank Sinatra",
+82
+],
+[
+"Thomas Jefferson",
+83
+],
+[
+"Tina Turner",
+83
+],
+[
+"Benjamin Franklin",
+84
+],
+[
 "Isaac Newton",
 84
+],
+[
+"Agatha Christie",
+85
 ],
 [
 "Nikola Tesla",
 86
 ],
 [
+"Dr. Seuss",
+87
+],
+[
+"Ruth Bader Ginsburg",
+87
+],
+[
 "Michelangelo",
+88
+],
+[
+"Charlie Chaplin",
 88
 ],
 [
@@ -4208,7 +5073,23 @@ export const AXES = [
 91
 ],
 [
+"Rosa Parks",
+92
+],
+[
+"Ronald Reagan",
+93
+],
+[
+"George H. W. Bush",
+94
+],
+[
 "Nelson Mandela",
+95
+],
+[
+"Stan Lee",
 95
 ],
 [
@@ -4216,30 +5097,31 @@ export const AXES = [
 96
 ],
 [
+"Betty White",
+99
+],
+[
+"Prince Philip",
+99
+],
+[
 "Jimmy Carter",
 100
 ],
 [
-"Grandma Moses",
-101
+"Henry Kissinger",
+100
 ],
 [
 "Kirk Douglas",
 103
-],
-[
-"Olivia de Havilland",
-104
-],
-[
-"Jeanne Calment",
-122
 ]
 ],
-"hue": 198
+"hue": 60
 },
 {
 "id": "movieyear",
+"group": "movieyear",
 "name": "Movie release year",
 "low": "Oldest",
 "high": "Newest",
@@ -4250,24 +5132,12 @@ export const AXES = [
 "fmt": "year",
 "items": [
 [
-"Metropolis",
-1927
+"Snow White and the 7 Dwarfs",
+1937
 ],
 [
-"City Lights",
-1931
-],
-[
-"Duck Soup",
-1933
-],
-[
-"It Happened One Night",
-1934
-],
-[
-"Modern Times",
-1936
+"The Wizard of Oz",
+1939
 ],
 [
 "Gone with the Wind",
@@ -4278,19 +5148,19 @@ export const AXES = [
 1940
 ],
 [
-"The Great Dictator",
-1940
+"Dumbo (cartoon)",
+1941
 ],
 [
 "Citizen Kane",
 1941
 ],
 [
-"Casablanca",
+"Bambi",
 1942
 ],
 [
-"Bambi",
+"Casablanca",
 1942
 ],
 [
@@ -4298,15 +5168,23 @@ export const AXES = [
 1946
 ],
 [
-"Sunset Boulevard",
+"Cinderella (cartoon)",
 1950
+],
+[
+"A Streetcar Named Desire",
+1951
 ],
 [
 "Singin' in the Rain",
 1952
 ],
 [
-"Seven Samurai",
+"Peter Pan (cartoon)",
+1953
+],
+[
+"White Christmas",
 1954
 ],
 [
@@ -4314,36 +5192,52 @@ export const AXES = [
 1955
 ],
 [
-"Vertigo",
-1958
+"The Ten Commandments",
+1956
+],
+[
+"Sleeping Beauty",
+1959
 ],
 [
 "Some Like It Hot",
 1959
 ],
 [
+"Psycho",
+1960
+],
+[
+"101 Dalmatians (cartoon)",
+1961
+],
+[
 "Breakfast at Tiffany's",
 1961
 ],
 [
-"Lawrence of Arabia",
+"To Kill a Mockingbird",
 1962
 ],
 [
-"Dr. No",
-1962
-],
-[
-"Goldfinger",
-1964
+"The Birds",
+1963
 ],
 [
 "Mary Poppins",
 1964
 ],
 [
+"Goldfinger",
+1964
+],
+[
 "The Sound of Music",
 1965
+],
+[
+"The Jungle Book (cartoon)",
+1967
 ],
 [
 "The Graduate",
@@ -4354,7 +5248,11 @@ export const AXES = [
 1968
 ],
 [
-"A Clockwork Orange",
+"The Aristocats",
+1970
+],
+[
+"Willy Wonka (Gene Wilder)",
 1971
 ],
 [
@@ -4366,6 +5264,10 @@ export const AXES = [
 1973
 ],
 [
+"Blazing Saddles",
+1974
+],
+[
 "Jaws",
 1975
 ],
@@ -4374,11 +5276,7 @@ export const AXES = [
 1976
 ],
 [
-"Taxi Driver",
-1976
-],
-[
-"Star Wars",
+"Star Wars: A New Hope",
 1977
 ],
 [
@@ -4390,15 +5288,11 @@ export const AXES = [
 1979
 ],
 [
-"Apocalypse Now",
-1979
-],
-[
-"The Shining",
+"The Empire Strikes Back",
 1980
 ],
 [
-"Airplane!",
+"The Shining",
 1980
 ],
 [
@@ -4410,11 +5304,11 @@ export const AXES = [
 1982
 ],
 [
-"Blade Runner",
-1982
+"A Christmas Story",
+1983
 ],
 [
-"The Terminator",
+"Ghostbusters",
 1984
 ],
 [
@@ -4422,15 +5316,11 @@ export const AXES = [
 1985
 ],
 [
-"The Breakfast Club",
-1985
-],
-[
 "Top Gun",
 1986
 ],
 [
-"The Princess Bride",
+"Dirty Dancing",
 1987
 ],
 [
@@ -4438,31 +5328,27 @@ export const AXES = [
 1988
 ],
 [
+"The Little Mermaid (cartoon)",
+1989
+],
+[
 "Home Alone",
 1990
 ],
 [
-"Pretty Woman",
-1990
+"Beauty and the Beast (cartoon)",
+1991
 ],
 [
-"The Silence of the Lambs",
-1991
+"Aladdin (cartoon)",
+1992
 ],
 [
 "Jurassic Park",
 1993
 ],
 [
-"Schindler's List",
-1993
-],
-[
-"Pulp Fiction",
-1994
-],
-[
-"The Shawshank Redemption",
+"The Lion King (cartoon)",
 1994
 ],
 [
@@ -4474,27 +5360,19 @@ export const AXES = [
 1995
 ],
 [
-"Braveheart",
-1995
+"Independence Day",
+1996
 ],
 [
-"Men in Black",
+"Titanic",
 1997
 ],
 [
-"Good Will Hunting",
-1997
-],
-[
-"Saving Private Ryan",
+"Mulan (cartoon)",
 1998
 ],
 [
 "The Matrix",
-1999
-],
-[
-"The Sixth Sense",
 1999
 ],
 [
@@ -4506,15 +5384,23 @@ export const AXES = [
 2001
 ],
 [
-"Spirited Away",
+"First Harry Potter movie",
 2001
 ],
 [
-"The Fellowship of the Ring",
-2001
+"My Big Fat Greek Wedding",
+2002
+],
+[
+"Ice Age",
+2002
 ],
 [
 "Finding Nemo",
+2003
+],
+[
+"Elf",
 2003
 ],
 [
@@ -4522,11 +5408,19 @@ export const AXES = [
 2004
 ],
 [
-"The Dark Knight",
-2008
+"Batman Begins",
+2005
 ],
 [
-"WALL-E",
+"Cars",
+2006
+],
+[
+"Ratatouille",
+2007
+],
+[
+"The Dark Knight",
 2008
 ],
 [
@@ -4534,19 +5428,19 @@ export const AXES = [
 2009
 ],
 [
-"Up",
-2009
-],
-[
 "Inception",
 2010
 ],
 [
-"The Social Network",
-2010
+"Bridesmaids",
+2011
 ],
 [
-"Gravity",
+"The Avengers",
+2012
+],
+[
+"Frozen",
 2013
 ],
 [
@@ -4554,11 +5448,11 @@ export const AXES = [
 2014
 ],
 [
-"Mad Max: Fury Road",
+"Inside Out",
 2015
 ],
 [
-"La La Land",
+"Zootopia",
 2016
 ],
 [
@@ -4574,184 +5468,43 @@ export const AXES = [
 2019
 ],
 [
-"Parasite",
-2019
+"Sonic the Hedgehog",
+2020
+],
+[
+"Encanto",
+2021
+],
+[
+"Top Gun: Maverick",
+2022
+],
+[
+"Barbie",
+2023
 ],
 [
 "Oppenheimer",
 2023
+],
+[
+"Inside Out 2",
+2024
+],
+[
+"A Minecraft Movie",
+2025
+],
+[
+"KPop Demon Hunters",
+2025
 ]
 ],
-"hue": 335
-},
-{
-"id": "distance",
-"name": "Distance from Earth",
-"low": "Closest",
-"high": "Farthest",
-"less": "closer",
-"more": "farther",
-"scale": "log",
-"pool": "daily",
-"fmt": "kmspace",
-"items": [
-[
-"Highest-ever skydive",
-41.42
-],
-[
-"Edge of space (Kármán line)",
-100
-],
-[
-"International Space Station",
-400
-],
-[
-"GPS satellites",
-20200
-],
-[
-"Geostationary orbit",
-35786
-],
-[
-"The Moon",
-384400
-],
-[
-"James Webb Space Telescope",
-1500000
-],
-[
-"The Sun",
-149597871
-],
-[
-"Jupiter",
-785700000
-],
-[
-"Saturn",
-1437000000
-],
-[
-"Uranus",
-2873000000
-],
-[
-"Neptune",
-4500000000
-],
-[
-"Pluto",
-5907000000
-],
-[
-"Voyager 1 (Nov 2026)",
-25900000000
-],
-[
-"Proxima Centauri",
-40170000000000
-],
-[
-"Barnard's Star",
-56410000000000
-],
-[
-"Sirius",
-82400000000000
-],
-[
-"Procyon",
-108400000000000
-],
-[
-"Altair",
-158000000000000
-],
-[
-"Vega",
-236500000000000
-],
-[
-"Arcturus",
-347200000000000
-],
-[
-"TRAPPIST-1",
-384700000000000
-],
-[
-"Aldebaran",
-614900000000000
-],
-[
-"Regulus",
-747400000000000
-],
-[
-"Spica",
-2365000000000000.0
-],
-[
-"Canopus",
-2933000000000000.0
-],
-[
-"The Pleiades",
-4201000000000000.0
-],
-[
-"Antares",
-5203000000000000.0
-],
-[
-"Rigel",
-8136000000000000.0
-],
-[
-"Orion Nebula",
-1.272e+16
-],
-[
-"Crab Nebula",
-6.149e+16
-],
-[
-"Centre of the Milky Way",
-2.46e+17
-],
-[
-"Large Magellanic Cloud",
-1.542e+18
-],
-[
-"Small Magellanic Cloud",
-1.921e+18
-],
-[
-"Andromeda Galaxy",
-2.365e+19
-],
-[
-"Sombrero Galaxy",
-2.942e+20
-],
-[
-"M87 black hole",
-5.061e+20
-],
-[
-"Edge of observable universe",
-4.399e+23
-]
-],
-"hue": 113
+"hue": 198
 },
 {
 "id": "length",
+"group": "length",
 "name": "Length",
 "low": "Shortest",
 "high": "Longest",
@@ -4762,72 +5515,72 @@ export const AXES = [
 "fmt": "m",
 "items": [
 [
-"E. coli bacterium",
-2e-06
+"Ping-pong table",
+2.74
 ],
 [
-"Red blood cell",
-7.5e-06
-],
-[
-"Bee hummingbird",
-0.055
-],
-[
-"Credit card",
-0.0856
-],
-[
-"US dollar bill",
-0.156
-],
-[
-"Sheet of A4 paper",
-0.297
-],
-[
-"DNA in one human cell",
-2
-],
-[
-"Men's Olympic javelin",
-2.65
-],
-[
-"Original Mini (1959)",
-3.05
+"Mars rover Curiosity",
+2.9
 ],
 [
 "Classic VW Beetle",
 4.08
 ],
 [
-"Wright Flyer",
+"DeLorean",
+4.267
+],
+[
+"Tesla Model 3",
+4.72
+],
+[
+"Balance beam",
+5.0
+],
+[
+"Wright brothers' first plane",
 6.43
 ],
 [
-"Routemaster bus",
-8.38
+"Oscar Mayer Wienermobile",
+8.2
 ],
 [
-"T. rex 'Sue'",
+"Long jump world record",
+8.95
+],
+[
+"T. rex",
 12.3
 ],
 [
-"Adult male sperm whale",
-16
+"F-16 fighter jet",
+15.06
 ],
 [
-"Bowling lane",
-18.29
+"Pitcher's mound to home plate",
+18.44
+],
+[
+"B-2 stealth bomber",
+21.0
 ],
 [
 "Tennis court",
 23.77
 ],
 [
+"Home plate to first base",
+27.43
+],
+[
 "NBA basketball court",
 28.65
+],
+[
+"Longest blue whale ever",
+29.9
 ],
 [
 "Space Shuttle orbiter",
@@ -4838,169 +5591,80 @@ export const AXES = [
 50
 ],
 [
-"Concorde",
-61.66
+"Lincoln Memorial",
+57.8
 ],
 [
-"Boeing 747-400",
+"NHL hockey rink",
+61.0
+],
+[
+"Boeing 747",
 70.66
 ],
 [
-"Antonov An-225",
-84
+"Great Sphinx",
+73
 ],
 [
-"Football pitch (FIFA standard)",
-105
+"Goodyear Blimp",
+75
 ],
 [
-"International Space Station",
-109
+"Javelin world record",
+98.48
 ],
 [
-"Hollywood Sign",
-137.2
+"Football field with end zones",
+109.7
+],
+[
+"Colosseum",
+189
+],
+[
+"Great Pyramid's base",
+230.33
 ],
 [
 "Hindenburg airship",
 245
 ],
 [
-"Titanic",
+"Titanic (the ship)",
 269.1
 ],
 [
-"USS Gerald R. Ford",
-337
+"USS Nimitz aircraft carrier",
+332.8
 ],
 [
-"Seawise Giant (longest ship)",
-458.45
+"World's largest cruise ship",
+364.75
 ],
 [
-"Brooklyn Bridge main span",
-486.3
-],
-[
-"Golden Gate Bridge main span",
-1280
-],
-[
-"Central Park",
-4000
-],
-[
-"Manhattan",
-21600
-],
-[
-"Marathon",
-42195
-],
-[
-"Channel Tunnel",
-50450
-],
-[
-"Panama Canal",
-82000
-],
-[
-"Hadrian's Wall",
-117500
-],
-[
-"Suez Canal",
-193300
-],
-[
-"Grand Canyon",
-446000
-],
-[
-"Great Barrier Reef",
-2300000
-],
-[
-"The Moon (diameter)",
-3474800
-],
-[
-"Trans-Siberian Railway",
-9289000
-],
-[
-"Earth's equator",
-40075000
-],
-[
-"The Sun (diameter)",
-1392700000
+"Hoover Dam (along the top)",
+379
 ]
 ],
-"hue": 250
+"gapStart": 0.152920617653406,
+"gapEnd": 0.02,
+"hue": 335
 },
 {
 "id": "temp",
+"group": "temp",
 "name": "Temperature",
 "low": "Coldest",
 "high": "Hottest",
 "less": "colder",
 "more": "hotter",
-"scale": "logK",
+"scale": "linear",
 "pool": "daily",
 "fmt": "celsius",
 "items": [
 [
-"Boomerang Nebula",
--272.15
-],
-[
-"Large Hadron Collider magnets",
--271.3
-],
-[
-"Cosmic background radiation",
--270.4
-],
-[
-"Liquid helium",
--269
-],
-[
-"Liquid hydrogen",
--253
-],
-[
-"Surface of Pluto",
--230
-],
-[
-"Coldest point on Uranus",
--224
-],
-[
-"Liquid nitrogen",
--196
-],
-[
-"Liquid oxygen",
--183
-],
-[
-"Surface of Titan",
--179
-],
-[
-"Liquefied natural gas",
--162
-],
-[
-"Pure alcohol freezes",
--114
-],
-[
-"Coldest day ever recorded",
+"Coldest ever recorded on Earth",
 -89.2
 ],
 [
@@ -5008,36 +5672,40 @@ export const AXES = [
 -78.5
 ],
 [
-"Oymyakon record low",
--67.7
+"US record low (Alaska)",
+-62.2
 ],
 [
-"Average on Mars",
--63
+"Lower 48 record low (Montana)",
+-56.7
 ],
 [
 "South Pole yearly average",
 -49
 ],
 [
-"Jet fuel freezes (Jet A-1)",
--47
-],
-[
-"Propane boils",
--42
-],
-[
 "Mercury freezes",
 -38.8
 ],
 [
-"UK record low",
--27.2
+"Chicago record low",
+-32.8
+],
+[
+"New York City record low",
+-26.1
 ],
 [
 "Home freezer",
--18
+-17.8
+],
+[
+"Las Vegas record low",
+-13.3
+],
+[
+"Phoenix record low",
+-8.9
 ],
 [
 "Seawater freezes",
@@ -5049,23 +5717,19 @@ export const AXES = [
 ],
 [
 "Refrigerator",
-4
+4.4
 ],
 [
 "Lowest body temp survived",
 13.7
 ],
 [
-"Earth's average surface",
-15
-],
-[
 "Antarctica record high",
 18.3
 ],
 [
-"Gallium melts",
-29.8
+"Hypothermia starts",
+35
 ],
 [
 "Human body",
@@ -5076,304 +5740,61 @@ export const AXES = [
 40
 ],
 [
-"UK record high",
-40.3
+"Seattle record high",
+42.2
 ],
 [
-"Highest body temp survived",
+"Highest fever survived",
 46.5
 ],
 [
-"Europe record high",
-48.8
+"Phoenix record high",
+50
 ],
 [
-"Hottest day ever recorded",
+"Asia record high (Kuwait)",
+53.9
+],
+[
+"Hottest ever recorded on Earth",
 56.7
 ],
 [
-"Safely cooked chicken",
-74
+"Safely cooked pork (USDA)",
+62.8
 ],
 [
-"Alcohol boils",
+"Safely cooked ground beef",
+71.1
+],
+[
+"Safely cooked chicken (USDA)",
+73.9
+],
+[
+"Pure alcohol boils",
 78.4
 ],
 [
-"Boiling water",
+"Old Faithful's water",
+95.6
+],
+[
+"Water boils",
 100
 ],
 [
 "Moon's surface at noon",
 120
-],
-[
-"Tin melts",
-231.9
-],
-[
-"Lead melts",
-327.5
-],
-[
-"Mercury boils",
-356.7
-],
-[
-"Mercury's surface at noon",
-430
-],
-[
-"Surface of Venus",
-464
-],
-[
-"Aluminium melts",
-660
-],
-[
-"Silver melts",
-961.8
-],
-[
-"Gold melts",
-1064
-],
-[
-"Hawaiian lava",
-1170
-],
-[
-"Iron melts",
-1538
-],
-[
-"Titanium melts",
-1668
-],
-[
-"Platinum melts",
-1768
-],
-[
-"Iron boils",
-2862
-],
-[
-"Surface of Betelgeuse",
-3330
-],
-[
-"Tungsten melts",
-3422
-],
-[
-"Oxy-acetylene torch flame",
-3500
-],
-[
-"Earth's inner core",
-5400
-],
-[
-"Surface of the Sun",
-5500
-],
-[
-"Surface of Sirius",
-9700
-],
-[
-"Lightning bolt",
-27700
-],
-[
-"Core of the Sun",
-15700000
-],
-[
-"Hottest man-made temperature",
-5000000000000.0
 ]
 ],
+"gapStart": 14.942857142857141,
+"gapEnd": 2,
 "hue": 25
 },
 {
-"id": "auction",
-"name": "Sold for",
-"low": "Cheapest",
-"high": "Priciest",
-"less": "cheaper",
-"more": "pricier",
-"scale": "log",
-"pool": "daily",
-"fmt": "usd",
-"items": [
-[
-"Timberlake's half-eaten toast",
-1025
-],
-[
-"Virgin Mary grilled cheese",
-28000
-],
-[
-"John Lennon's tooth",
-36857
-],
-[
-"Jobs's job application (2018)",
-174757
-],
-[
-"Cast Away's Wilson volleyball",
-308000
-],
-[
-"Stephen Hawking's wheelchair",
-393000
-],
-[
-"Titanic floating door prop",
-718750
-],
-[
-"Ringo's White Album #0000001",
-790000
-],
-[
-"Dylan's 1965 Newport guitar",
-965000
-],
-[
-"Napoleon's bicorne hat (2023)",
-2114284
-],
-[
-"Lennon's 'Love Me Do' guitar",
-2410000
-],
-[
-"Jack Dorsey's first tweet NFT",
-2900000
-],
-[
-"The Bullitt Mustang",
-3740000
-],
-[
-"Ohtani's 50/50 home run ball",
-4392000
-],
-[
-"Kurt Cobain's Unplugged guitar",
-6010000
-],
-[
-"Bond's Aston Martin DB5 (2019)",
-6385000
-],
-[
-"Sue the T. rex",
-8362500
-],
-[
-"Maradona Hand of God shirt",
-9300000
-],
-[
-"Jordan's 1998 Finals jersey",
-10091000
-],
-[
-"1952 Mantle card (SGC 9.5)",
-12600000
-],
-[
-"Lady Blunt Stradivarius",
-15900000
-],
-[
-"1933 Double Eagle coin (2021)",
-18872250
-],
-[
-"1297 Magna Carta (2007)",
-21300000
-],
-[
-"Babe Ruth called-shot jersey",
-24120000
-],
-[
-"Banksy's Love is in the Bin",
-25383941
-],
-[
-"Codex Leicester (1994)",
-30802500
-],
-[
-"Ruby slippers (Wizard of Oz)",
-32500000
-],
-[
-"Van Gogh's Sunflowers (1987)",
-39700000
-],
-[
-"Apex the Stegosaurus",
-44600000
-],
-[
-"Ferrari 250 GTO (2018 sale)",
-48405000
-],
-[
-"Van Gogh's Irises (1987)",
-53900000
-],
-[
-"Beeple's Everydays NFT",
-69346250
-],
-[
-"Portrait of Dr. Gachet",
-82500000
-],
-[
-"Portrait of an Artist, Hockney",
-90300000
-],
-[
-"Basquiat's 1982 skull painting",
-110500000
-],
-[
-"The Scream (1895 pastel)",
-119900000
-],
-[
-"Les Femmes d'Alger (2015)",
-179400000
-],
-[
-"Shot Sage Blue Marilyn",
-195000000
-],
-[
-"Klimt's Elisabeth Lederer",
-236400000
-],
-[
-"Salvator Mundi (2017 sale)",
-450300000
-]
-],
-"hue": 165
-},
-{
 "id": "depth",
+"group": "depth",
 "name": "How deep",
 "low": "Shallowest",
 "high": "Deepest",
@@ -5384,48 +5805,20 @@ export const AXES = [
 "fmt": "m",
 "items": [
 [
-"Baby Jessica's well (1987)",
-7
-],
-[
-"Paris Catacombs",
-20
-],
-[
-"Zamzam Well",
-30
-],
-[
-"Hampstead tube station",
-58.5
-],
-[
-"Deep Dive Dubai pool",
-60
+"Lake Erie",
+64
 ],
 [
 "Channel Tunnel (deepest point)",
 75
 ],
 [
-"Lake Victoria (deepest point)",
+"Lake Victoria",
 81
-],
-[
-"Derinkuyu underground city",
-85
 ],
 [
 "Lusitania wreck",
 93
-],
-[
-"Arsenalna metro station, Kyiv",
-105.5
-],
-[
-"Kursk submarine wreck",
-108
 ],
 [
 "Great Blue Hole, Belize",
@@ -5436,16 +5829,24 @@ export const AXES = [
 160
 ],
 [
-"Freediving record (no limits)",
-214
+"English Channel at its deepest",
+174
 ],
 [
 "Loch Ness",
 230
 ],
 [
-"Kimberley Big Hole (as dug)",
-240
+"Lake Ontario",
+244
+],
+[
+"Lake Michigan",
+281
+],
+[
+"Lake Geneva",
+310
 ],
 [
 "Deepest scuba dive",
@@ -5456,11 +5857,15 @@ export const AXES = [
 406
 ],
 [
+"Lake Como",
+425
+],
+[
 "Lake Tahoe",
 501
 ],
 [
-"Emperor penguin dive record",
+"Deepest emperor penguin dive",
 564
 ],
 [
@@ -5472,16 +5877,12 @@ export const AXES = [
 700
 ],
 [
-"Bingham Canyon copper mine",
-1210
+"Caspian Sea",
+1025
 ],
 [
 "Leatherback turtle dive record",
 1280
-],
-[
-"Lake Tanganyika",
-1471
 ],
 [
 "Lake Baikal",
@@ -5492,11 +5893,7 @@ export const AXES = [
 1857
 ],
 [
-"Gotthard Base Tunnel",
-2450
-],
-[
-"Cuvier's beaked whale dive",
+"Deepest whale dive",
 2992
 ],
 [
@@ -5508,30 +5905,41 @@ export const AXES = [
 3800
 ],
 [
-"Mponeng gold mine",
-4000
-],
-[
 "Bismarck wreck",
 4791
 ],
 [
-"Deepest fish ever filmed",
-8336
+"Mediterranean (deepest point)",
+5109
 ],
 [
-"Challenger Deep",
+"USS Indianapolis wreck",
+5500
+],
+[
+"Caribbean Sea (deepest point)",
+7686
+],
+[
+"Puerto Rico Trench",
+8376
+],
+[
+"Mariana Trench",
 10935
 ],
 [
-"Kola Superdeep Borehole",
+"Deepest hole ever drilled",
 12262
 ]
 ],
-"hue": 303
+"gapStart": 0.16302723841480918,
+"gapEnd": 0.03,
+"hue": 250
 },
 {
 "id": "wordcount",
+"group": "wordcount",
 "name": "Word count",
 "low": "Fewest words",
 "high": "Most words",
@@ -5542,83 +5950,55 @@ export const AXES = [
 "fmt": "count:words",
 "items": [
 [
-"Pledge of Allegiance",
-31
+"The Old Man and the Sea",
+26925
 ],
 [
-"Preamble to the Constitution",
-52
+"Animal Farm",
+29966
 ],
 [
-"Shakespeare's Sonnet 18",
-114
+"Charlotte's Web",
+31938
 ],
 [
-"Washington's 2nd inaugural",
-135
-],
-[
-"Gettysburg Address",
-272
-],
-[
-"Where the Wild Things Are",
-338
-],
-[
-"Lincoln's 2nd inaugural",
-703
-],
-[
-"Declaration of Independence",
-1320
-],
-[
-"JFK's inaugural address",
-1366
-],
-[
-"I Have a Dream speech",
-1667
-],
-[
-"The Tell-Tale Heart",
-2230
-],
-[
-"US Constitution (as signed)",
-4543
-],
-[
-"Harrison's 1841 inaugural",
-8445
-],
-[
-"The Little Prince (English)",
-16535
-],
-[
-"Hamlet (full play)",
-29551
+"Lion, Witch and the Wardrobe",
+38421
 ],
 [
 "The Great Gatsby",
 47094
 ],
 [
+"Slaughterhouse-Five",
+49459
+],
+[
+"Lord of the Flies",
+59900
+],
+[
 "Brave New World",
 63766
 ],
 [
-"1st Harry Potter book",
+"The Fault in Our Stars",
+67203
+],
+[
+"The Catcher in the Rye",
+73404
+],
+[
+"First Harry Potter book",
 76944
 ],
 [
-"Quran (in Arabic)",
-77439
+"Second Harry Potter book",
+85141
 ],
 [
-"Nineteen Eighty-Four",
+"1984 (George Orwell)",
 88942
 ],
 [
@@ -5630,52 +6010,64 @@ export const AXES = [
 100388
 ],
 [
-"Wuthering Heights",
-107945
+"Huckleberry Finn",
+109571
 ],
 [
-"Pride and Prejudice",
-122685
+"Twilight (first book)",
+118975
 ],
 [
 "The Da Vinci Code",
 138978
 ],
 [
+"Dracula",
+160000
+],
+[
 "The Grapes of Wrath",
 169481
 ],
 [
-"Dune (novel)",
+"Dune",
 187240
+],
+[
+"Last Harry Potter book",
+198227
 ],
 [
 "Moby-Dick",
 209117
 ],
 [
-"Order of the Phoenix (book)",
+"Fifth Harry Potter book",
 257045
 ],
 [
-"Ulysses (Joyce)",
-265222
+"A Game of Thrones (book)",
+298000
 ],
 [
-"Anna Karenina",
-349736
+"All 7 Narnia books",
+345535
 ],
 [
-"Gone with the Wind (novel)",
+"Gone with the Wind",
 418053
 ],
 [
-"The Lord of the Rings",
+"It (Stephen King)",
+445134
+],
+[
+"Lord of the Rings trilogy",
 481103
 ],
 [
-"War and Peace",
-587287
+"All 4 Twilight books",
+587246
 ],
 [
 "King James Bible",
@@ -5686,37 +6078,28 @@ export const AXES = [
 884647
 ],
 [
-"Harry Potter (all 7 books)",
+"All 7 Harry Potter books",
 1084170
-],
-[
-"The Wheel of Time (all 14)",
-4410000
-],
-[
-"English Wikipedia (2026)",
-5310000000
 ]
 ],
-"hue": 80
+"gapStart": 0.11463869098610553,
+"gapEnd": 0.03,
+"hue": 28
 },
 {
 "id": "runtime",
+"group": "runtime",
 "name": "Movie running time",
 "low": "Shortest",
 "high": "Longest",
 "less": "shorter",
 "more": "longer",
-"scale": "log",
+"scale": "linear",
 "pool": "daily",
 "fmt": "minutes",
 "items": [
 [
-"Steamboat Willie",
-8
-],
-[
-"Dumbo",
+"Dumbo (1941)",
 64
 ],
 [
@@ -5724,8 +6107,20 @@ export const AXES = [
 70
 ],
 [
-"Lady and the Tramp",
+"Cinderella (1950)",
+74
+],
+[
+"The Nightmare Before Christmas",
 76
+],
+[
+"The Jungle Book (1967)",
+78
+],
+[
+"101 Dalmatians (1961)",
+79
 ],
 [
 "Toy Story",
@@ -5736,8 +6131,8 @@ export const AXES = [
 83
 ],
 [
-"My Neighbor Totoro",
-86
+"Airplane!",
+87
 ],
 [
 "The Lion King (1994)",
@@ -5748,8 +6143,20 @@ export const AXES = [
 90
 ],
 [
-"Up",
+"Monsters, Inc.",
+92
+],
+[
+"Up (Pixar)",
 96
+],
+[
+"Elf",
+97
+],
+[
+"The Princess Bride",
+98
 ],
 [
 "Finding Nemo",
@@ -5760,16 +6167,44 @@ export const AXES = [
 102
 ],
 [
+"Frozen (2013)",
+102
+],
+[
 "Home Alone",
 103
+],
+[
+"Get Out",
+104
+],
+[
+"Ghostbusters (1984)",
+105
+],
+[
+"The Sixth Sense",
+107
 ],
 [
 "Psycho (1960)",
 109
 ],
 [
+"Top Gun (1986)",
+109
+],
+[
 "Barbie (2023)",
 114
+],
+[
+"E.T. the Extra-Terrestrial",
+114
+],
+[
+"Raiders of the Lost Ark",
+115
 ],
 [
 "Back to the Future",
@@ -5784,6 +6219,10 @@ export const AXES = [
 121
 ],
 [
+"The Exorcist",
+122
+],
+[
 "Jaws",
 124
 ],
@@ -5792,12 +6231,24 @@ export const AXES = [
 127
 ],
 [
+"Top Gun: Maverick",
+130
+],
+[
+"Die Hard",
+132
+],
+[
+"Black Panther",
+134
+],
+[
 "The Matrix",
 136
 ],
 [
-"Harry Potter 5 (Phoenix) film",
-138
+"Mary Poppins (1964)",
+139
 ],
 [
 "Forrest Gump",
@@ -5808,20 +6259,56 @@ export const AXES = [
 148
 ],
 [
+"The Dark Knight",
+152
+],
+[
 "Pulp Fiction",
 154
+],
+[
+"Gladiator (2000)",
+155
+],
+[
+"Wicked (2024)",
+160
 ],
 [
 "Avatar (2009)",
 162
 ],
 [
+"Dune: Part Two",
+165
+],
+[
 "Interstellar",
 169
 ],
 [
+"Saving Private Ryan",
+170
+],
+[
+"The Sound of Music",
+174
+],
+[
 "The Godfather",
 175
+],
+[
+"Braveheart",
+177
+],
+[
+"The Fellowship of the Ring",
+178
+],
+[
+"The Wolf of Wall Street",
+179
 ],
 [
 "Oppenheimer",
@@ -5832,12 +6319,32 @@ export const AXES = [
 181
 ],
 [
+"Pearl Harbor",
+183
+],
+[
+"The Green Mile",
+189
+],
+[
 "Avatar: The Way of Water",
 192
 ],
 [
 "Titanic (1997)",
 195
+],
+[
+"Schindler's List",
+195
+],
+[
+"Avatar: Fire and Ash",
+197
+],
+[
+"The Godfather Part II",
+200
 ],
 [
 "LOTR: The Return of the King",
@@ -5850,20 +6357,13 @@ export const AXES = [
 [
 "The Irishman",
 209
-],
-[
-"Ben-Hur (1959)",
-212
-],
-[
-"Lawrence of Arabia",
-222
 ]
 ],
-"hue": 218
+"hue": 165
 },
 {
 "id": "episodes",
+"group": "episodes",
 "name": "Most TV episodes",
 "low": "Fewest episodes",
 "high": "Most episodes",
@@ -5874,39 +6374,51 @@ export const AXES = [
 "fmt": "count:episodes",
 "items": [
 [
-"Adolescence (Netflix)",
-4
-],
-[
-"Chernobyl (miniseries)",
+"Chernobyl (HBO series)",
 5
 ],
 [
-"Baby Reindeer",
+"The Queen's Gambit",
 7
+],
+[
+"WandaVision",
+9
 ],
 [
 "Band of Brothers",
 10
 ],
 [
-"Fawlty Towers",
+"Fleabag",
 12
+],
+[
+"Sherlock (BBC)",
+13
 ],
 [
 "Firefly",
 14
 ],
 [
-"Freaks and Geeks",
+"Arcane",
 18
+],
+[
+"Making a Murderer",
+20
 ],
 [
 "Squid Game",
 22
 ],
 [
-"Peaky Blinders",
+"Andor (Star Wars)",
+24
+],
+[
+"Westworld",
 36
 ],
 [
@@ -5918,12 +6430,32 @@ export const AXES = [
 42
 ],
 [
+"Ozark",
+44
+],
+[
+"13 Reasons Why",
+49
+],
+[
 "Downton Abbey",
 52
 ],
 [
+"The Good Place",
+53
+],
+[
+"The Wire",
+60
+],
+[
 "Breaking Bad",
 62
+],
+[
+"Better Call Saul",
+63
 ],
 [
 "Game of Thrones",
@@ -5934,16 +6466,36 @@ export const AXES = [
 79
 ],
 [
+"Schitt's Creek",
+80
+],
+[
 "The Sopranos",
 86
 ],
 [
-"Gilligan's Island",
-98
+"Mad Men",
+92
+],
+[
+"Sex and the City",
+94
+],
+[
+"Community",
+110
+],
+[
+"The Brady Bunch",
+117
 ],
 [
 "Lost",
 121
+],
+[
+"Dawson's Creek",
+128
 ],
 [
 "30 Rock",
@@ -5954,94 +6506,83 @@ export const AXES = [
 148
 ],
 [
-"The West Wing",
-154
+"Gilmore Girls",
+153
 ],
 [
-"The Flintstones (1960s)",
+"The Flintstones",
 166
+],
+[
+"House, M.D.",
+177
+],
+[
+"The Walking Dead",
+177
 ],
 [
 "Seinfeld",
 180
 ],
 [
+"The Golden Girls",
+180
+],
+[
+"Full House",
+192
+],
+[
 "The Office (US)",
 201
 ],
 [
-"The X-Files",
-218
+"How I Met Your Mother",
+208
+],
+[
+"Family Matters",
+215
 ],
 [
 "Friends",
 236
 ],
 [
+"Modern Family",
+250
+],
+[
 "M*A*S*H",
 256
+],
+[
+"Frasier (original series)",
+264
+],
+[
+"Cheers",
+275
 ],
 [
 "The Big Bang Theory",
 279
 ],
 [
+"Supernatural",
+327
+],
+[
 "ER",
 331
-],
-[
-"Teletubbies (1997 series)",
-365
-],
-[
-"Bonanza",
-431
-],
-[
-"Naruto Shippuden",
-500
-],
-[
-"Gunsmoke",
-635
-],
-[
-"The Ed Sullivan Show",
-1068
-],
-[
-"Dark Shadows",
-1225
-],
-[
-"Late Night with Conan O'Brien",
-2725
-],
-[
-"The Oprah Winfrey Show",
-4561
-],
-[
-"Judge Judy",
-6280
-],
-[
-"Neighbours (Australian soap)",
-9235
-],
-[
-"As the World Turns",
-13858
-],
-[
-"Guiding Light (TV run)",
-15762
 ]
 ],
-"hue": 355
+"hue": 303
 },
 {
 "id": "diameter",
+"group": "diameter",
 "name": "How wide",
 "low": "Narrowest",
 "high": "Widest",
@@ -6052,32 +6593,44 @@ export const AXES = [
 "fmt": "m",
 "items": [
 [
-"Proton",
-1.68e-15
-],
-[
-"DNA double helix (width)",
-2e-09
-],
-[
-"Red blood cell",
-7.5e-06
-],
-[
-"Human egg cell",
-0.00012
-],
-[
 "AA battery",
 0.0145
+],
+[
+"US dime",
+0.01791
 ],
 [
 "US penny",
 0.01905
 ],
 [
+"US nickel",
+0.02121
+],
+[
 "US quarter",
 0.02426
+],
+[
+"US dollar coin",
+0.02649
+],
+[
+"US half dollar",
+0.03061
+],
+[
+"AirTag",
+0.0319
+],
+[
+"D battery",
+0.0332
+],
+[
+"Poker chip",
+0.039
 ],
 [
 "Ping-pong ball",
@@ -6092,16 +6645,32 @@ export const AXES = [
 0.05715
 ],
 [
+"Lacrosse ball",
+0.0637
+],
+[
 "Tennis ball",
 0.067
 ],
 [
 "Baseball",
-0.074
+0.0738
 ],
 [
-"Ice hockey puck",
+"Hockey puck",
 0.0762
+],
+[
+"Paris 2024 Olympic medal",
+0.085
+],
+[
+"Croquet ball",
+0.0921
+],
+[
+"Softball",
+0.097
 ],
 [
 "Golf hole",
@@ -6112,114 +6681,47 @@ export const AXES = [
 0.12
 ],
 [
-"Football (size 5)",
-0.22
+"Cornhole board hole",
+0.1524
 ],
 [
-"Basketball (size 7)",
-0.239
+"45 rpm record",
+0.175
 ],
 [
-"Vinyl LP record",
+"Volleyball",
+0.2101
+],
+[
+"Soccer ball",
+0.2196
+],
+[
+"Basketball",
+0.2385
+],
+[
+"Curling stone",
+0.291
+],
+[
+"Vinyl LP",
 0.302
 ],
 [
+"Olympic weight plate",
+0.45
+],
+[
 "Basketball hoop",
-0.457
-],
-[
-"Hubble telescope mirror",
-2.4
-],
-[
-"James Webb mirror",
-6.5
-],
-[
-"Big Ben clock face",
-6.9
-],
-[
-"Pantheon dome (Rome)",
-43.3
-],
-[
-"London Eye",
-120
-],
-[
-"Arecibo telescope dish",
-305
-],
-[
-"FAST telescope dish",
-500
-],
-[
-"Meteor Crater (Arizona)",
-1186
-],
-[
-"Large Hadron Collider ring",
-8486
-],
-[
-"Ceres",
-939400
-],
-[
-"Pluto",
-2376600
-],
-[
-"The Moon",
-3474800
-],
-[
-"Mercury",
-4879400
-],
-[
-"Mars",
-6779000
-],
-[
-"Earth",
-12742000
-],
-[
-"Neptune",
-49244000
-],
-[
-"Jupiter",
-139820000
-],
-[
-"The Sun",
-1393000000
-],
-[
-"Earth's orbit",
-299200000000
-],
-[
-"Milky Way",
-8.269e+20
-],
-[
-"Andromeda Galaxy",
-1.438e+21
-],
-[
-"Observable universe",
-8.798e+26
+0.4572
 ]
 ],
-"hue": 133
+"hue": 80
 },
 {
 "id": "volume",
+"group": "volume",
 "name": "How much it holds",
 "low": "Holds least",
 "high": "Holds most",
@@ -6238,154 +6740,107 @@ export const AXES = [
 0.015
 ],
 [
-"Shot glass (US standard)",
-0.0444
+"Fluid ounce",
+0.02957
 ],
 [
-"Can of Red Bull (small)",
+"Shot glass",
+0.04436
+],
+[
+"Mini liquor bottle",
+0.05
+],
+[
+"5-Hour Energy bottle",
+0.057
+],
+[
+"TSA carry-on bottle limit",
+0.1
+],
+[
+"Capri Sun pouch",
+0.177
+],
+[
+"Coke mini can (7.5 oz)",
+0.222
+],
+[
+"US cup",
+0.2366
+],
+[
+"Can of Red Bull (8.4 oz)",
 0.25
 ],
 [
-"US soda can",
+"Can of soda (12 oz)",
 0.355
 ],
 [
-"British pint",
-0.568
+"US pint",
+0.4732
+],
+[
+"Water bottle (16.9 oz)",
+0.5
+],
+[
+"Starbucks venti (hot)",
+0.5915
 ],
 [
 "Wine bottle",
 0.75
 ],
 [
-"Starbucks Trenta",
+"Starbucks trenta",
 0.887
+],
+[
+"US quart",
+0.9464
+],
+[
+"Liter",
+1.0
+],
+[
+"Stanley Quencher (40 oz)",
+1.183
+],
+[
+"Super Big Gulp",
+1.301
 ],
 [
 "Magnum of champagne",
 1.5
 ],
 [
+"Handle of liquor",
+1.75
+],
+[
+"Growler",
+1.893
+],
+[
+"2-liter bottle",
+2.0
+],
+[
 "US gallon",
 3.785
-],
-[
-"Nebuchadnezzar of champagne",
-15
-],
-[
-"US beer keg (full size)",
-58.67
-],
-[
-"Barrel of oil",
-159
-],
-[
-"Apollo command module (cabin)",
-5900
-],
-[
-"20-foot shipping container",
-33100
-],
-[
-"Airbus A380 fuel tanks",
-320000
-],
-[
-"International Space Station",
-1005000
-],
-[
-"Space Shuttle fuel tank",
-2050800
-],
-[
-"Goodyear Blimp",
-8450000
-],
-[
-"Hindenburg",
-200000000
-],
-[
-"Empire State Building",
-923400000
-],
-[
-"Great Pyramid of Giza",
-2600000000
-],
-[
-"Loch Ness",
-7500000000000
-],
-[
-"Crater Lake",
-18700000000000
-],
-[
-"Lake Tahoe",
-151000000000000
-],
-[
-"Lake Titicaca",
-896000000000000
-],
-[
-"Lake Victoria",
-2420000000000000.0
-],
-[
-"Lake Superior",
-1.207e+16
-],
-[
-"Lake Baikal",
-2.361e+16
-],
-[
-"Caspian Sea",
-7.82e+16
-],
-[
-"Mediterranean Sea",
-3.75e+18
-],
-[
-"Arctic Ocean",
-1.875e+19
-],
-[
-"Pacific Ocean",
-7.14e+20
-],
-[
-"The Moon",
-2.196e+22
-],
-[
-"Mars",
-1.632e+23
-],
-[
-"Earth",
-1.083e+24
-],
-[
-"Jupiter",
-1.431e+27
-],
-[
-"The Sun",
-1.412e+30
 ]
 ],
-"hue": 270
+"hue": 218
 },
 {
 "id": "launchprice",
+"group": "launchprice",
 "name": "Launch price",
 "low": "Cheapest",
 "high": "Priciest",
@@ -6396,55 +6851,51 @@ export const AXES = [
 "fmt": "usd",
 "items": [
 [
-"Kodak Brownie camera (1900)",
-1
-],
-[
-"First Barbie doll (1959)",
-3
-],
-[
-"Tickle Me Elmo (1996)",
-28.99
-],
-[
-"Raspberry Pi (Model B, 2012)",
-35
-],
-[
-"Original Game Boy",
-89.99
-],
-[
-"Magnavox Odyssey (1972)",
-99.95
+"Game Boy Advance",
+99.99
 ],
 [
 "Nintendo DS",
 149.99
 ],
 [
-"Original AirPods (2016)",
+"Original AirPods",
 159
 ],
 [
-"Virtual Boy",
-179.95
+"Sega Genesis",
+189.99
 ],
 [
 "Atari 2600",
 199
 ],
 [
+"Nintendo 64",
+199.99
+],
+[
+"First AirPods Pro",
+249
+],
+[
 "Nintendo Wii",
 249.99
 ],
 [
-"Nintendo Switch (2017)",
+"PlayStation 2",
+299
+],
+[
+"Nintendo Switch",
 299.99
 ],
 [
-"Original iPod (2001)",
+"Original iPod",
+399
+],
+[
+"First Kindle (2007)",
 399
 ],
 [
@@ -6452,44 +6903,64 @@ export const AXES = [
 449.99
 ],
 [
-"Original iPhone (4 GB)",
+"Original iPad",
 499
+],
+[
+"Xbox One",
+499.99
+],
+[
+"AirPods Max",
+549
 ],
 [
 "Commodore 64",
 595
 ],
 [
-"Apple I (1976)",
+"Apple I computer (1976)",
 666.66
 ],
 [
-"Ford Model T (1908)",
-850
+"PlayStation 5 Pro",
+699.99
+],
+[
+"First Apple Watch Ultra",
+799
 ],
 [
 "iPhone X",
 999
 ],
 [
+"iPhone 15 Pro Max",
+1199
+],
+[
 "Apple II (1977)",
 1298
+],
+[
+"First iMac (1998)",
+1299
+],
+[
+"Google Glass",
+1500
 ],
 [
 "IBM PC (1981)",
 1565
 ],
 [
-"Original MacBook Air (2008)",
+"Original MacBook Air",
 1799
 ],
 [
-"Samsung Galaxy Fold (2019)",
+"First Samsung Galaxy Fold",
 1980
-],
-[
-"Ford Mustang (1964½)",
-2368
 ],
 [
 "Original Macintosh (1984)",
@@ -6498,242 +6969,15 @@ export const AXES = [
 [
 "Apple Vision Pro",
 3499
-],
-[
-"Motorola DynaTAC 8000X",
-3995
-],
-[
-"Segway (2002)",
-4950
-],
-[
-"NeXT Computer (1988)",
-6500
-],
-[
-"Apple Lisa (1983)",
-9995
-],
-[
-"Toyota Prius (2001, US)",
-19995
-],
-[
-"DeLorean DMC-12 (1981)",
-25000
-],
-[
-"Nissan Leaf (2011)",
-32780
-],
-[
-"Tesla Roadster (2008)",
-98000
-],
-[
-"Ford GT (2005)",
-139995
-],
-[
-"Ferrari Enzo",
-643330
-],
-[
-"Porsche 918 Spyder",
-845000
-],
-[
-"McLaren P1",
-1150000
-],
-[
-"Bugatti Chiron",
-2998000
 ]
 ],
-"hue": 48
-},
-{
-"id": "wingspan",
-"name": "Wingspan",
-"low": "Narrowest",
-"high": "Widest",
-"less": "narrower",
-"more": "wider",
-"scale": "log",
-"pool": "daily",
-"fmt": "m",
-"items": [
-[
-"Bee hummingbird",
-0.065
-],
-[
-"Monarch butterfly",
-0.095
-],
-[
-"Bumblebee bat",
-0.16
-],
-[
-"House sparrow",
-0.22
-],
-[
-"Atlas moth",
-0.27
-],
-[
-"Barn swallow",
-0.33
-],
-[
-"American robin",
-0.36
-],
-[
-"Atlantic puffin",
-0.55
-],
-[
-"Pigeon (rock dove)",
-0.65
-],
-[
-"Meganeura (giant dragonfly)",
-0.7
-],
-[
-"Mallard",
-0.89
-],
-[
-"Wild turkey",
-1.35
-],
-[
-"Large flying fox (bat)",
-1.5
-],
-[
-"Great blue heron",
-1.84
-],
-[
-"Mute swan",
-2.2
-],
-[
-"Andean condor",
-2.83
-],
-[
-"Wandering albatross",
-3.1
-],
-[
-"Fokker Dr.I (Red Baron)",
-7.19
-],
-[
-"Sopwith Camel",
-8.53
-],
-[
-"F-16 Fighting Falcon",
-9.96
-],
-[
-"Quetzalcoatlus",
-10.5
-],
-[
-"Cessna 172",
-11.0
-],
-[
-"Wright Flyer",
-12.29
-],
-[
-"Spirit of St. Louis",
-14.0
-],
-[
-"SR-71 Blackbird",
-16.94
-],
-[
-"Space Shuttle orbiter",
-23.79
-],
-[
-"Concorde",
-25.6
-],
-[
-"Douglas DC-3",
-28.96
-],
-[
-"Lockheed U-2",
-31.4
-],
-[
-"Boeing 737 MAX 8",
-35.9
-],
-[
-"C-130 Hercules",
-40.41
-],
-[
-"B-2 Spirit",
-52.4
-],
-[
-"B-52 Stratofortress",
-56.39
-],
-[
-"Boeing 787-9",
-60.12
-],
-[
-"Boeing 747-400",
-64.44
-],
-[
-"C-5 Galaxy",
-67.89
-],
-[
-"Solar Impulse 2",
-71.9
-],
-[
-"Airbus A380",
-79.75
-],
-[
-"Antonov An-225",
-88.4
-],
-[
-"Spruce Goose (Hughes H-4)",
-97.54
-],
-[
-"Stratolaunch",
-117
-]
-],
-"hue": 185
+"gapStart": 0.11028481243590814,
+"gapEnd": 0.03,
+"hue": 355
 },
 {
 "id": "density",
+"group": "density",
 "name": "Density",
 "low": "Lightest for its size",
 "high": "Heaviest for its size",
@@ -6744,56 +6988,28 @@ export const AXES = [
 "fmt": "gcm3",
 "items": [
 [
-"Hydrogen gas",
-8.38e-05
-],
-[
-"Helium gas",
-0.000166
-],
-[
-"Air",
-0.0012
-],
-[
-"Carbon dioxide gas",
-0.00184
-],
-[
-"Chlorine gas",
-0.003
-],
-[
-"Radon gas",
-0.0092
-],
-[
 "Lithium",
 0.534
+],
+[
+"Saturn (average)",
+0.687
 ],
 [
 "Gasoline",
 0.74
 ],
 [
-"Ethanol",
+"Pure alcohol",
 0.789
-],
-[
-"Potassium",
-0.862
-],
-[
-"Olive oil",
-0.91
 ],
 [
 "Ice",
 0.917
 ],
 [
-"Sodium",
-0.968
+"Vodka",
+0.948
 ],
 [
 "Water",
@@ -6804,16 +7020,16 @@ export const AXES = [
 1.025
 ],
 [
-"Nylon",
-1.15
+"Plexiglass",
+1.18
 ],
 [
-"Glycerol",
-1.261
+"Jupiter (average)",
+1.326
 ],
 [
-"Honey",
-1.42
+"The Sun (average)",
+1.408
 ],
 [
 "Table sugar",
@@ -6824,20 +7040,24 @@ export const AXES = [
 1.738
 ],
 [
-"Caesium",
-1.93
-],
-[
 "Table salt",
 2.17
 ],
 [
-"Aluminium",
+"Silicon",
+2.33
+],
+[
+"Glass",
+2.5
+],
+[
+"Aluminum",
 2.7
 ],
 [
-"Bromine",
-3.1
+"The Moon (average)",
+3.34
 ],
 [
 "Diamond",
@@ -6852,12 +7072,12 @@ export const AXES = [
 4.506
 ],
 [
-"Pyrite (fool's gold)",
-5.0
+"Earth (average)",
+5.514
 ],
 [
-"Gallium",
-5.91
+"Zinc",
+7.14
 ],
 [
 "Iron",
@@ -6888,14 +7108,15 @@ export const AXES = [
 21.45
 ],
 [
-"Osmium",
+"Osmium (densest element)",
 22.59
 ]
 ],
-"hue": 323
+"hue": 133
 },
 {
 "id": "gameyear",
+"group": "gameyear",
 "name": "Video game release year",
 "low": "Oldest",
 "high": "Newest",
@@ -7126,10 +7347,11 @@ export const AXES = [
 2023
 ]
 ],
-"hue": 100
+"hue": 270
 },
 {
 "id": "songyear",
+"group": "songyear",
 "name": "Song release year",
 "low": "Oldest",
 "high": "Newest",
@@ -7376,10 +7598,11 @@ export const AXES = [
 2024
 ]
 ],
-"hue": 238
+"hue": 48
 },
 {
 "id": "stadium",
+"group": "stadium",
 "name": "Stadium capacity",
 "low": "Smallest",
 "high": "Biggest",
@@ -7390,166 +7613,139 @@ export const AXES = [
 "fmt": "count:seats",
 "items": [
 [
-"Crucible Theatre",
-980
+"Carnegie Hall",
+2790
+],
+[
+"Dolby Theatre",
+3400
 ],
 [
 "Royal Albert Hall",
 5272
 ],
 [
-"Red Rocks Amphitheatre",
-9525
+"Radio City Music Hall",
+5960
 ],
 [
-"Wimbledon No. 1 Court",
-12345
+"Cameron Indoor Stadium (Duke)",
+9314
+],
+[
+"Red Rocks Amphitheatre",
+9525
 ],
 [
 "Wimbledon Centre Court",
 14979
 ],
 [
-"Sphere (Las Vegas)",
-17600
+"Hollywood Bowl",
+17500
+],
+[
+"Chase Center",
+18064
+],
+[
+"Crypto.com Arena",
+18997
+],
+[
+"Madison Square Garden",
+19812
+],
+[
+"United Center",
+20917
 ],
 [
 "Arthur Ashe Stadium",
 23771
 ],
 [
-"Lord's Cricket Ground",
-31100
-],
-[
 "Fenway Park",
 37755
 ],
 [
-"Stamford Bridge",
-40044
+"Petco Park",
+39860
 ],
 [
 "Wrigley Field",
 41649
 ],
 [
-"Panathenaic Stadium",
-45000
+"Busch Stadium",
+44383
 ],
 [
 "Yankee Stadium",
 46537
 ],
 [
-"Sydney Cricket Ground",
-48000
-],
-[
-"St James' Park",
-52387
-],
-[
-"Johan Cruyff Arena",
-55445
-],
-[
 "Dodger Stadium",
 56000
 ],
 [
-"La Bombonera",
-57200
-],
-[
-"Emirates Stadium",
-60704
-],
-[
-"Anfield",
-61276
-],
-[
-"Tottenham Hotspur Stadium",
-62850
+"Soldier Field",
+62500
 ],
 [
 "Allegiant Stadium",
 65000
 ],
 [
-"Murrayfield",
-67144
+"Gillette Stadium",
+66829
 ],
 [
-"Japan National Stadium",
-67750
+"Levi's Stadium",
+68500
 ],
 [
-"Maracanã",
-73139
+"SoFi Stadium",
+70000
 ],
 [
-"Principality Stadium",
-73931
+"Arrowhead Stadium",
+73426
 ],
 [
-"Old Trafford",
-74158
-],
-[
-"Allianz Arena",
-75024
-],
-[
-"Beijing's Bird's Nest",
-80000
+"LA Memorial Coliseum",
+77500
 ],
 [
 "Lambeau Field",
 81441
 ],
 [
-"Croke Park",
-82300
-],
-[
 "Santiago Bernabéu",
 83186
-],
-[
-"Lusail Stadium",
-88966
 ],
 [
 "Wembley Stadium",
 90000
 ],
 [
-"FNB Stadium (Soccer City)",
-94736
-],
-[
 "Melbourne Cricket Ground",
 100024
 ],
 [
+"Ohio Stadium",
+102780
+],
+[
 "Michigan Stadium",
 107601
-],
-[
-"Narendra Modi Stadium",
-132000
-],
-[
-"Indianapolis Motor Speedway",
-257325
 ]
 ],
-"hue": 15
+"hue": 185
 },
 {
 "id": "statearea",
+"group": "statearea",
 "name": "US state size",
 "low": "Smallest",
 "high": "Biggest",
@@ -7760,10 +7956,11 @@ export const AXES = [
 1723337
 ]
 ],
-"hue": 153
+"hue": 323
 },
 {
 "id": "sugar",
+"group": "sugar",
 "name": "Sugar",
 "low": "Least sugar",
 "high": "Most sugar",
@@ -7774,26 +7971,6 @@ export const AXES = [
 "fmt": "g",
 "items": [
 [
-"Large egg",
-0.2
-],
-[
-"Cherry tomato",
-0.4
-],
-[
-"Medium strawberry",
-0.6
-],
-[
-"Glass of red wine (5 oz)",
-0.9
-],
-[
-"1 cup chopped broccoli",
-1.5
-],
-[
 "Hershey's Kiss",
 2.6
 ],
@@ -7802,12 +7979,8 @@ export const AXES = [
 2.9
 ],
 [
-"McDonald's apple slices",
-3
-],
-[
-"1 tsp sugar",
-4.2
+"Ketchup (1 tbsp)",
+4
 ],
 [
 "Oreo cookie",
@@ -7822,11 +7995,15 @@ export const AXES = [
 7
 ],
 [
-"Krispy Kreme Original Glazed",
+"Fun-size Snickers",
+9
+],
+[
+"Krispy Kreme glazed donut",
 10
 ],
 [
-"1 cup whole milk",
+"Glass of milk (1 cup)",
 12.3
 ],
 [
@@ -7834,11 +8011,7 @@ export const AXES = [
 14.4
 ],
 [
-"Medjool date",
-16
-],
-[
-"1 tbsp honey",
+"Tablespoon of honey",
 17.2
 ],
 [
@@ -7846,27 +8019,27 @@ export const AXES = [
 18.9
 ],
 [
-"1 cup orange juice",
+"Glass of orange juice (1 cup)",
 20.8
 ],
 [
-"Reese's Cups (2-cup pack)",
+"Reese's Cups (2-pack)",
 22
 ],
 [
-"McDonald's vanilla cone",
+"Kit Kat bar",
 23
 ],
 [
-"Small box of raisins (1.5 oz)",
-25.2
+"Hershey's milk chocolate bar",
+25
 ],
 [
-"Can of Red Bull (250 ml)",
+"Can of Red Bull (8.4 oz)",
 27
 ],
 [
-"Snickers bar (52.7 g)",
+"Snickers bar",
 28
 ],
 [
@@ -7874,40 +8047,52 @@ export const AXES = [
 34
 ],
 [
-"Can of Coca-Cola (355 ml)",
+"Can of Coke (12 oz)",
 39
+],
+[
+"Can of Pepsi (12 oz)",
+41
 ],
 [
 "McDonald's hot fudge sundae",
 44
 ],
 [
-"Can of Mountain Dew (355 ml)",
+"Can of Mountain Dew (12 oz)",
 46
 ],
 [
-"Oreo McFlurry (regular)",
+"Oreo McFlurry (regular size)",
 48
 ],
 [
-"Grande Caramel Frappuccino",
+"Can of Monster (16 oz)",
 54
 ],
 [
-"Can of Monster Energy (473 ml)",
-54
+"Cinnabon Classic Roll",
+61
 ],
 [
-"Large McDonald's choc. shake",
-106
+"Bottle of Coke (20 oz)",
+65
+],
+[
+"Arizona Lemon Iced Tea (23 oz)",
+72
+],
+[
+"Bottle of Mountain Dew (20 oz)",
+77
 ]
 ],
-"hue": 290
+"hue": 100
 }
 ];
 
-// Puzzle #1 (2026-11-28) was played before the category update; its data is frozen so
-// saved results still replay onto the same cards.
-export const DAY1_AXIS = {"id": "year", "name": "Which came first", "low": "Earliest", "high": "Latest", "less": "earlier", "more": "later", "fmt": "year", "scale": "linear", "gapStart": 150, "gapEnd": 4, "items": [["The wheel", -3500], ["Great Pyramid of Giza", -2560], ["Last woolly mammoths die out", -2000], ["First Olympic Games", -776], ["Rome founded", -753], ["First coins", -600], ["Cleopatra born", -69], ["First vending machine", 50], ["Paper", 105], ["Chess", 600], ["Vikings raid Lindisfarne", 793], ["Gunpowder", 850], ["University of Bologna", 1088], ["Oxford University", 1096], ["Leaning Tower of Pisa begun", 1173], ["Magna Carta", 1215], ["Eyeglasses", 1286], ["Aztecs found Tenochtitlan", 1325], ["Black Death reaches Europe", 1347], ["Printing press", 1440], ["Machu Picchu built", 1450], ["Columbus reaches the Americas", 1492], ["Bristle toothbrush", 1498], ["Mona Lisa begun", 1503], ["Pencil", 1564], ["Flush toilet", 1596], ["Telescope", 1608], ["Harvard University", 1636], ["Isaac Newton born", 1643], ["Piano", 1700], ["US Declaration of Independence", 1776], ["Hot air balloon flight", 1783], ["Guillotine", 1792], ["Battery", 1800], ["Bicycle", 1817], ["Photograph", 1826], ["Telegraph", 1837], ["Fax machine", 1843], ["Safety pin", 1849], ["Toilet paper sold in packs", 1857], ["London Underground opens", 1863], ["Dynamite", 1867], ["Traffic light", 1868], ["Blue jeans", 1873], ["Telephone", 1876], ["Light bulb", 1879], ["Coca-Cola", 1886], ["Eiffel Tower", 1889], ["Nintendo founded", 1889], ["Basketball", 1891], ["Airplane", 1903], ["Titanic sinks", 1912], ["Zipper", 1913], ["Crossword puzzle", 1913], ["Band-Aid", 1920], ["Sliced bread", 1928], ["Mickey Mouse", 1928], ["Penicillin", 1928], ["Pluto discovered", 1930], ["Last Tasmanian tiger dies", 1936], ["Ballpoint pen", 1938], ["Microwave oven", 1945], ["Credit card", 1950], ["Frisbee", 1957], ["Lego brick", 1958], ["Barbie", 1959], ["ATM", 1967], ["Moon landing", 1969], ["Email", 1971], ["Pong", 1972], ["Rubik's Cube", 1974], ["Walkman", 1979], ["Tetris", 1984], ["World Wide Web", 1989], ["DVD", 1996], ["Google", 1998], ["Wikipedia", 2001], ["Facebook", 2004], ["YouTube", 2005], ["iPhone", 2007], ["Bitcoin", 2009], ["Instagram", 2010], ["ChatGPT", 2022]], "pool": "frozen", "hue": 45};
+// Puzzles already played, frozen card for card (scripts/freeze_played.mjs) so saved
+// results still replay onto the same cards whatever happens to the data above.
+export const FROZEN = {"1": {"axis": {"id": "year", "name": "Which came first", "low": "Earliest", "high": "Latest", "less": "earlier", "more": "later", "fmt": "year", "scale": "linear", "hue": 45}, "run": [["Traffic light", 1868], ["First coins", -600], ["YouTube", 2005], ["Mona Lisa begun", 1503], ["Pluto discovered", 1930], ["The wheel", -3500], ["Fax machine", 1843], ["Crossword puzzle", 1913], ["Eiffel Tower", 1889], ["US Declaration of Independence", 1776], ["Blue jeans", 1873]]}, "2": {"axis": {"id": "length", "name": "Length", "low": "Shortest", "high": "Longest", "less": "shorter", "more": "longer", "fmt": "m", "scale": "log", "hue": 250}, "run": [["Concorde", 61.66], ["Trans-Siberian Railway", 9289000], ["Original Mini (1959)", 3.05], ["Central Park", 4000], ["Earth's equator", 40075000], ["Brooklyn Bridge main span", 486.3], ["Space Shuttle orbiter", 37.24], ["Football pitch (FIFA standard)", 105], ["Red blood cell", 7.5e-06], ["Olympic swimming pool", 50], ["Credit card", 0.0856]]}};
 
-export { formatValue } from './format.js?v=20261128192154';
+export { formatValue } from './format.js?v=20261129074642';
