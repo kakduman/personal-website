@@ -1,5 +1,5 @@
-import { AXES, formatValue } from './data.js?v=20261129074642';
-import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261129074642';
+import { AXES, formatValue } from './data.js?v=20261129074942';
+import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261129074942';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -11,7 +11,9 @@ const store = {
 // Ignored on the live site so nobody can peek ahead.
 const previewDay = location.hostname.endsWith('korayakduman.com') ? null : +new URLSearchParams(location.search).get('day') || null;
 const today = dailyPuzzle(previewDay ?? dayNumber());
-const KEY = previewDay ? `pecking-order:preview:${previewDay}` : `pecking-order:v4:${today.n}`;
+// v5: puzzle #2 was dealt again from the round-2 data, so results saved against its old cards
+// must not replay onto the new ones.
+const KEY = previewDay ? `pecking-order:preview:${previewDay}` : `pecking-order:v5:${today.n}`;
 
 // results: one entry per dealt card = how many gaps off the tap was (0 = exact). That is the
 // card's Kendall tau distance: how many cards it was put on the wrong side of.
