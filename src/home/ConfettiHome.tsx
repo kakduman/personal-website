@@ -13,6 +13,7 @@ import { useBadges } from '../context/BadgeContext';
 import { useSectionObserver } from '../hooks/useSectionObserver';
 import {
   about,
+  arcade,
   ApprovedLink,
   ApprovedProject,
   experiences,
@@ -23,6 +24,7 @@ import {
   person,
   projectsHeading,
 } from './content';
+import ArcadeCabinet, { ArcadeFloor, CabinetLook } from './ArcadeCabinet';
 import ConfettiStage from './ConfettiStage';
 import { FooterScatter, Piece, Trophy } from './PaperBits';
 import { STOCK, STOCK_LIST } from './portrait';
@@ -34,7 +36,6 @@ const STAGE = '#1F1A6B';
 const PROJECT_COLOR: Record<string, string> = {
   csroom: STOCK.sage,
   'sf-trace': STOCK.coral,
-  interchange: STOCK.sky,
   birdflop: STOCK.orange,
 };
 
@@ -101,6 +102,11 @@ const Hero: React.FC = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <a className="cf-dir-row" href="#arcade" style={{ '--cf-u': STOCK.sunflower } as React.CSSProperties}>
+                  <span className="cf-dir-name">{arcade.heading}</span>
+                </a>
+              </li>
               <li>
                 <a className="cf-dir-row" href="#cf-everything" style={{ '--cf-u': STOCK.lilac } as React.CSSProperties}>
                   <span className="cf-dir-name">{othersLabel}</span>
@@ -275,18 +281,8 @@ const PRINT_LOOK: Record<string, PrintLook> = {
       { at: { bottom: -12, right: 40 }, color: STOCK.green, rotate: 8, size: 34 },
     ],
   },
-  interchange: {
-    tilt: -1.3,
-    width: 560,
-    bits: [
-      { at: { top: -11, left: -12 }, color: STOCK.orange, shape: 'disc', rotate: 0, size: 30 },
-      { at: { top: -14, left: 18 }, color: STOCK.blush, rotate: 40, size: 36 },
-      { at: { bottom: 18, right: -15 }, color: STOCK.sunflower, rotate: 78, size: 34 },
-      { at: { bottom: -12, right: 90 }, color: STOCK.blue, rotate: -6, size: 32 },
-    ],
-  },
   birdflop: {
-    tilt: 2.5,
+    tilt: -2.4,
     width: 520,
     bits: [
       { at: { top: -13, right: 60 }, color: STOCK.sky, rotate: 14, size: 36 },
@@ -361,11 +357,11 @@ const Featured: React.FC<{ project: ApprovedProject; i: number }> = ({ project: 
 };
 
 const Others: React.FC = () => (
-  <div className="cf-everything" id="cf-everything">
-    <h3 className="cf-h3">
+  <section className="cf-section cf-everything" id="cf-everything" aria-labelledby="cf-everything-title">
+    <h2 className="cf-h3" id="cf-everything-title">
       <Piece color={STOCK.lilac} shape="disc" />
       {othersLabel}
-    </h3>
+    </h2>
     <ul className="cf-table">
       {others.map((p) => (
         <li key={p.id} className="cf-row">
@@ -383,7 +379,7 @@ const Others: React.FC = () => (
         </li>
       ))}
     </ul>
-  </div>
+  </section>
 );
 
 const Projects: React.FC = () => (
@@ -395,7 +391,101 @@ const Projects: React.FC = () => (
     {featured.map((p, i) => (
       <Featured key={p.id} project={p} i={i} />
     ))}
-    <Others />
+  </section>
+);
+
+/* ---------- Arcade ---------- */
+
+/** Each cabinet's paper, tilt, screenshot framing and the confetti at its feet. */
+const CABINET_LOOK: Record<string, CabinetLook> = {
+  'pecking-order': {
+    body: STOCK.sky,
+    deck: STOCK.sunflower,
+    marquee: STOCK.cream,
+    ball: STOCK.coral,
+    buttons: [STOCK.coral, STOCK.cream],
+    marqueeBits: [STOCK.sky, STOCK.coral],
+    tilt: -1.6,
+    focus: '50% 0%',
+    bits: [
+      { left: '-6%', bottom: '-1%', color: STOCK.sunflower, rotate: 28, size: 30 },
+      { left: '30%', bottom: '-4%', color: STOCK.coral, shape: 'disc', rotate: 0, size: 22 },
+      { left: '88%', bottom: '-3%', color: STOCK.cream, rotate: -40, size: 28 },
+    ],
+  },
+  'poppy-post': {
+    body: STOCK.coral,
+    deck: STOCK.cream,
+    marquee: STOCK.white,
+    ball: STOCK.green,
+    buttons: [STOCK.green, STOCK.sunflower],
+    marqueeBits: [STOCK.coral, STOCK.green],
+    tilt: 1.2,
+    focus: '52% 50%',
+    bits: [
+      { left: '-4%', bottom: '-3%', color: STOCK.sky, rotate: -18, size: 28 },
+      { left: '62%', bottom: '-4%', color: STOCK.white, rotate: 64, size: 26 },
+      { left: '96%', bottom: '1%', color: STOCK.sunflower, shape: 'disc', rotate: 0, size: 22 },
+    ],
+  },
+};
+
+CABINET_LOOK.interchange = {
+  body: STOCK.sage,
+  deck: STOCK.lilac,
+  marquee: STOCK.cream,
+  ball: STOCK.sunflower,
+  buttons: [STOCK.coral, STOCK.sunflower],
+  marqueeBits: [STOCK.coral, STOCK.sky],
+  variant: 'square',
+  tilt: -0.8,
+  focus: '45% 50%',
+  bits: [
+    { left: '-5%', bottom: '-2%', color: STOCK.lilac, rotate: 52, size: 28 },
+    { left: '40%', bottom: '-4%', color: STOCK.sunflower, rotate: -8, size: 26 },
+    { left: '92%', bottom: '-2%', color: STOCK.coral, shape: 'disc', rotate: 0, size: 22 },
+  ],
+};
+
+const ArcadeGameCard: React.FC<{ game: (typeof arcade.games)[number] }> = ({ game }) => {
+  const { registerProjectButtonClick } = useBadges();
+  const look = CABINET_LOOK[game.id];
+  if (!look) return null;
+  return (
+    <div className="cf-game">
+      <ArcadeCabinet game={game} look={look} />
+      <div className="cf-game-text">
+        <p className="cf-game-blurb">{game.blurb}</p>
+        <p className="cf-game-play">
+          <a
+            className="cf-link"
+            href={game.href}
+            {...(game.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+            style={{ '--cf-u': look.body } as React.CSSProperties}
+            onClick={() => registerProjectButtonClick(game.badgeId)}
+          >
+            {game.playLabel}
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+const Arcade: React.FC = () => (
+  <section id="arcade" className="cf-arcade" aria-labelledby="cf-arcade-title">
+    <FooterScatter seed={58} count={170} className="cf-arcade-seam" />
+    <FooterScatter seed={83} count={170} className="cf-arcade-seam cf-arcade-seam--bottom" fromBottom />
+    <h2 className="cf-h2" id="cf-arcade-title">
+      <Piece color={STOCK.sunflower} rotate={-14} />
+      {arcade.heading}
+    </h2>
+    <div className="cf-arcade-row">
+      {arcade.games.map((g) => (
+        <ArcadeGameCard key={g.id} game={g} />
+      ))}
+      <ArcadeFloor className="cf-arcade-floor" />
+    </div>
   </section>
 );
 
@@ -447,6 +537,8 @@ const ConfettiHome: React.FC = () => {
         <About />
         <Experience />
         <Projects />
+        <Arcade />
+        <Others />
       </main>
       <Footer />
     </div>

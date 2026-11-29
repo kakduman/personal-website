@@ -44,16 +44,25 @@ const scatterColors = [
   STOCK.lilac,
 ];
 
-/** A last scatter of confetti at rest across the top of the footer (drawn once). */
-export const FooterScatter: React.FC = () => {
-  const rand = rng(31);
+/**
+ * A drift of confetti at rest along a seam (drawn once): denser at the very top
+ * edge, thinning downward. Used where the paper meets the stage.
+ */
+export const FooterScatter: React.FC<{ seed?: number; count?: number; className?: string; fromBottom?: boolean }> = ({
+  seed = 31,
+  count = 150,
+  className = 'cf-foot-scatter',
+  fromBottom = false,
+}) => {
+  const rand = rng(seed);
   const items: React.ReactNode[] = [];
   const W = 1600;
   const H = 120;
-  for (let i = 0; i < 150; i++) {
-    // Denser at the very top edge, thinning downward.
+  for (let i = 0; i < count; i++) {
     const x = rand() * W;
-    const y = 6 + Math.pow(rand(), 2.4) * (H - 12);
+    const d = 6 + Math.pow(rand(), 2.4) * (H - 12);
+    // fromBottom: the same drift lying along a lower edge, thinning upward.
+    const y = fromBottom ? H - d : d;
     const c = scatterColors[Math.floor(rand() * scatterColors.length)];
     const rot = Math.round(rand() * 180);
     const disc = rand() < 0.2;
@@ -77,7 +86,7 @@ export const FooterScatter: React.FC = () => {
     }
   }
   return (
-    <svg className="cf-foot-scatter" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={fromBottom ? 'xMidYMax slice' : 'xMidYMin slice'} aria-hidden="true" focusable="false">
       {items}
     </svg>
   );

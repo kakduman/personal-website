@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poppy Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@500;600;700&family=Young+Serif&display=swap">
+  <script type="module" crossorigin src="./assets/index-WEXWToIx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DqDt11Tz.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="ui">
+  <section id="satchel" hidden>
+    <h2>Satchel</h2>
+    <ol id="letters"></ol>
+  </section>
+  <div id="touch" hidden>
+    <div class="pad"><button data-k="a" aria-label="Left">◀</button><button data-k="d" aria-label="Right">▶</button></div>
+    <div class="pad"><button data-k="tab" aria-label="Journal">☰</button><button data-k=" " aria-label="Jump">⤒</button><button data-k="e" aria-label="Use" class="big">E</button></div>
+  </div>
+  <div id="hud"><div id="clock"></div><div id="purse"></div><section id="goals" hidden></section></div>
+  <nav id="corner" hidden>
+    <button data-key="tab" aria-label="Journal"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5v13c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 5.5v13" stroke="currentColor" stroke-width="1.8"/></svg><span>Journal · Tab</span></button>
+    <button data-key="n" aria-label="Music"><svg viewBox="0 0 24 24"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17" r="2.4" fill="currentColor"/><circle cx="17" cy="15" r="2.4" fill="currentColor"/></svg><span>Next tune · N</span></button>
+    <button data-key="o" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Settings · O</span></button>
+  </nav>
+  <div id="prompt" hidden><kbd>E</kbd><span></span></div>
+  <div id="bubble" hidden><b></b><p></p></div>
+  <div id="toasts"></div>
+  <div id="specimen" hidden></div>
+  <div id="menu" hidden></div>
+  <div id="journal" hidden></div>
+  <div id="meter" hidden><div class="bar"><div class="zone"></div><div class="fish"></div></div><div class="prog"><i></i></div></div>
+  <div id="hint" hidden></div>
+  <div id="nowplaying" hidden></div>
+  <figure id="polaroid" hidden><img alt=""><figcaption></figcaption></figure>
+  <div id="title">
+    <h1>Poppy Post</h1>
+    <p class="sub">The new letter carrier of Saltwhistle</p>
+    <p class="go" id="go">Painting the town…</p>
+    <p class="keys">A D walk · Space jump · E use</p>
+  </div>
+</div>
+</body>
+</html>

@@ -112,7 +112,8 @@ export const experiences: ApprovedExperience[] = [
 
 export const projectsHeading = 'Selected Projects';
 
-// The four projects to lead with, each with a screenshot.
+// The projects to lead with, each with a screenshot. Interchange is in the arcade
+// instead (his call, 2026-11-28).
 export const featured: ApprovedProject[] = [
   {
     id: 'csroom',
@@ -154,21 +155,6 @@ export const featured: ApprovedProject[] = [
       width: 1440,
       height: 900,
       alt: 'The SF-TRACE app: a map of San Francisco with routes drawn by ridership',
-    },
-  },
-  {
-    id: 'interchange',
-    title: 'Interchange',
-    date: '2026',
-    blurb: 'A two-player co-op transit game.',
-    body:
-      'One of you runs the rail, the other runs the buses, and the city only works when riders can change between them. Real time, one shared wallet, one shared way to lose. Send the link to a second player.',
-    links: [{ badgeId: 'interchange-play', label: 'Play Interchange', href: 'https://interchange.csroom.app' }],
-    image: {
-      src: '/assets/projects/interchange.jpg',
-      width: 1440,
-      height: 810,
-      alt: 'A game of Interchange in progress: districts joined by coloured rail and bus lines',
     },
   },
   {
@@ -287,6 +273,76 @@ export const others: ApprovedProject[] = [
 // of `others`, used in the first-screen directory and above that list. It was in
 // the version of this design he chose. Flagged to him; he may rename it.
 export const othersLabel = 'Everything else';
+
+// The arcade: games Koray has made. He named the three games himself (2026-11-28).
+// Poppy Post's blurb is the game's own start-screen wording; Interchange's is its
+// approved blurb; Pecking Order's is a one-line description he asked for. The link labels follow
+// "Play Interchange".
+export interface ArcadeGame {
+  id: string;
+  title: string;
+  blurb: string;
+  /** Where the game is played. */
+  href: string;
+  /**
+   * True when the game lives on another site: open it in a new tab with
+   * rel="noreferrer". Otherwise it is a static page on this site (in public/)
+   * and opens in the same tab with an ordinary link.
+   */
+  external?: boolean;
+  badgeId: string;
+  playLabel: string;
+  image: { src: string; width: number; height: number; alt: string };
+}
+
+export const arcade: { heading: string; games: ArcadeGame[] } = {
+  heading: 'Arcade',
+  games: [
+    {
+      id: 'pecking-order',
+      title: 'Pecking Order',
+      blurb: 'A daily sorting game.',
+      href: '/pecking-order/',
+      badgeId: 'pecking-order-play',
+      playLabel: 'Play Pecking Order',
+      image: {
+        src: '/assets/arcade/pecking-order.jpg',
+        width: 880,
+        height: 1240,
+        alt: 'A round of Pecking Order: songs sorted by release year, with the next card waiting to be placed',
+      },
+    },
+    {
+      id: 'poppy-post',
+      title: 'Poppy Post',
+      blurb: 'The new letter carrier of Saltwhistle',
+      href: '/poppy-post/',
+      badgeId: 'poppy-post-play',
+      playLabel: 'Play Poppy Post',
+      image: {
+        src: '/assets/arcade/poppy-post.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'The Poppy Post title screen: a letter carrier on the quay of a seaside town, outside the post office',
+      },
+    },
+    {
+      id: 'interchange',
+      title: 'Interchange',
+      blurb: 'A two-player co-op transit game.',
+      href: 'https://interchange.csroom.app',
+      external: true,
+      badgeId: 'interchange-play',
+      playLabel: 'Play Interchange',
+      image: {
+        src: '/assets/projects/interchange.jpg',
+        width: 1440,
+        height: 810,
+        alt: 'A game of Interchange in progress: districts joined by coloured rail and bus lines',
+      },
+    },
+  ],
+};
 
 export const footer = {
   trophy: 'Thanks for scrolling to the bottom of my website! Have a badge.',

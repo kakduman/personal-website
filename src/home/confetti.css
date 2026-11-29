@@ -201,7 +201,7 @@
   grid-template-columns: 11rem minmax(0, 1fr);
   align-items: baseline;
   column-gap: 20px;
-  padding: 10px 0 11px;
+  padding: 8px 0 9px;
   color: var(--cf-paper);
   text-decoration: none;
 }
@@ -695,6 +695,254 @@
   font-weight: 600;
 }
 
+/* ---------- Arcade: the corner of the party where the games are ---------- */
+
+/* A full-bleed indigo band between the featured projects and the rest: an
+   intermission on the same stage as the first screen and the footer. */
+.cf-root .cf-arcade {
+  position: relative;
+  z-index: 2;
+  background: var(--cf-stage);
+  color: var(--cf-paper);
+  margin: 72px calc(-1 * var(--cf-pad)) 0;
+  padding: 150px var(--cf-pad) 170px;
+}
+
+/* The drift lying across each seam, a few pieces spilling onto the paper. */
+.cf-arcade-seam {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+}
+
+.cf-arcade-seam--bottom {
+  top: auto;
+  bottom: -10px;
+}
+
+.cf-root .cf-arcade + .cf-everything {
+  padding-top: 0;
+  margin-top: 130px;
+}
+
+.cf-arcade .cf-h2 {
+  color: var(--cf-paper);
+  margin-bottom: 64px;
+}
+
+.cf-arcade-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  --cf-gap: clamp(48px, 6vw, 112px);
+  /* Three across where they fit at a legible size; otherwise two, then the third wraps. */
+  --cf-cab-w: clamp(240px, calc((100vw - 2 * var(--cf-pad) - 2 * var(--cf-gap) - 40px) / 3), 320px);
+  gap: 72px var(--cf-gap);
+}
+
+.cf-game {
+  position: relative;
+  z-index: 1;
+  width: var(--cf-cab-w);
+  flex: none;
+}
+
+/* Staggered like people placed them: low, high, middle. */
+.cf-game:nth-child(1) {
+  margin-top: 64px;
+}
+
+.cf-game:nth-child(3) {
+  margin-top: 32px;
+}
+
+/* A quieter floor scatter, only on very wide screens where the row leaves real room. */
+.cf-arcade-floor {
+  position: absolute;
+  left: calc(3 * var(--cf-cab-w) + 3 * var(--cf-gap) - 30px);
+  top: 420px;
+  width: 400px;
+  height: 260px;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1700px) {
+  .cf-arcade-row {
+    --cf-cab-w: 340px;
+  }
+  .cf-arcade-floor {
+    display: block;
+  }
+}
+
+.cf-root .cf-cab {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 368 / 676;
+  container-type: inline-size;
+  color: var(--cf-ink);
+  text-decoration: none;
+  transform: rotate(var(--cf-cab-tilt));
+  transition: transform 220ms ease;
+}
+
+.cf-cab-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cf-cab-title {
+  position: absolute;
+  left: 2%;
+  right: 4%;
+  top: 4.6%;
+  text-align: center;
+  font-family: var(--cf-sans);
+  font-weight: 700;
+  font-size: 6.9cqw;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--cf-ink);
+}
+
+/* The screen: a thin paper keyline around the screenshot, slightly dimmed at rest. */
+.cf-cab-screen {
+  position: absolute;
+  display: block;
+  padding: 0.85cqw;
+  background: var(--cf-white);
+  overflow: hidden;
+}
+
+.cf-root .cf-cab-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Only where there is a pointer that can hover: on a phone nothing would ever
+   lift the dimming, and the screenshots would always look washed out. */
+.cf-cab-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0.85cqw;
+  background: var(--cf-ink);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+@media (hover: hover) {
+  .cf-cab-screen::after {
+    opacity: 0.14;
+  }
+}
+
+.cf-cab-bit {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.cf-cab-bit .cf-piece {
+  width: 100%;
+  height: 100%;
+}
+
+.cf-cab-stick,
+.cf-cab-cap {
+  transform-box: fill-box;
+}
+
+.cf-cab-stick {
+  transform-origin: 50% 100%;
+}
+
+.cf-game:hover .cf-cab,
+.cf-game:focus-within .cf-cab {
+  transform: rotate(0deg);
+}
+
+.cf-game:hover .cf-cab-screen::after,
+.cf-game:focus-within .cf-cab-screen::after {
+  opacity: 0;
+}
+
+.cf-game:hover .cf-cab-stick,
+.cf-game:focus-within .cf-cab-stick {
+  animation: cf-stick 340ms ease-in-out;
+}
+
+.cf-game:hover .cf-cab-btn--1 .cf-cab-cap,
+.cf-game:focus-within .cf-cab-btn--1 .cf-cab-cap {
+  animation: cf-press 180ms ease-in-out 60ms;
+}
+
+.cf-game:hover .cf-cab-btn--2 .cf-cab-cap,
+.cf-game:focus-within .cf-cab-btn--2 .cf-cab-cap {
+  animation: cf-press 180ms ease-in-out 190ms;
+}
+
+@keyframes cf-stick {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(-17deg); }
+  70% { transform: rotate(6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes cf-press {
+  0% { transform: translate(0, 0); }
+  45% { transform: translate(2.5px, 3.5px); }
+  100% { transform: translate(0, 0); }
+}
+
+.cf-game-text {
+  margin-top: 30px;
+  padding-left: 4px;
+  max-width: 21rem;
+}
+
+.cf-game-blurb {
+  color: var(--cf-stage-2);
+}
+
+.cf-game-play {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.cf-arcade .cf-link:hover,
+.cf-arcade .cf-link:focus-visible {
+  background-size: 100% 100%;
+  color: var(--cf-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-root .cf-cab,
+  .cf-game:hover .cf-cab,
+  .cf-game:focus-within .cf-cab {
+    transform: rotate(var(--cf-cab-tilt));
+    transition: none;
+  }
+  .cf-game:hover .cf-cab-stick,
+  .cf-game:focus-within .cf-cab-stick,
+  .cf-game:hover .cf-cab-cap,
+  .cf-game:focus-within .cf-cab-cap {
+    animation: none;
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .cf-root footer.cf-footer {
@@ -914,6 +1162,30 @@
   .cf-footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .cf-root .cf-arcade {
+    margin-top: 56px;
+    padding-top: 120px;
+    padding-bottom: 140px;
+  }
+  .cf-root .cf-arcade + .cf-everything {
+    margin-top: 100px;
+  }
+  .cf-arcade .cf-h2 {
+    margin-bottom: 48px;
+  }
+  .cf-arcade-row {
+    --cf-cab-w: min(280px, calc(100% - 12px));
+    gap: 80px 56px;
+  }
+  .cf-game {
+    margin-left: 6px;
+  }
+  .cf-game:nth-child(n) {
+    margin-top: 0;
+  }
+  .cf-game-text {
+    margin-top: 26px;
   }
 }
 
