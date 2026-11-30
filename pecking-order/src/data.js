@@ -366,8 +366,7 @@ export const AXES = [
 286382
 ]
 ],
-"gapStart": 0.135511339252374,
-"gapEnd": 0.04,
+"minGap": 0.04,
 "hue": 158
 },
 {
@@ -503,8 +502,7 @@ export const AXES = [
 3217.9
 ]
 ],
-"gapStart": 0.12679848456725698,
-"gapEnd": 0.04,
+"minGap": 0.04,
 "hue": 158
 },
 {
@@ -596,8 +594,7 @@ export const AXES = [
 19.0
 ]
 ],
-"gapStart": 0.18246269509657426,
-"gapEnd": 0.04,
+"minGap": 0.04,
 "hue": 158
 },
 {
@@ -741,8 +738,7 @@ export const AXES = [
 17744430
 ]
 ],
-"gapStart": 0.12988146817335805,
-"gapEnd": 0.04,
+"minGap": 0.04,
 "hue": 158
 },
 {
@@ -1046,8 +1042,7 @@ export const AXES = [
 64.1
 ]
 ],
-"gapStart": 3.214285714285714,
-"gapEnd": 0.5,
+"minGap": 0.5,
 "hue": 295
 },
 {
@@ -1147,8 +1142,7 @@ export const AXES = [
 2030000
 ]
 ],
-"gapStart": 0.30334272839711435,
-"gapEnd": 0.03,
+"minGap": 0.03,
 "hue": 245
 },
 {
@@ -1164,12 +1158,12 @@ export const AXES = [
 "fmt": "kg",
 "items": [
 [
-"AA battery",
-0.023
+"Fruit by the Foot",
+0.021
 ],
 [
-"Pickleball",
-0.0243
+"AA battery",
+0.023
 ],
 [
 "Twinkie",
@@ -1184,6 +1178,10 @@ export const AXES = [
 0.0459
 ],
 [
+"Krispy Kreme glazed doughnut",
+0.049
+],
+[
 "Snickers bar",
 0.0527
 ],
@@ -1196,6 +1194,18 @@ export const AXES = [
 0.058
 ],
 [
+"Clif Bar",
+0.068
+],
+[
+"Pack of Maruchan ramen",
+0.085
+],
+[
+"Bar of Dove soap",
+0.1063
+],
+[
 "Stick of butter",
 0.1134
 ],
@@ -1204,36 +1214,40 @@ export const AXES = [
 0.145
 ],
 [
-"Hockey puck",
-0.163
-],
-[
 "iPhone 15",
 0.171
 ],
 [
-"Softball",
-0.1875
+"Roll of nickels",
+0.2
 ],
 [
-"Volleyball",
-0.27
+"Box of Kraft Mac & Cheese",
+0.2055
 ],
 [
-"NFL football",
-0.411
+"Roll of quarters",
+0.2268
 ],
 [
 "Soccer ball",
 0.43
 ],
 [
-"Paris 2024 gold medal",
-0.529
+"Box of spaghetti",
+0.4536
+],
+[
+"iPad",
+0.477
 ],
 [
 "Basketball",
 0.62
+],
+[
+"Dozen large eggs",
+0.6804
 ],
 [
 "Liter of water",
@@ -1248,28 +1262,23 @@ export const AXES = [
 1.4
 ],
 [
-"Bowling pin",
-1.6
+"16-inch MacBook Pro",
+2.14
 ],
 [
-"Super Bowl trophy",
-3.2
+"Ream of printer paper",
+2.268
 ],
 [
-"World Cup trophy",
-6.175
+"iMac",
+4.43
 ],
 [
-"World Series trophy",
-13.6
-],
-[
-"Stanley Cup",
-15.5
+"$1 million in $100 bills",
+10.0
 ]
 ],
-"gapStart": 0.20204313301090707,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 245
 },
 {
@@ -1437,8 +1446,7 @@ export const AXES = [
 1120
 ]
 ],
-"gapStart": 0.09463872521924233,
-"gapEnd": 0.012,
+"minGap": 0.012,
 "hue": 210
 },
 {
@@ -1582,8 +1590,7 @@ export const AXES = [
 828
 ]
 ],
-"gapStart": 0.12723641211631956,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 85
 },
 {
@@ -1603,8 +1610,8 @@ export const AXES = [
 5.4
 ],
 [
-"Fastest swimmer (50 m record)",
-8.62
+"San Francisco cable car",
+15.3
 ],
 [
 "Segway (top speed)",
@@ -1619,10 +1626,6 @@ export const AXES = [
 25
 ],
 [
-"Mile world record pace",
-26.02
-],
-[
 "Hippo",
 30
 ],
@@ -1631,16 +1634,36 @@ export const AXES = [
 40
 ],
 [
+"House cat",
+48.3
+],
+[
 "Grizzly bear",
 56
 ],
 [
-"Fastest racehorse (record)",
-70.76
+"Camel",
+65
+],
+[
+"World's fastest elevator",
+75.6
 ],
 [
 "Cheetah",
 98
+],
+[
+"Goodyear Blimp",
+112.7
+],
+[
+"Highest US speed limit",
+136.8
+],
+[
+"Drone speed limit (FAA)",
+160.9
 ],
 [
 "Fastest baseball pitch",
@@ -1651,12 +1674,8 @@ export const AXES = [
 250
 ],
 [
-"Fastest tennis serve",
-263
-],
-[
-"Fastest bicycle ride ever",
-296
+"Hurricane Katrina (peak winds)",
+280
 ],
 [
 "Peregrine falcon dive",
@@ -1699,8 +1718,7 @@ export const AXES = [
 3529.6
 ]
 ],
-"gapStart": 0.20109512363836626,
-"gapEnd": 0.03,
+"minGap": 0.03,
 "hue": 355
 },
 {
@@ -1884,8 +1902,7 @@ export const AXES = [
 341784857
 ]
 ],
-"gapStart": 0.1091595784724346,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 263
 },
 {
@@ -2073,8 +2090,7 @@ export const AXES = [
 10903655
 ]
 ],
-"gapStart": 0.11068147090529516,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 263
 },
 {
@@ -2262,8 +2278,7 @@ export const AXES = [
 6190
 ]
 ],
-"gapStart": 448.2857142857143,
-"gapEnd": 60,
+"minGap": 60,
 "hue": 40
 },
 {
@@ -2415,8 +2430,7 @@ export const AXES = [
 7824391344
 ]
 ],
-"gapStart": 0.2987200873740754,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 195
 },
 {
@@ -2432,10 +2446,6 @@ export const AXES = [
 "fmt": "seconds",
 "items": [
 [
-"Bull ride",
-8
-],
-[
 "100 m world record",
 9.58
 ],
@@ -2444,76 +2454,68 @@ export const AXES = [
 12
 ],
 [
-"200 m world record",
-19.19
+"Washing your hands",
+20
 ],
 [
-"NBA shot clock",
-24
+"Times Square ball drop",
+60
 ],
 [
-"NFL play clock",
-40
+"Ride up Washington Monument",
+70
 ],
 [
-"400 m world record",
-43.03
+"Ben's Ready Rice (microwave)",
+90
 ],
 [
-"100 m swim world record",
-46.4
+"Brushing your teeth",
+120
 ],
 [
-"800 m world record",
-100.91
-],
-[
-"Kentucky Derby record",
-119.4
-],
-[
-"Round of pro boxing",
+"Cup Noodles",
 180
+],
+[
+"Easy Mac cup in the microwave",
+210
 ],
 [
 "Mile world record",
 222.66
 ],
 [
+"2024 solar eclipse (totality)",
+268
+],
+[
 "Light from the Sun to Earth",
 499
 ],
 [
-"NBA quarter",
-720
+"iPhone alarm snooze",
+540
 ],
 [
-"5,000 m world record",
-755.36
-],
-[
-"NFL quarter",
+"COVID rapid test wait",
 900
 ],
 [
-"NHL period",
-1200
+"TED Talk time limit",
+1080
 ],
 [
-"10,000 m world record",
-1571
+"Staten Island Ferry ride",
+1500
 ],
 [
-"Half of a soccer game",
-2700
+"One spin of the London Eye",
+1800
 ],
 [
 "NBA game",
 2880
-],
-[
-"NHL game",
-3600
 ],
 [
 "Soccer game",
@@ -2532,6 +2534,10 @@ export const AXES = [
 7170
 ],
 [
+"Sunscreen reapply time",
+7200
+],
+[
 "SAT exam",
 8040
 ],
@@ -2542,6 +2548,10 @@ export const AXES = [
 [
 "Titanic sinking",
 9600
+],
+[
+"Jell-O setting in the fridge",
+14400
 ]
 ],
 "hue": 195
@@ -2561,10 +2571,6 @@ export const AXES = [
 [
 "Yahtzee dice",
 5
-],
-[
-"Bags in a cornhole set",
-8
 ],
 [
 "Bowling pins",
@@ -2770,8 +2776,7 @@ export const AXES = [
 310
 ]
 ],
-"gapStart": 0.109794227456782,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 93
 },
 {
@@ -2789,10 +2794,6 @@ export const AXES = [
 [
 "Suez Canal",
 193.3
-],
-[
-"Ironman triathlon",
-226.3
 ],
 [
 "New York to Boston",
@@ -2817,10 +2818,6 @@ export const AXES = [
 [
 "Los Angeles to San Francisco",
 559
-],
-[
-"Indianapolis 500",
-804.672
 ],
 [
 "New York to Chicago",
@@ -2895,8 +2892,7 @@ export const AXES = [
 40075
 ]
 ],
-"gapStart": 0.1654744054998307,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 230
 },
 {
@@ -2912,16 +2908,12 @@ export const AXES = [
 "fmt": "km",
 "items": [
 [
-"One-mile race",
-1.609
-],
-[
 "Brooklyn Bridge",
 1.834
 ],
 [
-"Kentucky Derby",
-2.012
+"Champs-Elysees",
+1.91
 ],
 [
 "Golden Gate Bridge",
@@ -2936,6 +2928,10 @@ export const AXES = [
 4.0
 ],
 [
+"Golden Gate Park (length)",
+4.8
+],
+[
 "5K run",
 5.0
 ],
@@ -2948,20 +2944,28 @@ export const AXES = [
 6.8
 ],
 [
-"Mount Everest (height)",
-8.849
+"Staten Island Ferry route",
+8.4
 ],
 [
-"10K run",
-10.0
+"Mount Everest (height)",
+8.849
 ],
 [
 "Mariana Trench (depth)",
 10.935
 ],
 [
+"San Francisco to Oakland",
+13
+],
+[
 "Manhattan (length)",
 21.6
+],
+[
+"Los Angeles to Santa Monica",
+23
 ],
 [
 "English Channel (width)",
@@ -2972,12 +2976,28 @@ export const AXES = [
 35.0
 ],
 [
+"Los Angeles to Anaheim",
+40
+],
+[
 "Marathon",
 42.195
 ],
 [
 "Channel Tunnel",
 50.46
+],
+[
+"Washington, D.C. to Baltimore",
+57
+],
+[
+"San Francisco to San Jose",
+68
+],
+[
+"Rhode Island (length)",
+77
 ],
 [
 "Panama Canal",
@@ -2988,8 +3008,7 @@ export const AXES = [
 100.0
 ]
 ],
-"gapStart": 0.12810313970721218,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 230
 },
 {
@@ -3097,8 +3116,7 @@ export const AXES = [
 415000
 ]
 ],
-"gapStart": 0.20640673676363314,
-"gapEnd": 0.06,
+"minGap": 0.06,
 "hue": 300
 },
 {
@@ -3114,8 +3132,8 @@ export const AXES = [
 "fmt": "m",
 "items": [
 [
-"Ping-pong table",
-2.74
+"Mini Cooper",
+3.876
 ],
 [
 "Classic VW Beetle",
@@ -3126,28 +3144,36 @@ export const AXES = [
 4.72
 ],
 [
+"Tesla Cybertruck",
+5.683
+],
+[
+"20-foot shipping container",
+6.058
+],
+[
 "Wright brothers' first plane",
 6.43
 ],
 [
-"Long jump world record",
-8.95
+"Venice gondola",
+10.75
 ],
 [
 "T. rex",
 12.3
 ],
 [
-"Pitcher's mound to home plate",
-18.44
+"Semi-truck trailer",
+16.15
+],
+[
+"The Bean in Chicago",
+20.1
 ],
 [
 "Tennis court",
 23.77
-],
-[
-"Home plate to first base",
-27.43
 ],
 [
 "NBA basketball court",
@@ -3158,12 +3184,12 @@ export const AXES = [
 29.9
 ],
 [
-"Olympic swimming pool",
-50
+"Boeing 737",
+39.47
 ],
 [
-"NHL hockey rink",
-61.0
+"Olympic swimming pool",
+50
 ],
 [
 "Boeing 747",
@@ -3180,6 +3206,14 @@ export const AXES = [
 [
 "Football field with end zones",
 109.7
+],
+[
+"Notre-Dame Cathedral",
+128
+],
+[
+"Sydney Opera House",
+183
 ],
 [
 "Colosseum",
@@ -3204,10 +3238,13 @@ export const AXES = [
 [
 "Hoover Dam (along the top)",
 379
+],
+[
+"Ship stuck in the Suez Canal",
+399.94
 ]
 ],
-"gapStart": 0.152920617653406,
-"gapEnd": 0.02,
+"minGap": 0.02,
 "hue": 145
 },
 {
@@ -3347,8 +3384,7 @@ export const AXES = [
 120
 ]
 ],
-"gapStart": 14.942857142857141,
-"gapEnd": 2,
+"minGap": 2,
 "hue": 25
 },
 {
@@ -3448,8 +3484,7 @@ export const AXES = [
 12262
 ]
 ],
-"gapStart": 0.16302723841480918,
-"gapEnd": 0.03,
+"minGap": 0.03,
 "hue": 60
 },
 {
@@ -3513,56 +3548,48 @@ export const AXES = [
 0.04267
 ],
 [
-"Pool ball",
-0.05715
-],
-[
 "Tennis ball",
 0.067
+],
+[
+"Mason jar lid",
+0.07
 ],
 [
 "Baseball",
 0.0738
 ],
 [
-"Hockey puck",
-0.0762
-],
-[
-"Paris 2024 Olympic medal",
-0.085
-],
-[
-"Softball",
-0.097
-],
-[
-"Golf hole",
-0.108
+"Amazon Echo Dot",
+0.1
 ],
 [
 "CD",
 0.12
 ],
 [
-"Cornhole board hole",
-0.1524
+"HomePod",
+0.142
 ],
 [
-"Volleyball",
-0.2101
-],
-[
-"Soccer ball",
-0.2196
+"Gallon paint can",
+0.168
 ],
 [
 "Basketball",
 0.2385
 ],
 [
+"Domino's small pizza",
+0.254
+],
+[
 "Vinyl LP",
 0.302
+],
+[
+"Domino's large pizza",
+0.3556
 ],
 [
 "Basketball hoop",
@@ -3791,8 +3818,7 @@ export const AXES = [
 3499
 ]
 ],
-"gapStart": 0.11028481243590814,
-"gapEnd": 0.03,
+"minGap": 0.03,
 "hue": 113
 },
 {
@@ -3933,113 +3959,6 @@ export const AXES = [
 ]
 ],
 "hue": 250
-},
-{
-"id": "stadium",
-"group": "stadium",
-"name": "Stadium capacity",
-"low": "Smallest",
-"high": "Biggest",
-"less": "smaller",
-"more": "bigger",
-"scale": "log",
-"pool": "practice",
-"fmt": "count:seats",
-"items": [
-[
-"Carnegie Hall",
-2790
-],
-[
-"Radio City Music Hall",
-5960
-],
-[
-"Red Rocks Amphitheatre",
-9525
-],
-[
-"Wimbledon Centre Court",
-14979
-],
-[
-"Hollywood Bowl",
-17500
-],
-[
-"Chase Center",
-18064
-],
-[
-"Crypto.com Arena",
-18997
-],
-[
-"Madison Square Garden",
-19812
-],
-[
-"United Center",
-20917
-],
-[
-"Fenway Park",
-37755
-],
-[
-"Wrigley Field",
-41649
-],
-[
-"Yankee Stadium",
-46537
-],
-[
-"Dodger Stadium",
-56000
-],
-[
-"Soldier Field",
-62500
-],
-[
-"Allegiant Stadium",
-65000
-],
-[
-"Levi's Stadium",
-68500
-],
-[
-"SoFi Stadium",
-70000
-],
-[
-"Arrowhead Stadium",
-73426
-],
-[
-"LA Memorial Coliseum",
-77500
-],
-[
-"Lambeau Field",
-81441
-],
-[
-"Wembley Stadium",
-90000
-],
-[
-"Ohio Stadium",
-102780
-],
-[
-"Michigan Stadium",
-107601
-]
-],
-"hue": 28
 },
 {
 "id": "statearea",
@@ -4254,7 +4173,7 @@ export const AXES = [
 1723337
 ]
 ],
-"hue": 165
+"hue": 28
 },
 {
 "id": "sugar",
@@ -4385,7 +4304,7 @@ export const AXES = [
 77
 ]
 ],
-"hue": 303
+"hue": 165
 }
 ];
 
@@ -4393,4 +4312,4 @@ export const AXES = [
 // results still replay onto the same cards whatever happens to the data above.
 export const FROZEN = {"1": {"axis": {"id": "year", "name": "Which came first", "low": "Earliest", "high": "Latest", "less": "earlier", "more": "later", "fmt": "year", "scale": "linear", "hue": 45}, "run": [["Traffic light", 1868], ["First coins", -600], ["YouTube", 2005], ["Mona Lisa begun", 1503], ["Pluto discovered", 1930], ["The wheel", -3500], ["Fax machine", 1843], ["Crossword puzzle", 1913], ["Eiffel Tower", 1889], ["US Declaration of Independence", 1776], ["Blue jeans", 1873]]}, "2": {"axis": {"id": "height_l", "name": "Height", "low": "Shortest", "high": "Tallest", "less": "shorter", "more": "taller", "fmt": "m", "scale": "log", "hue": 85}, "run": [["Victoria Falls", 108], ["Tokyo Skytree", 634], ["Lincoln Memorial", 30], ["Spaceship Earth (Epcot ball)", 55], ["Great Sphinx", 20], ["Yosemite Falls", 739], ["Big Ben", 96], ["Arc de Triomphe", 50], ["Mount Rushmore faces", 18.3], ["Gateway Arch", 192], ["US Capitol", 88]]}, "3": {"axis": {"id": "length", "name": "Length", "low": "Shortest", "high": "Longest", "less": "shorter", "more": "longer", "fmt": "m", "scale": "log", "hue": 145}, "run": [["Football field with end zones", 109.7], ["Pitcher's mound to home plate", 18.44], ["Tesla Model 3", 4.72], ["NBA basketball court", 28.65], ["World's largest cruise ship", 364.75], ["Boeing 747", 70.66], ["Titanic (the ship)", 269.1], ["Colosseum", 189], ["Olympic swimming pool", 50], ["Goodyear Blimp", 75], ["NHL hockey rink", 61]]}};
 
-export { formatValue } from './format.js?v=20261130053839';
+export { formatValue } from './format.js?v=20261130064657';

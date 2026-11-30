@@ -1,5 +1,5 @@
-import { AXES, formatValue } from './data.js?v=20261130053839';
-import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261130053839';
+import { AXES, formatValue } from './data.js?v=20261130064657';
+import { dailyPuzzle, dayNumber, msToNextDay, buildRun, MAX_CARDS, PRACTICE } from './daily.js?v=20261130064657';
 
 const $ = (id) => document.getElementById(id);
 const store = {
