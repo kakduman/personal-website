@@ -1579,10 +1579,6 @@ export const AXES = [
 0.62
 ],
 [
-"Men's javelin",
-0.8
-],
-[
 "Liter of water",
 1.0
 ],
@@ -1599,24 +1595,12 @@ export const AXES = [
 1.6
 ],
 [
-"Men's discus",
-2.0
-],
-[
 "Super Bowl trophy",
 3.2
 ],
 [
-"Women's shot put",
-4.0
-],
-[
 "World Cup trophy",
 6.175
-],
-[
-"Men's shot put",
-7.26
 ],
 [
 "World Series trophy",
@@ -1625,13 +1609,9 @@ export const AXES = [
 [
 "Stanley Cup",
 15.5
-],
-[
-"Men's Olympic barbell",
-20.0
 ]
 ],
-"gapStart": 0.2099501542604563,
+"gapStart": 0.20204313301090707,
 "gapEnd": 0.02,
 "hue": 245
 },
@@ -2068,10 +2048,6 @@ export const AXES = [
 [
 "Fastest boat ever",
 511.1
-],
-[
-"Fastest badminton smash",
-565
 ],
 [
 "Fastest train ever (maglev)",
@@ -3689,10 +3665,6 @@ export const AXES = [
 4.72
 ],
 [
-"Balance beam",
-5.0
-],
-[
 "Wright brothers' first plane",
 6.43
 ],
@@ -3763,10 +3735,6 @@ export const AXES = [
 [
 "Goodyear Blimp",
 75
-],
-[
-"Javelin world record",
-98.48
 ],
 [
 "Football field with end zones",
@@ -3971,16 +3939,8 @@ export const AXES = [
 81
 ],
 [
-"Lusitania wreck",
-93
-],
-[
 "Great Blue Hole, Belize",
 124
-],
-[
-"Edmund Fitzgerald wreck",
-160
 ],
 [
 "English Channel at its deepest",
@@ -4059,16 +4019,8 @@ export const AXES = [
 3800
 ],
 [
-"Bismarck wreck",
-4791
-],
-[
 "Mediterranean (deepest point)",
 5109
-],
-[
-"USS Indianapolis wreck",
-5500
 ],
 [
 "Caribbean Sea (deepest point)",
@@ -4156,10 +4108,6 @@ export const AXES = [
 0.05715
 ],
 [
-"Lacrosse ball",
-0.0637
-],
-[
 "Tennis ball",
 0.067
 ],
@@ -4174,10 +4122,6 @@ export const AXES = [
 [
 "Paris 2024 Olympic medal",
 0.085
-],
-[
-"Croquet ball",
-0.0921
 ],
 [
 "Softball",
@@ -4212,16 +4156,8 @@ export const AXES = [
 0.2385
 ],
 [
-"Curling stone",
-0.291
-],
-[
 "Vinyl LP",
 0.302
-],
-[
-"Olympic weight plate",
-0.45
 ],
 [
 "Basketball hoop",
@@ -5120,4 +5056,4 @@ export const AXES = [
 // results still replay onto the same cards whatever happens to the data above.
 export const FROZEN = {"1": {"axis": {"id": "year", "name": "Which came first", "low": "Earliest", "high": "Latest", "less": "earlier", "more": "later", "fmt": "year", "scale": "linear", "hue": 45}, "run": [["Traffic light", 1868], ["First coins", -600], ["YouTube", 2005], ["Mona Lisa begun", 1503], ["Pluto discovered", 1930], ["The wheel", -3500], ["Fax machine", 1843], ["Crossword puzzle", 1913], ["Eiffel Tower", 1889], ["US Declaration of Independence", 1776], ["Blue jeans", 1873]]}, "2": {"axis": {"id": "height_l", "name": "Height", "low": "Shortest", "high": "Tallest", "less": "shorter", "more": "taller", "fmt": "m", "scale": "log", "hue": 85}, "run": [["Victoria Falls", 108], ["Tokyo Skytree", 634], ["Lincoln Memorial", 30], ["Spaceship Earth (Epcot ball)", 55], ["Great Sphinx", 20], ["Yosemite Falls", 739], ["Big Ben", 96], ["Arc de Triomphe", 50], ["Mount Rushmore faces", 18.3], ["Gateway Arch", 192], ["US Capitol", 88]]}};
 
-export { formatValue } from './format.js?v=20261130003207';
+export { formatValue } from './format.js?v=20261130003339';
