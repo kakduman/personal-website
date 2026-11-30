@@ -329,7 +329,7 @@ export const arcade: { heading: string; games: ArcadeGame[] } = {
     {
       id: 'interchange',
       title: 'Interchange',
-      blurb: 'A hectic transit game for two.',
+      blurb: 'A frantic transit game for two.',
       href: 'https://interchange.csroom.app',
       external: true,
       badgeId: 'interchange-play',
