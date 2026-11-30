@@ -275,8 +275,8 @@ export const others: ApprovedProject[] = [
 export const othersLabel = 'Everything else';
 
 // The arcade: games Koray has made. He named the three games himself (2026-11-28).
-// Poppy Post's blurb is the game's own start-screen wording; Interchange's is its
-// approved blurb; Pecking Order's is a one-line description he asked for. The link labels follow
+// The one-line descriptions are his wording (2026-11-30), except Pecking Order's,
+// which he asked for as one line. The link labels follow
 // "Play Interchange".
 export interface ArcadeGame {
   id: string;
@@ -315,7 +315,7 @@ export const arcade: { heading: string; games: ArcadeGame[] } = {
     {
       id: 'poppy-post',
       title: 'Poppy Post',
-      blurb: 'The new letter carrier of Saltwhistle',
+      blurb: 'A calming 2D adventure game.',
       href: '/poppy-post/',
       badgeId: 'poppy-post-play',
       playLabel: 'Play Poppy Post',
@@ -329,7 +329,7 @@ export const arcade: { heading: string; games: ArcadeGame[] } = {
     {
       id: 'interchange',
       title: 'Interchange',
-      blurb: 'A two-player co-op transit game.',
+      blurb: 'A hectic transit game for two.',
       href: 'https://interchange.csroom.app',
       external: true,
       badgeId: 'interchange-play',
