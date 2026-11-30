@@ -1,5 +1,5 @@
 // Pure puzzle generation: same date -> same axis, same cards, same order, for everyone.
-import { AXES, FROZEN } from './data.js?v=20261130053839';
+import { AXES, FROZEN } from './data.js?v=20261130064657';
 
 // Daily puzzles rotate through the daily set; practice uses its own set so it never spoils one.
 export const DAILY = AXES.filter((a) => a.pool !== 'practice');
@@ -94,27 +94,28 @@ export function axisForDay(n) {
 }
 
 // How far apart (in position units) a new card must be from every card already on the line:
-// wide for the first card, tight for the last. Derived from the category's own spread unless
-// it sets gapStart/gapEnd. Whole-number linear axes (years, ages) never allow ties.
-const gapCache = new Map();
-function gaps(axis) {
-  if (axis.gapStart) return [axis.gapStart, axis.gapEnd];
-  if (gapCache.has(axis)) return gapCache.get(axis);
-  const t = axis.items.map(([, v]) => pos(axis, v));
-  const range = Math.max(...t) - Math.min(...t);
-  const ints = axis.scale === 'linear' && axis.items.every(([, v]) => Number.isInteger(v));
-  const g = [range / 14, Math.max(range / 240, ints ? 1 : 1e-9)];
-  gapCache.set(axis, g);
-  return g;
+// wide for the first card, tight for the last. The last gap is the category's own minimum
+// (minGap, set in scripts/build_data.py) where it has one. Whole-number linear axes (years)
+// never allow ties.
+const intCache = new Map();
+function gaps(axis, range) {
+  if (!intCache.has(axis)) intCache.set(axis, axis.scale === 'linear' && axis.items.every(([, v]) => Number.isInteger(v)));
+  return [range / 14, axis.minGap ?? Math.max(range / 240, intCache.get(axis) ? 1 : 1e-9)];
 }
 
+// A puzzle is dealt from a window of neighbouring items, not the whole category, so its
+// cards sit closer together and take more thought: WINDOW of the items, at least MIN_WINDOW.
+const WINDOW = 0.7, MIN_WINDOW = 16;
+
 function attempt(axis, rand) {
-  const [gapStart, gapEnd] = gaps(axis);
-  const pool = axis.items.map(([name, value]) => ({ name, value, t: pos(axis, value) }));
-  const ranked = pool.slice().sort((a, b) => a.t - b.t);
-  // Start from the middle of the range so the first placement is a real question.
-  const q = Math.floor(ranked.length / 4);
-  const start = ranked[q + Math.floor(rand() * (ranked.length - 2 * q))];
+  const ranked = axis.items.map(([name, value]) => ({ name, value, t: pos(axis, value) })).sort((a, b) => a.t - b.t);
+  const size = Math.min(ranked.length, Math.max(MIN_WINDOW, Math.ceil(ranked.length * WINDOW)));
+  const from = Math.floor(rand() * (ranked.length - size + 1));
+  const pool = ranked.slice(from, from + size);
+  const [gapStart, gapEnd] = gaps(axis, pool[size - 1].t - pool[0].t);
+  // Start from the middle of the window so the first placement is a real question.
+  const q = Math.floor(size / 4);
+  const start = pool[q + Math.floor(rand() * (size - 2 * q))];
   const run = [start];
   const order = shuffle(pool.filter((c) => c !== start), rand);
   for (let i = 1; i <= MAX_CARDS; i++) {
