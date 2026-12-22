@@ -1,0 +1,6 @@
+Dear page,
+
+The word is pigeon.
+
+Yours truly,
+the server
