@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+
+  You found the source.
+  The word you want is: copper
+
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Outside</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" class="stage"></main>
+
+<button id="counter" class="ui counter" type="button" aria-haspopup="true"></button>
+<div class="ui help">
+  <button id="hint" type="button">Hint</button>
+  <p id="hint-text" aria-live="polite"></p>
+</div>
+<button id="restart" class="ui restart" type="button">Start over</button>
+<p id="typed" class="ui typed" aria-hidden="true"></p>
+<p id="toast" class="ui toast" role="status"></p>
+<section id="map" class="map" aria-label="All levels" hidden></section>
+
+<p id="paper" class="print-only"></p>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
