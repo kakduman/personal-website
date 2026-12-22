@@ -447,6 +447,22 @@ CABINET_LOOK.interchange = {
   ],
 };
 
+CABINET_LOOK.outside = {
+  body: STOCK.sunflower,
+  deck: STOCK.sky,
+  marquee: STOCK.white,
+  ball: STOCK.coral,
+  buttons: [STOCK.green, STOCK.coral],
+  marqueeBits: [STOCK.lilac, STOCK.sunflower],
+  tilt: 1.5,
+  focus: '50% 50%',
+  bits: [
+    { left: '-5%', bottom: '-3%', color: STOCK.coral, rotate: 34, size: 26 },
+    { left: '54%', bottom: '-4%', color: STOCK.sky, shape: 'disc', rotate: 0, size: 22 },
+    { left: '90%', bottom: '-2%', color: STOCK.lilac, rotate: -30, size: 28 },
+  ],
+};
+
 const ArcadeGameCard: React.FC<{ game: (typeof arcade.games)[number] }> = ({ game }) => {
   const { registerProjectButtonClick } = useBadges();
   const look = CABINET_LOOK[game.id];

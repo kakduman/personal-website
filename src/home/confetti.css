@@ -740,8 +740,8 @@
   flex-wrap: wrap;
   align-items: flex-start;
   --cf-gap: clamp(48px, 6vw, 112px);
-  /* Three across where they fit at a legible size; otherwise two, then the third wraps. */
-  --cf-cab-w: clamp(240px, calc((100vw - 2 * var(--cf-pad) - 2 * var(--cf-gap) - 40px) / 3), 320px);
+  /* Two by two, until four fit across at a legible size (below). */
+  --cf-cab-w: clamp(240px, calc((100vw - 2 * var(--cf-pad) - var(--cf-gap) - 40px) / 2), 340px);
   gap: 72px var(--cf-gap);
 }
 
@@ -761,10 +761,20 @@
   margin-top: 32px;
 }
 
+@media (min-width: 1120px) {
+  .cf-arcade-row {
+    --cf-gap: clamp(32px, 3.4vw, 88px);
+    --cf-cab-w: clamp(210px, calc((100vw - 2 * var(--cf-pad) - 3 * var(--cf-gap) - 40px) / 4), 340px);
+  }
+  .cf-game:nth-child(4) {
+    margin-top: 88px;
+  }
+}
+
 /* A quieter floor scatter, only on very wide screens where the row leaves real room. */
 .cf-arcade-floor {
   position: absolute;
-  left: calc(3 * var(--cf-cab-w) + 3 * var(--cf-gap) - 30px);
+  left: calc(4 * var(--cf-cab-w) + 4 * var(--cf-gap) - 30px);
   top: 420px;
   width: 400px;
   height: 260px;
@@ -772,10 +782,7 @@
   display: none;
 }
 
-@media (min-width: 1700px) {
-  .cf-arcade-row {
-    --cf-cab-w: 340px;
-  }
+@media (min-width: 2300px) {
   .cf-arcade-floor {
     display: block;
   }

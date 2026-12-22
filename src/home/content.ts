@@ -274,9 +274,10 @@ export const others: ApprovedProject[] = [
 // the version of this design he chose. Flagged to him; he may rename it.
 export const othersLabel = 'Everything else';
 
-// The arcade: games Koray has made. He named the three games himself (2026-11-28).
+// The arcade: games Koray has made. He named the first three himself (2026-11-28)
+// and asked for Outside to be added (2026-12-21).
 // The one-line descriptions are his wording (2026-11-30), except Pecking Order's,
-// which he asked for as one line. The link labels follow
+// which he asked for as one line, and Outside's, which he has not reviewed yet. The link labels follow
 // "Play Interchange".
 export interface ArcadeGame {
   id: string;
@@ -339,6 +340,20 @@ export const arcade: { heading: string; games: ArcadeGame[] } = {
         width: 1440,
         height: 810,
         alt: 'A game of Interchange in progress: districts joined by coloured rail and bus lines',
+      },
+    },
+    {
+      id: 'outside',
+      title: 'Outside',
+      blurb: 'A puzzle played with your browser.',
+      href: '/outside/',
+      badgeId: 'outside-play',
+      playLabel: 'Play Outside',
+      image: {
+        src: '/assets/arcade/outside.jpg',
+        width: 1160,
+        height: 1004,
+        alt: 'A level of Outside: a ball pacing in a cage, asking “How do I get out of here?”',
       },
     },
   ],
