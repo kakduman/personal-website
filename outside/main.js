@@ -7,7 +7,6 @@ const KEY = 'outside.v2';
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const TAB = Math.random().toString(36).slice(2);
 const query = new URLSearchParams(location.search);
-const HINTS = query.has('hints');
 // The game's own address, without the separate page one level lives on.
 const BASE = location.pathname.replace(/cellar(\.html)?$/, '');
 const onPage = (level) => !level.page || location.pathname !== BASE;
@@ -120,8 +119,7 @@ function toast(msg) {
 }
 
 function setUrl(n, extra = '') {
-  const q = [HINTS && 'hints', extra].filter(Boolean).join('&');
-  const url = (levels[n - 1]?.page ? location.pathname : BASE) + (q ? '?' + q : '') + (n ? '#' + n : '');
+  const url = (levels[n - 1]?.page ? location.pathname : BASE) + (extra ? '?' + extra : '') + (n ? '#' + n : '');
   if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
 }
 
@@ -152,14 +150,14 @@ function render() {
   const level = levels[n - 1];
   if (!onPage(level)) {
     save();
-    location.replace(BASE.replace(/[^/]*$/, '') + level.page + '.html' + (HINTS ? '?hints' : '') + '#' + n);
+    location.replace(BASE.replace(/[^/]*$/, '') + level.page + '.html#' + n);
     return;
   }
   clear('lv-' + level.id);
   root.style.setProperty('--h', level.hue);
   setUrl(n);
   counter.textContent = `${parts[level.part].name} · ${level.i + 1} of ${parts[level.part].levels.length}`;
-  hintBtn.hidden = !HINTS;
+  hintBtn.hidden = false;
   const wasBoot = boot;
   boot = false;
   level.mount(stage, ctx, {
@@ -204,7 +202,7 @@ function solve() {
 function renderEnd() {
   clear('end');
   root.style.setProperty('--h', 80);
-  history.replaceState(null, '', BASE + (HINTS ? '?hints' : ''));
+  history.replaceState(null, '', BASE);
   counter.textContent = 'All levels';
   const mins = Math.max(1, Math.round(state.seconds / 60));
   const time = `${mins} minute${mins === 1 ? '' : 's'}`;
@@ -212,10 +210,10 @@ function renderEnd() {
   stage.innerHTML = `
     <div class="words">${['OUTSIDE', 'WORLD'].map((w) => `<div class="tiles">${[...w].map((l) => `<span class="tile">${l}</span>`).join('')}</div>`).join('')}</div>
     <p class="clue">That’s all ${levels.length}. Go outside.</p>
-    <p class="stats">${HINTS ? `${time} · ${hints}` : time}</p>
+    <p class="stats">${time} · ${hints}</p>
     <div class="row"><button id="copy" type="button">Copy result</button><button id="again" type="button">Play again</button></div>`;
   byId('copy').onclick = async (e) => {
-    const text = `Outside: all ${levels.length} levels in ${time}${HINTS ? ', ' + hints : ''}.\n${location.origin}${BASE}`;
+    const text = `Outside: all ${levels.length} levels in ${time}, ${hints}.\n${location.origin}${BASE}`;
     try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; }
     catch { e.target.textContent = 'Could not copy'; }
   };
@@ -262,7 +260,7 @@ map.onclick = (e) => {
 
 hintBtn.onclick = () => {
   const level = levels[indexOf(state.at)];
-  if (!HINTS || !level || solved || hintsShown >= level.hints.length) return;
+  if (!level || solved || hintsShown >= level.hints.length) return;
   hintText.textContent = level.hints[hintsShown++];
   state.hints++;
   save();
